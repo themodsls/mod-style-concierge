@@ -6,7 +6,7 @@ import { useConcierge } from '../context/ConciergeContext'
 import { recommendGuide } from '../lib/recommend'
 
 export function ResultsScreen() {
-  const { quizAnswers, goTo, startQuiz, openBeautyDay, openService, openQr } = useConcierge()
+  const { quizAnswers, goTo, startQuiz, openFullServiceMenu, openService, openQr } = useConcierge()
   const matches = recommendGuide(quizAnswers)
   const pathLabel = quizAnswers.path === 'hair' ? 'Hair' : 'Skin'
   const isHair = quizAnswers.path === 'hair'
@@ -19,7 +19,7 @@ export function ResultsScreen() {
         {QUIZ_TITLE} · {pathLabel}
       </p>
       <h1 className="mt-3 font-display text-[2.15rem] font-bold leading-[1.1] md:text-[3rem]">
-        Here is a simple place to begin
+        A simple place to begin — no crystal ball required
       </h1>
       <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-charcoal/85">
         These suggestions come only from the current menu. They are a starting point, not a medical
@@ -83,8 +83,11 @@ export function ResultsScreen() {
         <button type="button" onClick={() => goTo('all')} className="text-link">
           Browse all services
         </button>
-        <button type="button" onClick={openBeautyDay} className="text-link">
-          Build Your Beauty Day
+        <button type="button" onClick={openFullServiceMenu} className="text-link">
+          Our Full Service Menu
+        </button>
+        <button type="button" onClick={() => goTo('products')} className="text-link">
+          Our Products
         </button>
       </div>
     </div>

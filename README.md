@@ -23,10 +23,11 @@ GitHub Pages is published from `main` to `https://themodsls.github.io/mod-style-
 - Three-pillar homepage with December 2026 specials
 - Find Your Perfect Service quiz and personalized results
 - Dual-brand service directories and dedicated service detail pages
-- Build Your Beauty Day planner with Phorest booking and SVG QR codes
+- Our Full Service Menu with both studios, saved services, Phorest booking, and SVG QR codes
+- Our Products page for professional-grade salon and medical-grade lines
 - The Beauty Edit editorial magazine hub
 - Transformation Gallery with combined MOD results and Style Lounge before/after sliders
-- Sister-brand spin wheel with the eight approved perks
+- Perk spin wheel with the eight approved perks
 - Inactivity reset for shared-kiosk use
 
 Service menus live in `src/data/services.ts`. Beauty Edit stories live in `src/data/beautyEdit.ts`. Transformation photos and copy live in `src/data/transformations.ts` so future before-and-afters can be added without changing UI code.

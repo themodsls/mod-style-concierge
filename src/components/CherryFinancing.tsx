@@ -7,7 +7,7 @@ export function CherryFinancingBand() {
       <div className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16">
         <p className="eyebrow">Payment flexibility</p>
         <h2 className="mt-3 max-w-3xl font-display text-[1.9rem] leading-tight md:text-[2.35rem]">
-          Flexible monthly payments with Cherry
+          Pay over time, keep the glow on schedule
         </h2>
         <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-charcoal/85">
           Split your visit into smaller monthly payments with Cherry Financing, with 0% APR plans

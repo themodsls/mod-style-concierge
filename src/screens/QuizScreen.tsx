@@ -54,8 +54,8 @@ export function QuizScreen() {
       </h1>
       <p className={`${isSkinGoals ? 'mt-2' : 'mt-4'} font-body text-base leading-relaxed text-charcoal/80`}>
         {question.id === 'path'
-          ? 'Start with Skin at The MOD Medspa or Hair at The Style Lounge Salon. A few short questions follow, in everyday words. This is never a medical assessment.'
-          : 'Pick the option that sounds most like you. You do not need to know the treatment name.'}
+          ? 'Start with Skin at The MOD Medspa or Hair at The Style Lounge Salon. A few short questions follow, in everyday words. This is never a medical assessment — just a friendlier way to find the menu.'
+          : 'Pick the option that sounds most like you. You do not need to know the treatment name, and you will not be graded.'}
       </p>
       <p className={`${isSkinGoals ? 'mt-3' : 'mt-6'} font-nav text-[11px] uppercase tracking-[0.16em] ${isHairPath ? 'text-walnut' : 'text-brick'}`}>
         {question.id === 'path'

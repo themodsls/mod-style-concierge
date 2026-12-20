@@ -2,10 +2,13 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react'
+import { hashForRoute, parseHash, titleForRoute } from '../lib/routes'
 import type { NavFrame, QuizAnswers, QuizPath, ScreenId, SpinPerk } from '../types'
 
 interface ConciergeState {
@@ -23,6 +26,7 @@ interface ConciergeState {
 interface ConciergeContextValue extends ConciergeState {
   goTo: (screen: ScreenId) => void
   openService: (serviceId: string) => void
+  openFullServiceMenu: () => void
   openBeautyDay: () => void
   startQuiz: (path?: QuizPath) => void
   goHome: () => void
@@ -37,7 +41,7 @@ interface ConciergeContextValue extends ConciergeState {
   closeQr: () => void
 }
 
-const initialState: ConciergeState = {
+const blankState: ConciergeState = {
   screen: 'welcome',
   serviceId: null,
   history: [],
@@ -55,8 +59,62 @@ function currentFrame(state: ConciergeState): NavFrame {
   return { screen: state.screen, serviceId: state.serviceId }
 }
 
+function writeHash(screen: ScreenId, serviceId: string | null, replace = false) {
+  const nextHash = hashForRoute(screen, serviceId)
+  const current = window.location.hash
+  if (nextHash === current || (nextHash === '' && (current === '' || current === '#'))) {
+    return
+  }
+  const url = `${window.location.pathname}${window.location.search}${nextHash}`
+  if (replace) {
+    window.history.replaceState(null, '', url)
+    return
+  }
+  window.history.pushState(null, '', url)
+}
+
+function initialStateFromHash(): ConciergeState {
+  if (typeof window === 'undefined') return blankState
+  const parsed = parseHash(window.location.hash)
+  return { ...blankState, screen: parsed.screen, serviceId: parsed.serviceId }
+}
+
 export function ConciergeProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<ConciergeState>(initialState)
+  const [state, setState] = useState<ConciergeState>(initialStateFromHash)
+  const didInitHash = useRef(false)
+
+  useEffect(() => {
+    document.title = titleForRoute(state.screen)
+  }, [state.screen])
+
+  useEffect(() => {
+    writeHash(state.screen, state.serviceId, !didInitHash.current)
+    didInitHash.current = true
+  }, [state.screen, state.serviceId])
+
+  useEffect(() => {
+    const applyHash = () => {
+      const parsed = parseHash(window.location.hash)
+      setState((prev) => {
+        if (prev.screen === parsed.screen && prev.serviceId === parsed.serviceId) {
+          return prev
+        }
+        return {
+          ...prev,
+          screen: parsed.screen,
+          serviceId: parsed.serviceId,
+          qrTarget: null,
+        }
+      })
+    }
+
+    window.addEventListener('hashchange', applyHash)
+    window.addEventListener('popstate', applyHash)
+    return () => {
+      window.removeEventListener('hashchange', applyHash)
+      window.removeEventListener('popstate', applyHash)
+    }
+  }, [])
 
   const goTo = useCallback((screen: ScreenId) => {
     setState((prev) => ({
@@ -84,12 +142,14 @@ export function ConciergeProvider({ children }: { children: ReactNode }) {
     }))
   }, [])
 
-  const openBeautyDay = useCallback(() => {
+  const openFullServiceMenu = useCallback(() => {
     setState((prev) => ({
       ...prev,
       history:
-        prev.screen === 'beauty-day' ? prev.history : [...prev.history, currentFrame(prev)],
-      screen: 'beauty-day',
+        prev.screen === 'full-service-menu'
+          ? prev.history
+          : [...prev.history, currentFrame(prev)],
+      screen: 'full-service-menu',
       serviceId: null,
       qrTarget: null,
     }))
@@ -137,7 +197,7 @@ export function ConciergeProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const resetGuest = useCallback(() => {
-    setState(initialState)
+    setState(blankState)
   }, [])
 
   const toggleWishlist = useCallback((id: string) => {
@@ -181,7 +241,8 @@ export function ConciergeProvider({ children }: { children: ReactNode }) {
       ...state,
       goTo,
       openService,
-      openBeautyDay,
+      openFullServiceMenu,
+      openBeautyDay: openFullServiceMenu,
       startQuiz,
       goHome,
       goBack,
@@ -198,7 +259,7 @@ export function ConciergeProvider({ children }: { children: ReactNode }) {
       state,
       goTo,
       openService,
-      openBeautyDay,
+      openFullServiceMenu,
       startQuiz,
       goHome,
       goBack,

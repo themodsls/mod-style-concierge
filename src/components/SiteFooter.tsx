@@ -1,9 +1,10 @@
 import { ADDRESS_FULL, SHARED_HOURS_LINE, brands } from '../data/brands'
 import { useConcierge } from '../context/ConciergeContext'
 import { assetUrl } from '../lib/assets'
+import { FULL_SERVICE_MENU_TITLE, PRODUCTS_TITLE } from '../lib/routes'
 
 export function SiteFooter() {
-  const { openQr } = useConcierge()
+  const { openQr, goTo, openFullServiceMenu, startQuiz } = useConcierge()
 
   return (
     <footer className="bg-espresso text-ivory">
@@ -15,6 +16,20 @@ export function SiteFooter() {
           <p className="mt-2 max-w-3xl font-body text-sm leading-relaxed text-ivory/80">
             {SHARED_HOURS_LINE}
           </p>
+          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+            <button type="button" onClick={openFullServiceMenu} className="text-link text-ivory">
+              {FULL_SERVICE_MENU_TITLE}
+            </button>
+            <button type="button" onClick={() => goTo('products')} className="text-link text-ivory">
+              {PRODUCTS_TITLE}
+            </button>
+            <button type="button" onClick={() => startQuiz()} className="text-link text-ivory">
+              Find Your Perfect Service
+            </button>
+            <button type="button" onClick={() => goTo('treatment-plans')} className="text-link text-ivory">
+              Treatment Plans
+            </button>
+          </div>
         </div>
       </div>
       <div className="mx-auto grid max-w-[1180px] gap-10 px-5 py-12 md:grid-cols-2 md:px-8 md:py-16">

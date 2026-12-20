@@ -110,7 +110,7 @@ export const beautyEditNav: BeautyEditNavItem[] = [
 export const beautyEditHero = {
   kicker: 'The waiting-room magazine',
   title: 'The Beauty Edit',
-  dek: 'A luxury editorial tour of The MOD Medspa and The Style Lounge Salon — treatments, seasonal notes, team spotlights, and easy next steps.',
+  dek: 'A luxury editorial tour of The MOD Medspa and The Style Lounge Salon — treatments, seasonal notes, team spotlights, and easy next steps. Consider it the waiting-room magazine, minus the outdated recipes.',
 }
 
 /** Verified guest-favorite treatments across both studios. */
@@ -301,7 +301,7 @@ export const didYouKnowCards: DidYouKnowCard[] = [
     id: 'dyk-one-roof',
     title: 'Two studios, one address',
     fact: 'The MOD Medspa and The Style Lounge Salon share 417 North Main Street, so you can plan an Empowering Beauty Day under one roof.',
-    cta: { type: 'beauty-day', label: 'Build Your Beauty Day' },
+    cta: { type: 'beauty-day', label: 'Our Full Service Menu' },
   },
   {
     id: 'dyk-glow-finder',

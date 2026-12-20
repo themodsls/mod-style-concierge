@@ -16,7 +16,7 @@ export function StartGuideBand({ tone = 'shared' }: { tone?: 'shared' | 'mod' | 
         </h2>
         <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-charcoal/85">
           Are you looking for Skin or Hair today? Choose a path, then answer a few short questions
-          in everyday words.
+          in everyday words. The menu can wait while you decide.
         </p>
         <div className="mt-8">
           <SkinHairQualifier onChoose={(path) => startQuiz(path)} />

@@ -23,10 +23,10 @@ export function InstagramScreen() {
     <div className="fade-up bg-terrazzo">
       <section className="mx-auto max-w-[1024px] px-5 py-12 md:px-8 md:py-16">
         <p className="eyebrow">Both studios</p>
-        <h1 className="mt-3 font-display text-[2.15rem] leading-[1.1] md:text-[3rem]">Instagram</h1>
+        <h1 className="mt-3 font-display text-[2.15rem] leading-[1.1] md:text-[3rem]">Fresh from both chairs</h1>
         <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-charcoal/85">
-          Follow The MOD Medspa and The Style Lounge Salon for current work from both sister
-          businesses.
+          Follow The MOD Medspa and The Style Lounge Salon for current work from both businesses
+          under one downtown roof.
         </p>
         <div className="mt-6 flex flex-wrap gap-5">
           <a

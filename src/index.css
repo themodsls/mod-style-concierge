@@ -285,6 +285,15 @@ h2 {
   object-position: center 22%;
 }
 
+.photo-frame img.product-photo {
+  object-fit: cover;
+  object-position: center center;
+}
+
+.photo-frame.product-frame {
+  aspect-ratio: 1 / 1;
+}
+
 .tap {
   min-height: 48px;
   min-width: 48px;

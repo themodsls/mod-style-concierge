@@ -9,6 +9,7 @@ export interface ProductLine {
   description: string
   photo: string
   photoAlt: string
+  photoPosition?: string
 }
 
 export const salonProductLines: ProductLine[] = [
@@ -42,8 +43,9 @@ export const medspaProductLines: ProductLine[] = [
     focus: 'Medical-grade clinical skincare',
     description:
       'SkinBetter Science is medical-grade clinical skincare for guests who want a regimen with a professional point of view. Your provider can help you choose a routine that fits your skin, your schedule, and the treatments you already love.',
-    photo: assetUrl('photos/reception.jpg'),
-    photoAlt: 'Reception and skincare display at The MOD Medspa',
+    photo: assetUrl('photos/skinbetter-science.jpg'),
+    photoAlt: 'SkinBetter Science AlphaRet Clearing Serum and EyeMax Overnight Cream on a wood shelf',
+    photoPosition: 'center center',
   },
   {
     id: 'face-reality',
@@ -52,8 +54,9 @@ export const medspaProductLines: ProductLine[] = [
     focus: 'Targeted, acne-safe clinical skincare',
     description:
       'Face Reality is targeted, acne-safe clinical skincare. If breakouts have been writing the script, a MOD provider can help you see whether this line belongs in a calmer, clearer routine.',
-    photo: assetUrl('photos/mod-geneo.jpg'),
-    photoAlt: 'Skin treatment room at The MOD Medspa',
+    photo: assetUrl('photos/face-reality.jpg'),
+    photoAlt: 'Face Reality Sal-C Toner, Hydrating Enzyme Treatment, Sulfur Spot Treatment, and Ultra Gentle Gel Cleanser',
+    photoPosition: 'center center',
   },
   {
     id: 'jan-marini',
@@ -62,7 +65,8 @@ export const medspaProductLines: ProductLine[] = [
     focus: 'Results-driven medical-grade skincare',
     description:
       'Jan Marini is results-driven medical-grade skincare, also featured in our MOD Treatment Plans. Ask a provider how it can sit beside in-office care without turning your bathroom into a chemistry lab.',
-    photo: assetUrl('photos/mod-skincare.jpg'),
-    photoAlt: 'Jan Marini C-ESTA Face Serum and Skin Zyme bottles',
+    photo: assetUrl('photos/jan-marini.jpg'),
+    photoAlt: 'Provider holding Jan Marini C-ESTA Face Serum, Cleansing Gel, Antioxidant Daily Face Protectant, and Luminate Eye Gel',
+    photoPosition: 'center 48%',
   },
 ]

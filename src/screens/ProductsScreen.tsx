@@ -9,8 +9,13 @@ function ProductLineCard({ line }: { line: ProductLine }) {
 
   return (
     <article className={`flex flex-col ${isSalon ? 'bg-ivory' : 'bg-plaster'}`}>
-      <div className="photo-frame">
-        <img src={line.photo} alt={line.photoAlt} />
+      <div className={`photo-frame ${isSalon ? '' : 'product-frame'}`}>
+        <img
+          src={line.photo}
+          alt={line.photoAlt}
+          className="product-photo"
+          style={line.photoPosition ? { objectPosition: line.photoPosition } : undefined}
+        />
       </div>
       <div className={`flex flex-1 flex-col border-t-4 px-5 py-6 ${isSalon ? 'border-walnut' : 'border-brick'}`}>
         <p className="eyebrow">{line.focus}</p>
@@ -30,13 +35,13 @@ export function ProductsScreen() {
         <div className="mx-auto grid max-w-[1180px] md:grid-cols-[1.05fr_0.95fr]">
           <div className="flex flex-col justify-center px-5 py-10 md:px-8 md:py-14">
             <p className="font-nav text-[11px] uppercase tracking-[0.2em] text-camel">
-              417 North Main Street
+              {PRODUCTS_TITLE}
             </p>
             <h1 className="mt-3 font-display text-[2.15rem] font-bold leading-[1.1] md:text-[3rem]">
-              {PRODUCTS_TITLE}
+              The Brands We Trust
             </h1>
             <p className="mt-4 max-w-xl font-display text-[1.25rem] font-semibold leading-snug text-brass md:text-[1.55rem]">
-              The good stuff lives on our shelves, not in a mystery drugstore aisle.
+              Professional lines our team actually uses, not a mystery drugstore aisle.
             </p>
             <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-ivory/90">
               Both The Style Lounge Salon and The MOD Medspa use high-quality, professional-grade
@@ -63,14 +68,14 @@ export function ProductsScreen() {
             alt="The Style Lounge Salon"
             className="h-12 w-auto"
           />
-          <p className="eyebrow mt-6">Hair, handled properly</p>
+          <p className="eyebrow mt-6">The brands our stylists trust</p>
           <h2 className="mt-2 font-display text-[1.85rem] font-bold leading-tight text-slcharcoal md:text-[2.35rem]">
             The Style Lounge Salon
           </h2>
           <p className="mt-4 max-w-3xl font-body text-base leading-relaxed text-charcoal/85">
             Salon haircare should feel like the appointment followed you home. Our stylists work
-            with professional lines chosen for scalp health, strength, shine, and color that still
-            looks intentional on day four.
+            with professional lines they trust for scalp health, strength, shine, and color that
+            still looks intentional on day four.
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {salonProductLines.map((line) => (
@@ -105,7 +110,7 @@ export function ProductsScreen() {
       <section className="bg-linen">
         <div className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16">
           <img src={assetUrl('logos/mod-logo.svg')} alt="The MOD Medspa" className="h-8 w-auto" />
-          <p className="eyebrow mt-6">Skin, with a professional point of view</p>
+          <p className="eyebrow mt-6">The brands our providers trust</p>
           <h2 className="mt-2 font-display text-[1.85rem] font-bold leading-tight md:text-[2.35rem]">
             The MOD Medspa
           </h2>
@@ -149,7 +154,7 @@ export function ProductsScreen() {
         <div className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-14">
           <p className="font-nav text-[11px] uppercase tracking-[0.2em] text-brass">Need a second opinion?</p>
           <h2 className="mt-3 max-w-3xl font-display text-[1.7rem] font-bold leading-tight md:text-[2.15rem]">
-            Bring the questions. We will bring the grown-up products.
+            Bring the questions. We will bring the brands we trust.
           </h2>
           <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-ivory/85">
             A stylist or provider can match a routine to your hair, skin, and calendar. No pop quiz,

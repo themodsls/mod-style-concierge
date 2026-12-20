@@ -10,6 +10,29 @@ export type ScreenId =
   | 'detail'
   | 'beauty-day'
   | 'beauty-edit'
+  | 'transformations'
+
+export type TransformationDisplayMode = 'combined' | 'before-after-pair'
+
+export type TransformationCategory =
+  | 'BBL Forever Young'
+  | 'SkinPen Microneedling'
+  | 'VI Peel'
+  | 'Hair Color & Styling'
+
+export interface TransformationItem {
+  id: string
+  brand: BrandId
+  category: TransformationCategory
+  title: string
+  displayMode: TransformationDisplayMode
+  image?: string
+  beforeImage?: string
+  afterImage?: string
+  relatedServiceId: string
+  summary: string
+  postDate: string
+}
 
 export interface NavFrame {
   screen: ScreenId

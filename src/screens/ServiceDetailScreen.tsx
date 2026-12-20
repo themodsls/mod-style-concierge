@@ -6,10 +6,11 @@ import {
   getServiceDetail,
 } from '../data/serviceDetails'
 import { getService } from '../data/services'
+import { hasTransformationsForService } from '../data/transformations'
 import { useConcierge } from '../context/ConciergeContext'
 
 export function ServiceDetailScreen() {
-  const { serviceId, openService, toggleWishlist, wishlistIds, openQr, openBeautyDay } =
+  const { serviceId, openService, toggleWishlist, wishlistIds, openQr, openBeautyDay, goTo } =
     useConcierge()
   const service = serviceId ? getService(serviceId) : undefined
   const [openFaq, setOpenFaq] = useState<number | null>(0)
@@ -194,6 +195,15 @@ export function ServiceDetailScreen() {
         >
           Build Your Beauty Day
         </button>
+        {hasTransformationsForService(service.id, service.category) && (
+          <button
+            type="button"
+            onClick={() => goTo('transformations')}
+            className="tap border border-nude bg-white font-nav text-xs uppercase tracking-[0.14em] sm:col-span-2 lg:col-span-4"
+          >
+            See Real Results
+          </button>
+        )}
       </section>
     </div>
   )

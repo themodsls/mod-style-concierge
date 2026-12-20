@@ -39,7 +39,7 @@ export function ConciergeBar() {
             />
           </div>
         </div>
-        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
           <button
             type="button"
             onClick={goHome}
@@ -68,6 +68,13 @@ export function ConciergeBar() {
             className="tap border border-nude bg-white px-2 font-nav text-[11px] uppercase tracking-[0.14em] text-charcoal"
           >
             The Beauty Edit
+          </button>
+          <button
+            type="button"
+            onClick={() => goTo('transformations')}
+            className="tap border border-nude bg-white px-2 font-nav text-[11px] uppercase tracking-[0.14em] text-charcoal"
+          >
+            Transformations
           </button>
           <button
             type="button"

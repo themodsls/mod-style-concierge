@@ -23,7 +23,8 @@ npm run preview
 - Dual-brand service directories and dedicated service detail pages
 - Build Your Beauty Day planner with Phorest booking and SVG QR codes
 - The Beauty Edit editorial magazine hub
+- Transformation Gallery with combined MOD results and Style Lounge before/after sliders
 - Sister-brand spin wheel with the eight approved perks
 - Inactivity reset for shared-kiosk use
 
-Service menus live in `src/data/services.ts`. Beauty Edit stories live in `src/data/beautyEdit.ts` so seasonal features can be updated without changing UI code.
+Service menus live in `src/data/services.ts`. Beauty Edit stories live in `src/data/beautyEdit.ts`. Transformation photos and copy live in `src/data/transformations.ts` so future before-and-afters can be added without changing UI code.

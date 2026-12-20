@@ -131,6 +131,25 @@ export function WelcomeScreen() {
         </button>
       </section>
 
+      <section className="mt-5 border border-nude bg-ivory p-5">
+        <button
+          type="button"
+          onClick={() => goTo('transformations')}
+          className="flex w-full flex-col gap-2 text-left md:flex-row md:items-end md:justify-between"
+        >
+          <div>
+            <p className="font-nav text-xs uppercase tracking-[0.2em] text-gold">Guest gallery</p>
+            <h2 className="mt-1 font-display text-3xl text-charcoal">Transformation Gallery</h2>
+            <p className="mt-2 max-w-2xl font-body text-sm text-charcoal/80">
+              Browse real before-and-after moments from both sister studios. Individual results vary.
+            </p>
+          </div>
+          <span className="inline-flex tap items-center font-nav text-xs uppercase tracking-[0.16em] text-gold">
+            View transformations
+          </span>
+        </button>
+      </section>
+
       <section className="mt-5 border border-nude bg-white p-4 md:p-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>

@@ -32,13 +32,21 @@ export function ServiceDetailScreen() {
   return (
     <div className={`fade-up ${service.brand === 'mod' ? 'bg-linen' : 'bg-terrazzo'}`}>
       {service.photo ? (
-        <img
-          src={service.photo}
-          alt={service.name}
-          className={`h-[42vh] w-full object-cover md:h-[52vh] ${
-            service.brand === 'style-lounge' ? 'object-top' : 'object-center'
-          }`}
-        />
+        service.brand === 'style-lounge' ? (
+          <div className="bg-terrazzo">
+            <img
+              src={service.photo}
+              alt={service.name}
+              className="mx-auto max-h-[78vh] w-full object-contain"
+            />
+          </div>
+        ) : (
+          <img
+            src={service.photo}
+            alt={service.name}
+            className="h-[42vh] w-full object-cover object-center md:h-[52vh]"
+          />
+        )
       ) : null}
 
       <div className="mx-auto max-w-[980px] px-5 py-10 md:px-8">
@@ -132,7 +140,11 @@ export function ServiceDetailScreen() {
                 >
                   {item.photo ? (
                     <div className="photo-frame">
-                      <img src={item.photo} alt={item.name} />
+                      <img
+                        src={item.photo}
+                        alt={item.name}
+                        style={item.photoPosition ? { objectPosition: item.photoPosition } : undefined}
+                      />
                     </div>
                   ) : (
                     <div className="flex min-h-[120px] items-end bg-ivory px-4 py-4">

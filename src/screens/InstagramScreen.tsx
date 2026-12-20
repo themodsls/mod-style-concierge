@@ -9,12 +9,12 @@ const salonPreview = [
     alt: 'Stylist foiling a guest at The Style Lounge Salon',
   },
   {
-    src: assetUrl('assets/style-lounge-stylist-cape.jpg'),
-    alt: 'Stylist combing a guest wearing a Style Lounge Salon cape',
-  },
-  {
     src: assetUrl('assets/style-lounge-clipper-fade.jpg'),
     alt: 'Stylist giving a clipper fade at The Style Lounge Salon',
+  },
+  {
+    src: assetUrl('assets/style-lounge-fade-stations.jpg'),
+    alt: 'Stylist finishing a clipper fade beside the arched mirrors',
   },
 ]
 
@@ -87,7 +87,7 @@ export function InstagramScreen() {
                   key={photo.src}
                   src={photo.src}
                   alt={photo.alt}
-                  className="h-64 w-full object-cover object-top md:h-72"
+                  className="h-64 w-full object-cover object-center md:h-72"
                 />
               ))}
             </div>

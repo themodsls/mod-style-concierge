@@ -86,6 +86,7 @@ export interface Service {
   description: string
   details?: string
   photo?: string
+  photoPosition?: string
   bookingUrl: string
   infoUrl?: string
   specialPrice?: string

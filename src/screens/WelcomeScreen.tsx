@@ -64,9 +64,9 @@ export function WelcomeScreen() {
         </article>
         <article className="border-t-4 border-walnut bg-terrazzo">
           <img
-            src={assetUrl('assets/style-lounge-arched-mirror.jpg')}
-            alt="Stylist foiling a guest in a Style Lounge cape, reflected in an arched salon mirror"
-            className="aspect-[4/3] w-full object-cover object-top"
+            src={assetUrl('assets/style-lounge-foiling-stations.jpg')}
+            alt="Stylist foiling a guest at The Style Lounge Salon"
+            className="aspect-[4/3] w-full object-cover object-center"
           />
           <div className="px-5 py-8 md:px-8">
             <img

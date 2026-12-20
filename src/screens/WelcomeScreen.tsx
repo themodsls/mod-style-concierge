@@ -64,8 +64,8 @@ export function WelcomeScreen() {
         </article>
         <article className="border-t-4 border-walnut bg-terrazzo">
           <img
-            src={assetUrl('assets/style-lounge-foiling-stations.jpg')}
-            alt="Stylist foiling a guest at The Style Lounge Salon"
+            src={assetUrl('assets/style-lounge-hero-team.jpg')}
+            alt="The Style Lounge Salon team in front of the arched styling stations"
             className="aspect-[4/3] w-full object-cover object-center"
           />
           <div className="px-5 py-8 md:px-8">
@@ -115,8 +115,8 @@ export function WelcomeScreen() {
               </figure>
               <figure>
                 <img
-                  src={assetUrl('assets/style-lounge-foiling-stations.jpg')}
-                  alt="Stylist foiling a guest at The Style Lounge Salon"
+                  src={assetUrl('assets/style-lounge-hero-team.jpg')}
+                  alt="The Style Lounge Salon team"
                   className="aspect-[4/3] w-full object-cover object-[center_28%]"
                 />
                 <figcaption className="mt-2 font-nav text-[11px] uppercase tracking-[0.14em] text-walnut">

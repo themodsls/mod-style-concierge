@@ -273,7 +273,7 @@ export const teamSpotlights: TeamSpotlight[] = [
     name: 'The Style Lounge Salon Team',
     role: 'Color, extensions, blowouts & bridal',
     hook: 'Dimensional color, extensions and toppers, effortless blowouts, and bridal styling with seriously good vibes.',
-    photos: [assetUrl('photos/sl-foiling-side.jpg'), assetUrl('photos/sl-clipper.jpg')],
+    photos: [assetUrl('assets/style-lounge-hero-team.jpg')],
   },
 ]
 

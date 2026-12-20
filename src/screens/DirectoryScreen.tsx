@@ -89,8 +89,8 @@ export function DirectoryScreen({
           <div className="mx-auto grid max-w-[1024px] md:grid-cols-[1.05fr_0.95fr]">
             <div className="flex items-center bg-ivory p-4 md:p-6">
               <img
-                src={assetUrl('assets/style-lounge-arched-mirror.jpg')}
-                alt="Stylist foiling a guest in a Style Lounge cape, reflected in an arched salon mirror"
+                src={assetUrl('assets/style-lounge-hero-team.jpg')}
+                alt="The Style Lounge Salon team in front of the arched styling stations"
                 className="h-auto w-full"
               />
             </div>
@@ -141,14 +141,14 @@ export function DirectoryScreen({
           </h2>
           <div className="mt-8 grid gap-6 md:grid-cols-[0.85fr_1.15fr] md:items-center">
             <img
-              src={assetUrl('assets/style-lounge-stylist-cape.jpg')}
-              alt="Stylist combing a guest wearing a Style Lounge Salon cape"
+              src={assetUrl('assets/style-lounge-reception-desk-team.jpg')}
+              alt="Three Style Lounge team members behind the walnut reception desk"
               className="mx-auto h-auto w-full max-w-[420px]"
             />
             <div>
               <img
-                src={assetUrl('assets/style-lounge-interior-chairs.jpg')}
-                alt="Style Lounge Salon interior with matte black chairs, walnut stations, and arched mirrors"
+                src={assetUrl('assets/style-lounge-arched-mirror.jpg')}
+                alt="Stylist foiling a guest in a Style Lounge cape, reflected in an arched salon mirror"
                 className="h-auto w-full"
               />
               <p className="mt-4 font-body text-base leading-relaxed text-slcharcoal/85">
@@ -159,13 +159,13 @@ export function DirectoryScreen({
           </div>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             <img
-              src={assetUrl('assets/style-lounge-clipper-fade.jpg')}
-              alt="Stylist giving a clipper fade at The Style Lounge Salon"
+              src={assetUrl('assets/style-lounge-stylist-cape.jpg')}
+              alt="Stylist combing a guest wearing a Style Lounge Salon cape"
               className="h-auto w-full"
             />
             <img
-              src={assetUrl('assets/style-lounge-foiling-stations.jpg')}
-              alt="Stylist foiling a guest at the styling stations"
+              src={assetUrl('assets/style-lounge-interior-chairs.jpg')}
+              alt="Style Lounge Salon interior with matte black chairs, walnut stations, and arched mirrors"
               className="h-auto w-full"
             />
           </div>
@@ -177,12 +177,12 @@ export function DirectoryScreen({
             />
             <figure>
               <img
-                src={assetUrl('assets/style-lounge-fade-stations.jpg')}
-                alt="Stylist finishing a clipper fade beside the arched mirrors"
+                src={assetUrl('assets/style-lounge-duo-portrait.jpg')}
+                alt="Two women from The Style Lounge Salon beside the white breeze-block screen"
                 className="h-auto w-full"
               />
               <figcaption className="mt-3 font-body text-sm text-slcharcoal/75">
-                A Style Lounge stylist at work with a guest.
+                Two members of The Style Lounge Salon team.
               </figcaption>
             </figure>
           </div>

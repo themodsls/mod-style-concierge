@@ -80,7 +80,7 @@ export function FullServiceMenuScreen() {
               href={brands['style-lounge'].bookingUrl}
               target="_blank"
               rel="noreferrer"
-              className="btn-book-teal"
+              className="btn-book-on-dark"
             >
               Book The Style Lounge
             </a>

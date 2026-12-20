@@ -1,4 +1,5 @@
 import { brands } from '../data/brands'
+import { bookingActionLabel, bookingActionUrl } from '../data/serviceDetails'
 import { useConcierge } from '../context/ConciergeContext'
 import type { Service } from '../types'
 
@@ -9,22 +10,25 @@ export function ServiceCard({
   service: Service
   showLearnMore?: boolean
 }) {
-  const { toggleWishlist, wishlistIds, openPreview, openQr } = useConcierge()
+  const { toggleWishlist, wishlistIds, openService, openQr } = useConcierge()
   const saved = wishlistIds.includes(service.id)
   const brand = brands[service.brand]
   const price = service.specialPrice ?? service.price
+  const actionUrl = bookingActionUrl(service)
 
   return (
     <article className="flex h-full flex-col border border-nude/80 bg-white">
-      {service.photo ? (
-        <div className="photo-frame">
-          <img src={service.photo} alt={service.name} />
-        </div>
-      ) : (
-        <div className="flex min-h-[140px] items-end bg-ivory px-4 py-5">
-          <p className="font-serif text-2xl leading-tight text-charcoal">{service.name}</p>
-        </div>
-      )}
+      <button type="button" onClick={() => openService(service.id)} className="text-left">
+        {service.photo ? (
+          <div className="photo-frame">
+            <img src={service.photo} alt={service.name} />
+          </div>
+        ) : (
+          <div className="flex min-h-[140px] items-end bg-ivory px-4 py-5">
+            <p className="font-serif text-2xl leading-tight text-charcoal">{service.name}</p>
+          </div>
+        )}
+      </button>
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex flex-wrap items-center gap-2">
           <span
@@ -40,7 +44,9 @@ export function ServiceCard({
             </span>
           )}
         </div>
-        <h3 className="font-nav text-lg uppercase tracking-[0.08em] text-charcoal">{service.name}</h3>
+        <button type="button" onClick={() => openService(service.id)} className="text-left">
+          <h3 className="font-nav text-lg uppercase tracking-[0.08em] text-charcoal">{service.name}</h3>
+        </button>
         <p className="font-nav text-base text-gold">
           {price}
           {service.specialPrice && (
@@ -52,7 +58,7 @@ export function ServiceCard({
           {showLearnMore && (
             <button
               type="button"
-              onClick={() => openPreview(service)}
+              onClick={() => openService(service.id)}
               className="tap border border-tan font-nav text-xs uppercase tracking-[0.14em]"
             >
               Learn More
@@ -66,16 +72,16 @@ export function ServiceCard({
             {saved ? 'Saved to Beauty Day' : 'Add to My Beauty Day'}
           </button>
           <a
-            href={service.bookingUrl}
+            href={actionUrl}
             target="_blank"
             rel="noreferrer"
             className="tap flex items-center justify-center bg-charcoal font-nav text-xs uppercase tracking-[0.14em] text-cream"
           >
-            Book on Phorest
+            {bookingActionLabel(service)}
           </a>
           <button
             type="button"
-            onClick={() => openQr(`Book ${brand.shortName}`, service.bookingUrl)}
+            onClick={() => openQr(bookingActionLabel(service), actionUrl)}
             className="tap border border-sage font-nav text-xs uppercase tracking-[0.14em] text-teal"
           >
             Scan QR on Phone

@@ -1,16 +1,16 @@
 import { ConciergeBar } from './components/ConciergeBar'
 import { InactivityReset } from './components/InactivityReset'
 import { QrModal } from './components/QrModal'
-import { ServiceSheet } from './components/ServiceSheet'
-import { WishlistDrawer } from './components/WishlistDrawer'
 import { ConciergeProvider, useConcierge } from './context/ConciergeContext'
+import { BeautyDayScreen } from './screens/BeautyDayScreen'
 import { DirectoryScreen } from './screens/DirectoryScreen'
 import { QuizScreen } from './screens/QuizScreen'
 import { ResultsScreen } from './screens/ResultsScreen'
+import { ServiceDetailScreen } from './screens/ServiceDetailScreen'
 import { WelcomeScreen } from './screens/WelcomeScreen'
 
 function ConciergeApp() {
-  const { screen } = useConcierge()
+  const { screen, serviceId } = useConcierge()
 
   return (
     <div className="min-h-svh bg-cream text-charcoal">
@@ -22,9 +22,9 @@ function ConciergeApp() {
         {screen === 'all' && <DirectoryScreen key="all" brand="all" />}
         {screen === 'quiz' && <QuizScreen />}
         {screen === 'results' && <ResultsScreen />}
+        {screen === 'detail' && <ServiceDetailScreen key={serviceId ?? 'detail'} />}
+        {screen === 'beauty-day' && <BeautyDayScreen />}
       </main>
-      <WishlistDrawer />
-      <ServiceSheet />
       <QrModal />
       <InactivityReset />
     </div>

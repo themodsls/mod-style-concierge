@@ -3,7 +3,7 @@ import { bridalCrossPromo, DECEMBER_SPECIALS_THROUGH, decemberSpecials } from '.
 import { useConcierge } from '../context/ConciergeContext'
 
 export function WelcomeScreen() {
-  const { goTo, startQuiz } = useConcierge()
+  const { goTo, startQuiz, openBeautyDay } = useConcierge()
 
   return (
     <div className="fade-up mx-auto max-w-[1280px] px-4 py-5 md:px-6 md:py-7">
@@ -30,6 +30,13 @@ export function WelcomeScreen() {
             className="h-28 w-44 object-cover object-center"
           />
         </div>
+        <button
+          type="button"
+          onClick={openBeautyDay}
+          className="tap mt-5 border border-charcoal bg-charcoal px-5 font-nav text-xs uppercase tracking-[0.16em] text-cream"
+        >
+          Build Your Beauty Day
+        </button>
       </section>
 
       <section className="mt-5 grid gap-4 lg:grid-cols-3">

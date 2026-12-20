@@ -4,7 +4,7 @@ import { useConcierge } from '../context/ConciergeContext'
 import { recommendServices } from '../lib/recommend'
 
 export function ResultsScreen() {
-  const { quizAnswers, goTo, startQuiz } = useConcierge()
+  const { quizAnswers, goTo, startQuiz, openBeautyDay } = useConcierge()
   const recommendations = recommendServices(quizAnswers)
 
   return (
@@ -43,6 +43,13 @@ export function ResultsScreen() {
           className="tap border border-charcoal bg-charcoal px-4 font-nav text-xs uppercase tracking-[0.14em] text-cream"
         >
           Browse all services
+        </button>
+        <button
+          type="button"
+          onClick={openBeautyDay}
+          className="tap border border-gold bg-ivory px-4 font-nav text-xs uppercase tracking-[0.14em]"
+        >
+          Build Your Beauty Day
         </button>
       </div>
     </div>

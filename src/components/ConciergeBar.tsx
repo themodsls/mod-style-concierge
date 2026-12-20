@@ -10,7 +10,7 @@ export function ConciergeBar() {
     goBack,
     startQuiz,
     resetGuest,
-    setWishlistOpen,
+    openBeautyDay,
   } = useConcierge()
 
   const canGoBack = screen !== 'welcome' && (history.length > 0 || (screen === 'quiz' && quizStep > 0))
@@ -63,7 +63,7 @@ export function ConciergeBar() {
           </button>
           <button
             type="button"
-            onClick={() => setWishlistOpen(true)}
+            onClick={openBeautyDay}
             className="tap relative border border-sage bg-mint/40 px-2 font-nav text-[11px] uppercase tracking-[0.14em] text-ink"
           >
             My Beauty Day

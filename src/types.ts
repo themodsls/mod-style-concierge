@@ -7,6 +7,25 @@ export type ScreenId =
   | 'all'
   | 'quiz'
   | 'results'
+  | 'detail'
+  | 'beauty-day'
+
+export interface NavFrame {
+  screen: ScreenId
+  serviceId: string | null
+}
+
+export interface ServiceFaq {
+  question: string
+  answer: string
+}
+
+export interface ServiceDetailContent {
+  whatToExpect: string
+  benefits: string[]
+  faqs: ServiceFaq[]
+  relatedIds: string[]
+}
 
 export type ModCategory =
   | 'injectables'

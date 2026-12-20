@@ -6,23 +6,24 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import type { QuizAnswers, ScreenId, Service, SpinPerk } from '../types'
+import type { NavFrame, QuizAnswers, ScreenId, SpinPerk } from '../types'
 
 interface ConciergeState {
   screen: ScreenId
-  history: ScreenId[]
+  serviceId: string | null
+  history: NavFrame[]
   wishlistIds: string[]
   quizAnswers: QuizAnswers
   quizStep: number
   spunPerk: SpinPerk | null
   hasSpun: boolean
-  previewService: Service | null
   qrTarget: { title: string; url: string } | null
-  wishlistOpen: boolean
 }
 
 interface ConciergeContextValue extends ConciergeState {
   goTo: (screen: ScreenId) => void
+  openService: (serviceId: string) => void
+  openBeautyDay: () => void
   startQuiz: () => void
   goHome: () => void
   goBack: () => void
@@ -32,27 +33,27 @@ interface ConciergeContextValue extends ConciergeState {
   setQuizAnswer: (questionId: string, optionId: string) => void
   setQuizStep: (step: number) => void
   setSpunPerk: (perk: SpinPerk) => void
-  openPreview: (service: Service) => void
-  closePreview: () => void
   openQr: (title: string, url: string) => void
   closeQr: () => void
-  setWishlistOpen: (open: boolean) => void
 }
 
 const initialState: ConciergeState = {
   screen: 'welcome',
+  serviceId: null,
   history: [],
   wishlistIds: [],
   quizAnswers: {},
   quizStep: 0,
   spunPerk: null,
   hasSpun: false,
-  previewService: null,
   qrTarget: null,
-  wishlistOpen: false,
 }
 
 const ConciergeContext = createContext<ConciergeContextValue | null>(null)
+
+function currentFrame(state: ConciergeState): NavFrame {
+  return { screen: state.screen, serviceId: state.serviceId }
+}
 
 export function ConciergeProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<ConciergeState>(initialState)
@@ -60,24 +61,49 @@ export function ConciergeProvider({ children }: { children: ReactNode }) {
   const goTo = useCallback((screen: ScreenId) => {
     setState((prev) => ({
       ...prev,
-      history: prev.screen === screen ? prev.history : [...prev.history, prev.screen],
+      history:
+        prev.screen === screen && prev.serviceId === null
+          ? prev.history
+          : [...prev.history, currentFrame(prev)],
       screen,
-      previewService: null,
+      serviceId: null,
       qrTarget: null,
-      wishlistOpen: false,
+    }))
+  }, [])
+
+  const openService = useCallback((serviceId: string) => {
+    setState((prev) => ({
+      ...prev,
+      history:
+        prev.screen === 'detail' && prev.serviceId === serviceId
+          ? prev.history
+          : [...prev.history, currentFrame(prev)],
+      screen: 'detail',
+      serviceId,
+      qrTarget: null,
+    }))
+  }, [])
+
+  const openBeautyDay = useCallback(() => {
+    setState((prev) => ({
+      ...prev,
+      history:
+        prev.screen === 'beauty-day' ? prev.history : [...prev.history, currentFrame(prev)],
+      screen: 'beauty-day',
+      serviceId: null,
+      qrTarget: null,
     }))
   }, [])
 
   const startQuiz = useCallback(() => {
     setState((prev) => ({
       ...prev,
-      history: prev.screen === 'quiz' ? prev.history : [...prev.history, prev.screen],
+      history: prev.screen === 'quiz' ? prev.history : [...prev.history, currentFrame(prev)],
       screen: 'quiz',
+      serviceId: null,
       quizAnswers: {},
       quizStep: 0,
-      previewService: null,
       qrTarget: null,
-      wishlistOpen: false,
     }))
   }, [])
 
@@ -85,10 +111,9 @@ export function ConciergeProvider({ children }: { children: ReactNode }) {
     setState((prev) => ({
       ...prev,
       screen: 'welcome',
+      serviceId: null,
       history: [],
-      previewService: null,
       qrTarget: null,
-      wishlistOpen: false,
     }))
   }, [])
 
@@ -98,14 +123,13 @@ export function ConciergeProvider({ children }: { children: ReactNode }) {
         return { ...prev, quizStep: prev.quizStep - 1 }
       }
       const history = [...prev.history]
-      const previous = history.pop() ?? 'welcome'
+      const previous = history.pop() ?? { screen: 'welcome' as const, serviceId: null }
       return {
         ...prev,
         history,
-        screen: previous,
-        previewService: null,
+        screen: previous.screen,
+        serviceId: previous.serviceId,
         qrTarget: null,
-        wishlistOpen: false,
       }
     })
   }, [])
@@ -142,14 +166,6 @@ export function ConciergeProvider({ children }: { children: ReactNode }) {
     setState((prev) => ({ ...prev, spunPerk: perk, hasSpun: true }))
   }, [])
 
-  const openPreview = useCallback((service: Service) => {
-    setState((prev) => ({ ...prev, previewService: service }))
-  }, [])
-
-  const closePreview = useCallback(() => {
-    setState((prev) => ({ ...prev, previewService: null }))
-  }, [])
-
   const openQr = useCallback((title: string, url: string) => {
     setState((prev) => ({ ...prev, qrTarget: { title, url } }))
   }, [])
@@ -158,14 +174,12 @@ export function ConciergeProvider({ children }: { children: ReactNode }) {
     setState((prev) => ({ ...prev, qrTarget: null }))
   }, [])
 
-  const setWishlistOpen = useCallback((open: boolean) => {
-    setState((prev) => ({ ...prev, wishlistOpen: open }))
-  }, [])
-
   const value = useMemo(
     () => ({
       ...state,
       goTo,
+      openService,
+      openBeautyDay,
       startQuiz,
       goHome,
       goBack,
@@ -175,15 +189,14 @@ export function ConciergeProvider({ children }: { children: ReactNode }) {
       setQuizAnswer,
       setQuizStep,
       setSpunPerk,
-      openPreview,
-      closePreview,
       openQr,
       closeQr,
-      setWishlistOpen,
     }),
     [
       state,
       goTo,
+      openService,
+      openBeautyDay,
       startQuiz,
       goHome,
       goBack,
@@ -193,11 +206,8 @@ export function ConciergeProvider({ children }: { children: ReactNode }) {
       setQuizAnswer,
       setQuizStep,
       setSpunPerk,
-      openPreview,
-      closePreview,
       openQr,
       closeQr,
-      setWishlistOpen,
     ],
   )
 

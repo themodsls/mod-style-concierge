@@ -10,7 +10,7 @@ export function DirectoryScreen({
 }: {
   brand: BrandId | 'all'
 }) {
-  const { goTo } = useConcierge()
+  const { goTo, openBeautyDay } = useConcierge()
   const [category, setCategory] = useState('all')
 
   const pills =
@@ -59,13 +59,22 @@ export function DirectoryScreen({
             </p>
           )}
         </div>
-        <button
-          type="button"
-          onClick={() => goTo('all')}
-          className="tap border border-tan px-4 font-nav text-xs uppercase tracking-[0.14em]"
-        >
-          View all services
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => goTo('all')}
+            className="tap border border-tan px-4 font-nav text-xs uppercase tracking-[0.14em]"
+          >
+            View all services
+          </button>
+          <button
+            type="button"
+            onClick={openBeautyDay}
+            className="tap border border-gold bg-ivory px-4 font-nav text-xs uppercase tracking-[0.14em]"
+          >
+            Build Your Beauty Day
+          </button>
+        </div>
       </div>
 
       {brand === 'style-lounge' && (

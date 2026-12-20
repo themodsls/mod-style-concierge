@@ -1,4 +1,4 @@
-import { ADDRESS, brands } from '../data/brands'
+import { ADDRESS_FULL, SHARED_HOURS_LINE, brands } from '../data/brands'
 import { useConcierge } from '../context/ConciergeContext'
 import { assetUrl } from '../lib/assets'
 
@@ -7,14 +7,20 @@ export function SiteFooter() {
 
   return (
     <footer className="bg-charcoal text-ivory">
+      <div className="border-b border-ivory/20">
+        <div className="mx-auto max-w-[1180px] px-5 py-8 md:px-8">
+          <p className="font-nav text-[11px] uppercase tracking-[0.18em] text-blush">Visit</p>
+          <p className="mt-3 font-body text-base">{ADDRESS_FULL}</p>
+          <p className="mt-2 max-w-3xl font-body text-sm leading-relaxed text-ivory/80">
+            {SHARED_HOURS_LINE}
+          </p>
+        </div>
+      </div>
       <div className="mx-auto grid max-w-[1180px] gap-10 px-5 py-12 md:grid-cols-2 md:px-8 md:py-16">
         <div>
           <img src={assetUrl('logos/mod-logo-footer.svg')} alt="The MOD Medspa" className="h-8 w-auto" />
           <p className="mt-4 font-body text-sm">{brands.mod.phone}</p>
           <p className="font-body text-sm">{brands.mod.email}</p>
-          <p className="mt-2 max-w-sm font-body text-sm leading-relaxed text-ivory/80">
-            {brands.mod.hours.join(' · ')}
-          </p>
           <div className="mt-5 flex flex-wrap gap-4">
             <a
               href={brands.mod.bookingUrl}
@@ -49,9 +55,6 @@ export function SiteFooter() {
           />
           <p className="mt-4 font-body text-sm">{brands['style-lounge'].phone}</p>
           <p className="font-body text-sm">Bridal: {brands['style-lounge'].email}</p>
-          <p className="mt-2 max-w-sm font-body text-sm leading-relaxed text-ivory/80">
-            {brands['style-lounge'].hours.join(' · ')}
-          </p>
           <div className="mt-5 flex flex-wrap gap-4">
             <a
               href={brands['style-lounge'].bookingUrl}
@@ -82,7 +85,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-ivory/20 px-5 py-5 text-center font-nav text-[11px] uppercase tracking-[0.16em] text-blush md:px-8">
-        Empowering Beauty · {ADDRESS}
+        Empowering Beauty
       </div>
     </footer>
   )

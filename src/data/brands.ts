@@ -4,6 +4,15 @@ import type { BrandId } from '../types'
 export const ADDRESS = '417 North Main Street, Austin, MN'
 export const ADDRESS_FULL = '417 North Main Street, Austin, MN 55912'
 
+export const SHARED_HOURS = [
+  'Mon–Thu 9:00 AM–9:00 PM',
+  'Fri 9:00 AM–7:00 PM',
+  'Sat 8:00 AM–2:00 PM',
+  'Sun Closed',
+] as const
+
+export const SHARED_HOURS_LINE = SHARED_HOURS.join(' · ')
+
 export const brands = {
   mod: {
     id: 'mod' as const,
@@ -15,15 +24,7 @@ export const brands = {
     bookingUrl: 'https://phorest.com/book/salons/themodmedspa',
     giftCardUrl: 'https://gift-cards.phorest.com/salons/themodmedspa',
     instagram: 'https://www.instagram.com/themodmedspa/',
-    hours: [
-      'Mon 9AM–7PM',
-      'Tue 9AM–7PM',
-      'Wed By Appointment Only',
-      'Thu 9AM–7PM',
-      'Fri 9AM–7PM',
-      'Sat By Appointment Only',
-      'Sun Closed',
-    ],
+    hours: SHARED_HOURS,
     logo: assetUrl('logos/mod-logo.svg'),
     logoFooter: assetUrl('logos/mod-logo-footer.svg'),
   },
@@ -37,12 +38,7 @@ export const brands = {
     bookingUrl: 'https://www.phorest.com/salon/thestyleloungesalon1',
     giftCardUrl: 'https://gift-cards.phorest.com/salons/thestyleloungesalon1',
     instagram: 'https://www.instagram.com/styleloungesalon/',
-    hours: [
-      'Mon–Thu 9:00 AM–9:00 PM',
-      'Fri 9:00 AM–7:00 PM',
-      'Sat 8:00 AM–2:00 PM',
-      'Sun Closed',
-    ],
+    hours: SHARED_HOURS,
     logoFull: assetUrl('logos/style-lounge-logo-full.svg'),
     logoDark: assetUrl('logos/style-lounge-logo-dark.svg'),
     logoSmall: assetUrl('logos/style-lounge-logo-small.svg'),

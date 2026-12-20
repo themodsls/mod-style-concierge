@@ -169,6 +169,13 @@ const SKIN_GOAL_MATCHES: Record<string, MatchSeed[]> = {
       why: 'You can also book through The MOD Medspa on Phorest and ask the team how to begin a weight-management conversation.',
     },
   ],
+  consult: [
+    {
+      id: 'mod-consult',
+      plainName: 'Skincare Consultation',
+      why: 'Meet one-on-one with a skin expert to talk through your glow goals and leave with a personalized plan. The consultation value can be applied toward your first service.',
+    },
+  ],
 }
 
 const HAIR_GOAL_MATCHES: Record<string, MatchSeed[]> = {
@@ -317,6 +324,10 @@ function collect(seeds: MatchSeed[], brand: Service['brand']): GuidedMatch[] {
 }
 
 function recommendSkin(answers: QuizAnswers): GuidedMatch[] {
+  if (answers['skin-goal'] === 'consult') {
+    return collect(SKIN_GOAL_MATCHES.consult, 'mod')
+  }
+
   const seeds = [...(SKIN_GOAL_MATCHES[answers['skin-goal']] ?? SKIN_GOAL_MATCHES.brighten)]
 
   if (answers['skin-downtime'] === 'no-downtime' && answers['skin-goal'] === 'brighten') {

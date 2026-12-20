@@ -19,7 +19,9 @@ export function QuizScreen() {
 
     setQuizAnswer(question.id, optionId)
     window.setTimeout(() => {
-      if (quizStep >= questions.length - 1) {
+      if (question.id === 'skin-goal' && optionId === 'consult') {
+        goTo('results')
+      } else if (quizStep >= questions.length - 1) {
         goTo('results')
       } else {
         setQuizStep(quizStep + 1)
@@ -29,24 +31,28 @@ export function QuizScreen() {
 
   return (
     <div
-      className={`fade-up mx-auto px-5 py-8 md:px-8 md:py-12 ${
-        isSkinGoals ? 'max-w-[1080px]' : 'max-w-[820px] py-10 md:py-14'
+      className={`fade-up mx-auto px-5 md:px-8 ${
+        isSkinGoals ? 'max-w-[1080px] py-5 md:py-5' : 'max-w-[820px] py-10 md:py-14'
       }`}
     >
       <QuizNav />
-      <p className="eyebrow mt-8">
+      <p className={`eyebrow ${isSkinGoals ? 'mt-4' : 'mt-8'}`}>
         {QUIZ_TITLE}
         {pathLabel ? ` · ${pathLabel}` : ''}
       </p>
-      <h1 className="mt-3 font-display text-[2.15rem] font-bold leading-[1.1] md:text-[3rem]">
+      <h1
+        className={`mt-3 font-display font-bold leading-[1.1] ${
+          isSkinGoals ? 'text-[1.85rem] md:text-[2.35rem]' : 'text-[2.15rem] md:text-[3rem]'
+        }`}
+      >
         {question.id === 'path' ? QUIZ_TITLE : question.prompt}
       </h1>
-      <p className="mt-4 font-body text-base leading-relaxed text-charcoal/80">
+      <p className={`${isSkinGoals ? 'mt-2' : 'mt-4'} font-body text-base leading-relaxed text-charcoal/80`}>
         {question.id === 'path'
           ? 'Start with Skin at The MOD Medspa or Hair at The Style Lounge Salon. A few short questions follow, in everyday words. This is never a medical assessment.'
           : 'Pick the option that sounds most like you. You do not need to know the treatment name.'}
       </p>
-      <p className="mt-6 font-nav text-[11px] uppercase tracking-[0.16em] text-taupe">
+      <p className={`${isSkinGoals ? 'mt-3' : 'mt-6'} font-nav text-[11px] uppercase tracking-[0.16em] text-taupe`}>
         {question.id === 'path'
           ? 'Start with Skin or Hair'
           : `Question ${quizStep} of ${questions.length - 1}`}
@@ -62,24 +68,33 @@ export function QuizScreen() {
           </div>
         </div>
       ) : isSkinGoals ? (
-        <div className="mt-6 grid gap-3 md:grid-cols-2">
-          {question.options.map((option) => (
-            <button
-              key={option.id}
-              type="button"
-              onClick={() => choose(option.id)}
-              className={`border px-4 py-3.5 text-left md:px-5 md:py-4 ${
-                selected === option.id ? 'border-charcoal bg-white' : 'border-blush bg-white/70'
-              }`}
-            >
-              <span className="block font-display text-[1.15rem] font-semibold leading-snug md:text-[1.25rem]">
-                {option.label}
-              </span>
-              <span className="mt-1 block font-body text-sm leading-relaxed text-charcoal/75">
-                {option.hint}
-              </span>
-            </button>
-          ))}
+        <div className="mt-4 grid gap-2 md:grid-cols-2">
+          {question.options.map((option) => {
+            const isConsult = option.id === 'consult'
+            return (
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => choose(option.id)}
+                className={`border px-4 py-3 text-left md:px-5 md:py-3 ${
+                  isConsult ? 'md:col-span-2 bg-ivory' : ''
+                } ${
+                  selected === option.id
+                    ? 'border-charcoal bg-white'
+                    : isConsult
+                      ? 'border-charcoal/30'
+                      : 'border-blush bg-white/70'
+                }`}
+              >
+                <span className="block font-display text-[1.15rem] font-semibold leading-snug md:text-[1.25rem]">
+                  {option.label}
+                </span>
+                <span className="mt-1 block font-body text-sm leading-relaxed text-charcoal/75">
+                  {option.hint}
+                </span>
+              </button>
+            )
+          })}
         </div>
       ) : (
         <div className="mt-8 border-b border-blush">

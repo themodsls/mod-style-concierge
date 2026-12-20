@@ -86,6 +86,12 @@ export const skinQuestions: QuizQuestion[] = [
         hint: 'Medical weight management, starting with a consultation',
         icon: '',
       },
+      {
+        id: 'consult',
+        label: "I don't know where to start — I'd like to talk to a professional about my options",
+        hint: 'Book a one-on-one consultation with The MOD Medspa team to walk through your goals together',
+        icon: '',
+      },
     ],
   },
   {

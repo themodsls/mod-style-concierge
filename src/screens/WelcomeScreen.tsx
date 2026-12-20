@@ -192,6 +192,14 @@ export function WelcomeScreen() {
                 <div>
                   <h3 className="font-nav text-sm uppercase tracking-[0.12em]">{special.title}</h3>
                   <p className="mt-1 font-body text-sm text-charcoal/75">{special.note}</p>
+                  <a
+                    href={special.bookingUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-link mt-2"
+                  >
+                    Book this special
+                  </a>
                 </div>
                 <p className="font-body text-base text-charcoal">{special.price}</p>
               </article>

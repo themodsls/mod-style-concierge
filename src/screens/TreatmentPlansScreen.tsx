@@ -1,4 +1,3 @@
-import { brands } from '../data/brands'
 import { treatmentPlans } from '../data/treatmentPlans'
 import { useConcierge } from '../context/ConciergeContext'
 
@@ -64,7 +63,7 @@ export function TreatmentPlansScreen() {
                   ))}
                 </ul>
                 <a
-                  href={brands.mod.bookingUrl}
+                  href={plan.bookingUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="btn-book mt-6"

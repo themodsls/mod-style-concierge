@@ -256,11 +256,9 @@ export function getServiceDetail(service: Service): ServiceDetailContent {
 }
 
 export function bookingActionUrl(service: Service) {
-  return service.id === 'mod-weight-loss' && service.infoUrl
-    ? service.infoUrl
-    : service.bookingUrl
+  return service.bookingUrl
 }
 
-export function bookingActionLabel(service: Service) {
-  return service.id === 'mod-weight-loss' ? 'Visit Weight Loss Site' : 'Book on Phorest'
+export function bookingActionLabel(_service: Service) {
+  return 'Book on Phorest'
 }

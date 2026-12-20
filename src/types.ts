@@ -127,4 +127,5 @@ export interface SpecialOffer {
   price: string
   note: string
   photo?: string
+  bookingUrl: string
 }

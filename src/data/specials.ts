@@ -1,4 +1,5 @@
 import { assetUrl } from '../lib/assets'
+import { PHOREST_OFFER } from './phorestLinks'
 import type { SpecialOffer } from '../types'
 
 export const DECEMBER_SPECIALS_THROUGH = 'December 31, 2026'
@@ -11,6 +12,7 @@ export const decemberSpecials: SpecialOffer[] = [
     price: '$12/unit',
     note: 'With Brenda & Amanda · regular $14/unit',
     photo: assetUrl('photos/mod-injectors.jpg'),
+    bookingUrl: PHOREST_OFFER.toxSpecial,
   },
   {
     id: 'special-dermaplane',
@@ -19,6 +21,7 @@ export const decemberSpecials: SpecialOffer[] = [
     price: '$99',
     note: 'Through December 31 · regular $165 facial',
     photo: assetUrl('photos/mod-dermaplane.jpg'),
+    bookingUrl: PHOREST_OFFER.dermaplaneSpecial,
   },
 ]
 

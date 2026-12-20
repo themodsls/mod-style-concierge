@@ -1,4 +1,5 @@
 import { assetUrl } from '../lib/assets'
+import { PHOREST_GENERAL } from './phorestLinks'
 import type { BrandId } from '../types'
 
 export const ADDRESS = '417 North Main Street, Austin, MN'
@@ -21,7 +22,7 @@ export const brands = {
     phone: '(507) 509-9065',
     email: 'hello@themodmedspa.com',
     website: 'https://themodmedspa.com/',
-    bookingUrl: 'https://phorest.com/book/salons/themodmedspa',
+    bookingUrl: PHOREST_GENERAL.mod,
     giftCardUrl: 'https://gift-cards.phorest.com/salons/themodmedspa',
     instagram: 'https://www.instagram.com/themodmedspa/',
     hours: SHARED_HOURS,
@@ -35,7 +36,7 @@ export const brands = {
     phone: '(507) 437-9333',
     email: 'stylelounge.bridal@gmail.com',
     website: 'https://thestyleloungesalon.com/',
-    bookingUrl: 'https://www.phorest.com/salon/thestyleloungesalon1',
+    bookingUrl: PHOREST_GENERAL['style-lounge'],
     giftCardUrl: 'https://gift-cards.phorest.com/salons/thestyleloungesalon1',
     instagram: 'https://www.instagram.com/styleloungesalon/',
     hours: SHARED_HOURS,

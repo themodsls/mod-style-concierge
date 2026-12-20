@@ -125,13 +125,23 @@ export function BeautyEditScreen() {
                   <p className="mt-2 font-body text-sm leading-relaxed text-charcoal/85">{item.note}</p>
                   <div className="mt-3 flex flex-wrap gap-4">
                     {item.serviceId && (
-                      <button
-                        type="button"
-                        onClick={() => openService(item.serviceId!)}
-                        className="text-link"
-                      >
-                        Explore Service
-                      </button>
+                      <>
+                        <a
+                          href={getService(item.serviceId)?.bookingUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="btn-book"
+                        >
+                          Book on Phorest
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => openService(item.serviceId!)}
+                          className="text-link"
+                        >
+                          Explore Service
+                        </button>
+                      </>
                     )}
                     {item.pairingServiceIds?.map((serviceId) => {
                       const service = getService(serviceId)
@@ -171,6 +181,14 @@ export function BeautyEditScreen() {
                 <h3 className="mt-1 font-display text-[1.55rem] leading-tight">{item.title}</h3>
                 <p className="mt-2 font-body text-sm leading-relaxed text-charcoal/85">{item.hook}</p>
                 <div className="mt-3 flex flex-wrap gap-4">
+                  <a
+                    href={getService(item.serviceId)?.bookingUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn-book"
+                  >
+                    Book on Phorest
+                  </a>
                   <button
                     type="button"
                     onClick={() => openService(item.serviceId)}

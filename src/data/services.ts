@@ -1,9 +1,7 @@
 import { assetUrl } from '../lib/assets'
-import { bookingUrlFor, WEIGHT_LOSS_URL } from './brands'
+import { WEIGHT_LOSS_URL } from './brands'
+import { bookingUrlForService } from './phorestLinks'
 import type { Service } from '../types'
-
-const MOD = bookingUrlFor('mod')
-const SL = bookingUrlFor('style-lounge')
 
 export const services: Service[] = [
   {
@@ -14,7 +12,7 @@ export const services: Service[] = [
     price: '$50',
     description:
       'Meet one-on-one with a skin expert to talk through your glow goals and leave with a personalized plan. The consultation value can be applied toward your first service.',
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-consult'),
     tags: ['consult', 'start', 'calm-hydrated', 'expert-chat', 'browsing'],
   },
   {
@@ -25,7 +23,7 @@ export const services: Service[] = [
     price: '$50',
     description:
       'A BroadBand Light consultation to talk through pigment, redness, or acne goals before booking a BBL treatment. The $50 deposit is applied toward treatment or product on the day of the appointment.',
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-bbl-consult'),
     tags: ['consult', 'even-tone', 'expert-chat'],
   },
   {
@@ -36,7 +34,7 @@ export const services: Service[] = [
     price: '$50',
     description:
       'A first visit for new clients who want a detailed consultation and a customized facial. The $50 deposit is applied toward the appointment.',
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-new-client-consult'),
     tags: ['consult', 'start', 'expert-chat'],
   },
   {
@@ -47,7 +45,7 @@ export const services: Service[] = [
     price: '$50',
     description:
       'A consultation with an injector to talk through tox, filler, and natural-looking goals before treatment. The $50 deposit is applied toward treatment or product on the day of the appointment.',
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-injectable-consult'),
     tags: ['consult', 'smooth-expression', 'expert-chat'],
   },
   {
@@ -63,7 +61,7 @@ export const services: Service[] = [
     details:
       'Members receive $1 off per unit. December 2026 special: $12/unit with Brenda & Amanda. Phorest online booking lists the tox appointment at $70.',
     photo: assetUrl('photos/mod-injectors.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-tox'),
     tags: ['smooth-expression', 'instant-glow', 'quick', 'mod-treat'],
   },
   {
@@ -75,7 +73,7 @@ export const services: Service[] = [
     description:
       'Hyaluronic acid gel that restores volume, softens creases, or enhances features such as lips and cheeks. Tailored for natural-looking results.',
     photo: assetUrl('photos/mod-injectors.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-filler'),
     tags: ['smooth-expression', 'event-prep', 'high-impact', 'mod-treat'],
   },
   {
@@ -87,7 +85,7 @@ export const services: Service[] = [
     description:
       'A small amount of tox along the upper lip to relax the muscle and let the lip roll slightly outward for a softer, more visible lip line.',
     photo: assetUrl('photos/mod-injectors.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-lip-flip'),
     tags: ['smooth-expression', 'quick', 'event-prep'],
   },
   {
@@ -98,7 +96,7 @@ export const services: Service[] = [
     price: '$200',
     description:
       'A dissolving treatment for hyaluronic acid filler when you want to reduce or reset previous filler.',
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-filler-dissolve'),
     tags: ['smooth-expression', 'expert-chat'],
   },
   {
@@ -109,7 +107,7 @@ export const services: Service[] = [
     price: '$1100',
     description:
       'Tox treatment for excessive sweating, planned with your injector after a conversation about the treatment area and goals.',
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-hyperhidrosis'),
     tags: ['self-care', 'expert-chat'],
   },
   {
@@ -121,7 +119,7 @@ export const services: Service[] = [
     description:
       'VI Peel + 40 units of Tox in one appointment, for smoother, clearer, more luminous-looking skin in a single visit.',
     photo: assetUrl('photos/mod-tox-vials.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-glowtox'),
     tags: ['glass-skin', 'smooth-expression', 'even-tone', 'high-impact', 'self-care'],
   },
   {
@@ -133,7 +131,7 @@ export const services: Service[] = [
     description:
       'BroadBand Light treatment designed to target acne without the side effects of harsh acne medications or creams.',
     photo: assetUrl('photos/mod-bbl.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-bbl-clear'),
     tags: ['even-tone', 'glass-skin', 'high-impact'],
   },
   {
@@ -145,7 +143,7 @@ export const services: Service[] = [
     description:
       'BroadBand Light treatment that targets the look of age spots, freckles, small vessels, and other visible signs of aging.',
     photo: assetUrl('photos/mod-bbl.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-bbl-young'),
     tags: ['even-tone', 'glass-skin', 'high-impact'],
   },
   {
@@ -157,7 +155,7 @@ export const services: Service[] = [
     description:
       'Forever Young BBL for the full face and neck, for a brighter-looking refresh of sun spots, redness, and uneven tone.',
     photo: assetUrl('photos/mod-bbl.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-bbl-young-face-neck'),
     tags: ['even-tone', 'glass-skin', 'high-impact'],
   },
   {
@@ -169,7 +167,7 @@ export const services: Service[] = [
     description:
       'BBL light treatment for the hands to help reduce the appearance of sun spots and uneven pigmentation.',
     photo: assetUrl('photos/mod-bbl.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-bbl-young-hands'),
     tags: ['even-tone', 'self-care'],
   },
   {
@@ -180,7 +178,7 @@ export const services: Service[] = [
     price: '$150',
     description: 'Forever Young BBL for the neck only.',
     photo: assetUrl('photos/mod-bbl.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-bbl-young-neck'),
     tags: ['even-tone', 'self-care'],
   },
   {
@@ -191,7 +189,7 @@ export const services: Service[] = [
     price: '$200',
     description: 'Forever Young BBL for the neck and chest.',
     photo: assetUrl('photos/mod-bbl.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-bbl-young-neck-chest'),
     tags: ['even-tone', 'self-care'],
   },
   {
@@ -202,7 +200,7 @@ export const services: Service[] = [
     price: '$550',
     description: 'Forever Young BBL covering the face, neck, and chest in one visit.',
     photo: assetUrl('photos/mod-bbl.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-bbl-young-face-neck-chest'),
     tags: ['even-tone', 'high-impact'],
   },
   {
@@ -214,7 +212,7 @@ export const services: Service[] = [
     description:
       'Light-based hair reduction for a small treatment area. Helps slow hair growth and makes body hair finer over time.',
     photo: assetUrl('photos/mod-bbl.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-bbl-bare'),
     tags: ['self-care', 'monthly-glow'],
   },
   {
@@ -226,7 +224,7 @@ export const services: Service[] = [
     description:
       'Laser hair removal for a medium treatment area, to reduce unwanted hair and spend less time shaving or waxing.',
     photo: assetUrl('photos/mod-bbl.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-bbl-bare-medium'),
     tags: ['self-care', 'monthly-glow'],
   },
   {
@@ -238,7 +236,7 @@ export const services: Service[] = [
     description:
       'Laser hair removal for a large treatment area, for smoother skin and a simpler hair-removal routine.',
     photo: assetUrl('photos/mod-bbl.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-bbl-bare-large'),
     tags: ['self-care', 'monthly-glow'],
   },
   {
@@ -250,7 +248,7 @@ export const services: Service[] = [
     description:
       'Laser hair removal for an extra-large treatment area, for smoother skin and less time spent on unwanted hair.',
     photo: assetUrl('photos/mod-bbl.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-bbl-bare-xlarge'),
     tags: ['self-care', 'high-impact'],
   },
   {
@@ -264,7 +262,7 @@ export const services: Service[] = [
     details:
       'Neck add-on $55 · Package of 3: $945 · Package of 6: $1,785. SkinPen is described as the only FDA-approved microneedling device.',
     photo: assetUrl('photos/mod-skinpen.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-skinpen'),
     tags: ['glass-skin', 'even-tone', 'smooth-expression', 'high-impact'],
   },
   {
@@ -276,7 +274,7 @@ export const services: Service[] = [
     description:
       'A customized facial tailored to your skin’s unique needs, leaving your complexion refreshed, hydrated, and glowing.',
     photo: assetUrl('photos/mod-skincare.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-signature-facial'),
     tags: ['calm-hydrated', 'self-care', 'instant-glow'],
   },
   {
@@ -290,7 +288,7 @@ export const services: Service[] = [
     details:
       'Package of 3: $797. Mild to moderate peeling usually starts 2–3 days after and lasts about 5–7 days.',
     photo: assetUrl('photos/mod-vipeel.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-vipeel'),
     tags: ['even-tone', 'glass-skin', 'high-impact'],
   },
   {
@@ -302,7 +300,7 @@ export const services: Service[] = [
     description:
       'A VI Peel for a small body area, for smoother, brighter, more even-looking skin beyond the face.',
     photo: assetUrl('photos/mod-vipeel.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-vipeel-body'),
     tags: ['even-tone', 'self-care'],
   },
   {
@@ -314,7 +312,7 @@ export const services: Service[] = [
     description:
       'The gentlest peel: a quick refresh with no downtime, leaving skin looking brighter and more polished.',
     photo: assetUrl('photos/mod-peel.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-peel-light'),
     tags: ['instant-glow', 'even-tone', 'quick', 'glass-skin'],
   },
   {
@@ -326,7 +324,7 @@ export const services: Service[] = [
     description:
       'Goes deeper than a light peel, with about 1–2 weeks of visible renewal as skin looks smoother, tighter, and brighter.',
     photo: assetUrl('photos/mod-peel.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-peel-medium'),
     tags: ['even-tone', 'high-impact', 'glass-skin'],
     listedOnline: false,
   },
@@ -339,7 +337,7 @@ export const services: Service[] = [
     description:
       'A 3-in-1 facial with gentle exfoliation, oxygenation and nutrient infusion, ultrasound, and a relaxing neo-massage with red light therapy.',
     photo: assetUrl('photos/mod-geneo.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-geneo'),
     tags: ['glass-skin', 'calm-hydrated', 'instant-glow', 'sixty', 'self-care'],
   },
   {
@@ -351,7 +349,7 @@ export const services: Service[] = [
     description:
       'A shorter Geneo visit for guests who want oxygenation, glow, and a polished finish on a tighter schedule.',
     photo: assetUrl('photos/mod-geneo.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-geneo-express'),
     tags: ['instant-glow', 'quick', 'glass-skin', 'calm-hydrated'],
   },
   {
@@ -365,7 +363,7 @@ export const services: Service[] = [
     description:
       'Gentle exfoliation with a sterile surgical-grade blade that removes dead skin cells and peach fuzz, leaving skin brighter and smoother — a beautiful makeup canvas.',
     photo: assetUrl('photos/mod-dermaplane.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-dermaplane'),
     tags: ['instant-glow', 'glass-skin', 'event-prep', 'quick', 'mod-treat'],
   },
   {
@@ -377,7 +375,7 @@ export const services: Service[] = [
     description:
       'A quicker dermaplane visit for instant smoothness and glow before plans, photos, or everyday radiance.',
     photo: assetUrl('photos/mod-dermaplane.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-dermaplane-express'),
     tags: ['instant-glow', 'quick', 'event-prep'],
   },
   {
@@ -389,7 +387,7 @@ export const services: Service[] = [
     description:
       'Add dermaplaning to another facial for extra smoothness and a luminous finish.',
     photo: assetUrl('photos/mod-dermaplane.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-dermaplane-addon'),
     tags: ['instant-glow', 'quick', 'self-care'],
   },
   {
@@ -401,7 +399,7 @@ export const services: Service[] = [
     description:
       'A seasonal dermaplane facial with a warm vanilla-spice finish, listed on the current MOD promotions menu.',
     photo: assetUrl('photos/mod-dermaplane.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-vanilla-spice'),
     tags: ['instant-glow', 'self-care', 'mod-treat'],
   },
   {
@@ -411,7 +409,7 @@ export const services: Service[] = [
     name: 'Add On Hand Treatment',
     price: '$20',
     description: 'A hand treatment add-on to pair with a facial appointment.',
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-hand-addon'),
     tags: ['self-care', 'quick'],
   },
   {
@@ -423,7 +421,7 @@ export const services: Service[] = [
     description:
       'Fuller, more uniform brows that stay in place, lasting up to 6–8 weeks.',
     photo: assetUrl('photos/mod-browlam.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-brow-lam'),
     tags: ['brows-lashes', 'quick', 'instant-glow'],
   },
   {
@@ -435,7 +433,7 @@ export const services: Service[] = [
     description:
       'Lamination plus tint for defined, fluffy brows with a finished, wake-up-ready look.',
     photo: assetUrl('photos/mod-browlam.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-brow-lam-tint'),
     tags: ['brows-lashes', 'event-prep', 'sixty'],
   },
   {
@@ -446,7 +444,7 @@ export const services: Service[] = [
     price: '$25',
     description: 'Tint for more defined, filled-in looking brows.',
     photo: assetUrl('photos/mod-browlam.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-brow-tint'),
     tags: ['brows-lashes', 'quick'],
   },
   {
@@ -457,7 +455,7 @@ export const services: Service[] = [
     price: '$55',
     description: 'Brow wax plus tint for a clean shape and more defined color.',
     photo: assetUrl('photos/mod-wax.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-brow-wax-tint'),
     tags: ['brows-lashes', 'quick'],
   },
   {
@@ -469,7 +467,7 @@ export const services: Service[] = [
     description:
       'Curls and lifts natural lashes from the root for low-maintenance, mascara-free mornings lasting 6–12 weeks.',
     photo: assetUrl('photos/mod-lashlift.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-lash-lift'),
     tags: ['brows-lashes', 'quick', 'event-prep'],
     listedOnline: false,
   },
@@ -481,7 +479,7 @@ export const services: Service[] = [
     price: '$25',
     description: 'Darkens natural lashes for more definition with less daily makeup.',
     photo: assetUrl('photos/mod-lashlift.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-lash-tint'),
     tags: ['brows-lashes', 'quick'],
     listedOnline: false,
   },
@@ -493,7 +491,7 @@ export const services: Service[] = [
     price: '$31',
     description: 'Clean, defined brows with smooth, hair-free skin for several weeks.',
     photo: assetUrl('photos/mod-wax.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-wax-brows'),
     tags: ['brows-lashes', 'quick'],
   },
   {
@@ -507,7 +505,7 @@ export const services: Service[] = [
     details:
       'Brow Wax $31 · Chin $19 · Upper Lip $18 · Lower Lip $16 · Cheek $21 · Full Face $86 · Nose $18 · Neck $19 · Underarm $38 · Stomach Strip $15 · Toe $24 · Full Arm $70 / Half Arm $60 · Bikini: First Time Brazilian $60, Brazilian $88, Bikini Full $77, Bikini Line $66 · Full Chest $52 / Chest Strip $38 · Shoulders $41 · Full Leg $113 / Lower Leg $66 / Upper Leg $72 / Inner Thigh $31 · Full Back $99 / Lower Back $36 / Mid Back $41 / Upper Back $41. Other areas available on request.',
     photo: assetUrl('photos/mod-wax.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-waxing'),
     tags: ['self-care', 'quick', 'monthly-glow'],
   },
   {
@@ -520,7 +518,7 @@ export const services: Service[] = [
       'A physician-backed program that begins with a comprehensive consultation. Registered nurses review medical history and goals, then a tailored plan may include GLP-1 medications, concierge support, a HIPAA-compliant portal, and monthly check-ins.',
     details:
       'Shot and sublingual options are available. Medications are shipped from a 503A pharmacy. To book, schedule an appointment and select “GLP1 Weightloss Program.” This is educational information only and is not a promise of individual outcomes.',
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-weight-loss'),
     infoUrl: WEIGHT_LOSS_URL,
     tags: ['energized-wellness', 'expert-chat', 'self-care'],
   },
@@ -533,7 +531,7 @@ export const services: Service[] = [
     description:
       '10% off retail and additional services, member tox discount of $1/unit, and one monthly service from a curated menu that includes a signature facial, light peel, small-area laser hair removal, Brazilian wax, or $99 toward a future treatment or product.',
     photo: assetUrl('photos/mod-skincare.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-glam'),
     tags: ['monthly-glow', 'self-care', 'mod-treat'],
   },
   {
@@ -545,7 +543,7 @@ export const services: Service[] = [
     description:
       '15% savings, plus Dermaplaning facial, Geneo Facial, and medium-area laser hair removal among monthly options.',
     photo: assetUrl('photos/mod-skincare.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-luxe'),
     tags: ['monthly-glow', 'self-care'],
   },
   {
@@ -557,7 +555,7 @@ export const services: Service[] = [
     description:
       '20% savings, a free enhancement on facials marked *, Medium peel, large-area laser hair removal, and $50 microneedling among member benefits.',
     photo: assetUrl('photos/mod-skincare.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-vip'),
     tags: ['monthly-glow', 'high-impact'],
   },
   {
@@ -569,7 +567,7 @@ export const services: Service[] = [
     description:
       'Through December 31, 2026: neurotoxin / wrinkle relaxer at $12/unit with Brenda & Amanda (regular $14/unit).',
     photo: assetUrl('photos/mod-injectors.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-special-tox'),
     tags: ['smooth-expression', 'mod-treat', 'instant-glow'],
   },
   {
@@ -581,7 +579,7 @@ export const services: Service[] = [
     description:
       'Through December 31, 2026: dermal filler at $650/vial with Brenda & Amanda (regular $700/syringe).',
     photo: assetUrl('photos/mod-tox-vials.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-special-filler'),
     tags: ['event-prep', 'mod-treat'],
     listedOnline: false,
   },
@@ -594,7 +592,7 @@ export const services: Service[] = [
     description:
       'Through December 31, 2026: dermaplaning with Mikayla for $99 (regular $165).',
     photo: assetUrl('photos/mod-dermaplane.jpg'),
-    bookingUrl: MOD,
+    bookingUrl: bookingUrlForService('mod-special-dermaplane'),
     tags: ['instant-glow', 'quick', 'mod-treat'],
   },
   {
@@ -606,7 +604,7 @@ export const services: Service[] = [
     description:
       'Everything in the Signature Haircut plus a Kérastase Fusio Treatment for deeply nourished, radiant hair.',
     photo: assetUrl('photos/sl-cut.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-luxe-cut'),
     tags: ['hair-refresh', 'self-care', 'sixty', 'cut-blowout'],
   },
   {
@@ -618,7 +616,7 @@ export const services: Service[] = [
     description:
       'A tailored cut with consultation, relaxing shampoo massage, and expert styling.',
     photo: assetUrl('photos/sl-cut.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-signature-cut'),
     tags: ['hair-refresh', 'cut-blowout', 'sixty'],
   },
   {
@@ -629,7 +627,7 @@ export const services: Service[] = [
     price: 'From $33',
     description: 'VIP shampoo massage and a custom style for polished, camera-ready hair.',
     photo: assetUrl('photos/sl-blowout.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-blowout'),
     tags: ['instant-glow', 'hair-refresh', 'cut-blowout', 'event-prep', 'quick'],
   },
   {
@@ -640,7 +638,7 @@ export const services: Service[] = [
     price: 'From $32',
     description: 'Classic buzz, modern fade, or something in between.',
     photo: assetUrl('photos/sl-cut.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-clipper'),
     tags: ['hair-refresh', 'cut-blowout', 'quick'],
   },
   {
@@ -651,7 +649,7 @@ export const services: Service[] = [
     price: 'From $32',
     description: 'A quick customized dry cut and re-style.',
     photo: assetUrl('photos/sl-cut.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-express-cut'),
     tags: ['hair-refresh', 'cut-blowout', 'quick'],
   },
   {
@@ -662,7 +660,7 @@ export const services: Service[] = [
     price: 'From $27',
     description: 'A salon haircut for ages 10 and under.',
     photo: assetUrl('photos/sl-cut.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-childrens'),
     tags: ['hair-refresh'],
   },
   {
@@ -673,7 +671,7 @@ export const services: Service[] = [
     price: '$15',
     description: 'Bangs, new or refreshed.',
     photo: assetUrl('photos/sl-style.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-fringe'),
     tags: ['hair-refresh', 'quick', 'cut-blowout'],
   },
   {
@@ -685,7 +683,7 @@ export const services: Service[] = [
     description:
       'Texture, body, volume, or curls for hair longer than the shoulder.',
     photo: assetUrl('photos/sl-style.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-rods-long'),
     tags: ['event-prep', 'bridal-styling', 'self-care'],
   },
   {
@@ -696,7 +694,7 @@ export const services: Service[] = [
     price: 'From $95',
     description: 'Texture, body, volume, or curls for chin-to-shoulder length.',
     photo: assetUrl('photos/sl-style.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-rods-medium'),
     tags: ['event-prep', 'bridal-styling'],
   },
   {
@@ -707,7 +705,7 @@ export const services: Service[] = [
     price: 'From $75',
     description: 'Texture, body, volume, or curls for hair above the chin.',
     photo: assetUrl('photos/sl-blowdry.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-rods-short'),
     tags: ['event-prep', 'bridal-styling'],
   },
   {
@@ -718,7 +716,7 @@ export const services: Service[] = [
     price: 'From $76',
     description: 'All-over, single-shade color from roots to ends.',
     photo: assetUrl('photos/sl-color.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-global-color'),
     tags: ['hair-refresh', 'dimensional-color', 'sixty'],
   },
   {
@@ -729,7 +727,7 @@ export const services: Service[] = [
     price: 'From $58',
     description: 'Blends regrowth and covers grays between color appointments.',
     photo: assetUrl('photos/sl-color.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-root-refresh'),
     tags: ['hair-refresh', 'dimensional-color', 'quick'],
   },
   {
@@ -740,7 +738,7 @@ export const services: Service[] = [
     price: 'From $47',
     description: 'A quick touch-up along the part line and hairline.',
     photo: assetUrl('photos/sl-color.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-express-root'),
     tags: ['hair-refresh', 'quick', 'dimensional-color'],
   },
   {
@@ -752,7 +750,7 @@ export const services: Service[] = [
     description:
       'Multiple tones with 35+ foils or balayage for a bold transformation.',
     photo: assetUrl('photos/sl-color.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-transformational'),
     tags: ['dimensional-color', 'high-impact', 'hair-refresh'],
   },
   {
@@ -763,7 +761,7 @@ export const services: Service[] = [
     price: 'From $103',
     description: 'All-over bleach and tone for smooth, even blonde.',
     photo: assetUrl('photos/sl-extensions-result.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-blonding'),
     tags: ['dimensional-color', 'high-impact', 'even-tone'],
   },
   {
@@ -774,7 +772,7 @@ export const services: Service[] = [
     price: 'From $100',
     description: 'Highlights and/or lowlights throughout (25+ foils).',
     photo: assetUrl('photos/sl-color.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-full-dimensional'),
     tags: ['dimensional-color', 'hair-refresh', 'high-impact'],
   },
   {
@@ -785,7 +783,7 @@ export const services: Service[] = [
     price: 'From $70',
     description: 'Dimension on the crown, top, and sides (15–25 foils).',
     photo: assetUrl('photos/sl-color.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-partial-dimensional'),
     tags: ['dimensional-color', 'hair-refresh'],
   },
   {
@@ -796,7 +794,7 @@ export const services: Service[] = [
     price: 'From $65',
     description: 'Refresh existing highlights (8–15 foils).',
     photo: assetUrl('photos/sl-color.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-maintenance-dimension'),
     tags: ['dimensional-color', 'hair-refresh', 'sixty'],
   },
   {
@@ -807,7 +805,7 @@ export const services: Service[] = [
     price: 'From $46',
     description: 'A subtle highlight or lowlight add-on (1–8 foils).',
     photo: assetUrl('photos/sl-color.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-micro-dimensional'),
     tags: ['dimensional-color', 'quick'],
   },
   {
@@ -820,7 +818,7 @@ export const services: Service[] = [
       'A complimentary consultation with a Certified Easihair Pro extension stylist. Extension pricing is shared during the consultation.',
     details: 'Call (507) 437-9333 or book the consultation on Phorest.',
     photo: assetUrl('photos/sl-extensions-install.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-extension-consult'),
     tags: ['fuller-longer', 'expert-chat'],
   },
   {
@@ -831,7 +829,7 @@ export const services: Service[] = [
     price: '$0',
     description:
       'A REVIVE extension consultation. Pricing for the extension service is shared during the consult.',
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-revive-consult'),
     tags: ['fuller-longer', 'expert-chat'],
   },
   {
@@ -845,7 +843,7 @@ export const services: Service[] = [
     details:
       'Free extension consultation by calling (507) 437-9333. Custom trim by a stylist is required. Reapplication recommended every 6–10 weeks. 50% deposit to reserve.',
     photo: assetUrl('photos/sl-extensions-install.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-handtied'),
     tags: ['fuller-longer', 'high-impact', 'self-care'],
   },
   {
@@ -859,7 +857,7 @@ export const services: Service[] = [
     details:
       'A full length transformation can be done in under 60 minutes. Free consultation: (507) 437-9333.',
     photo: assetUrl('photos/sl-extensions-result.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-tapein'),
     tags: ['fuller-longer', 'high-impact', 'event-prep'],
   },
   {
@@ -871,7 +869,7 @@ export const services: Service[] = [
     description:
       'Keratin-bonded individual extensions for long-lasting, natural-looking volume and length.',
     photo: assetUrl('photos/sl-extensions-result.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-ktip'),
     tags: ['fuller-longer', 'high-impact'],
   },
   {
@@ -882,7 +880,7 @@ export const services: Service[] = [
     price: '$0',
     description:
       'Ask the Style Lounge team about hair toppers. Details and pricing are shared during a consultation; call (507) 437-9333.',
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-toppers'),
     tags: ['fuller-longer', 'expert-chat'],
   },
   {
@@ -894,7 +892,7 @@ export const services: Service[] = [
     description:
       'Two bead placements of glitter tinsel for a little fun in the hair, available in a variety of colors.',
     photo: assetUrl('photos/sl-style.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-tinsel'),
     tags: ['event-prep', 'quick', 'self-care'],
   },
   {
@@ -906,7 +904,7 @@ export const services: Service[] = [
     description:
       'Clarifying and strengthening care for healthy, shiny, smooth, strong hair.',
     photo: assetUrl('photos/sl-shampoo.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-premiere'),
     tags: ['self-care', 'hair-refresh', 'sixty'],
   },
   {
@@ -918,7 +916,7 @@ export const services: Service[] = [
     description:
       'A custom add-on to any haircut or color for a nourishing boost.',
     photo: assetUrl('photos/sl-shampoo.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-fusio'),
     tags: ['self-care', 'hair-refresh', 'quick'],
   },
   {
@@ -930,7 +928,7 @@ export const services: Service[] = [
     description:
       'A quick, targeted treatment designed to rescue damaged or distressed hair in one session, repairing and strengthening for a healthier-looking finish.',
     photo: assetUrl('photos/sl-shampoo.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-lanza-emergency'),
     tags: ['self-care', 'hair-refresh'],
   },
   {
@@ -942,7 +940,7 @@ export const services: Service[] = [
     description:
       'A nourishing salon treatment that helps repair damage, strengthen strands, and restore shine.',
     photo: assetUrl('photos/sl-shampoo.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-lanza-ultimate'),
     tags: ['self-care', 'hair-refresh', 'sixty'],
   },
   {
@@ -954,7 +952,7 @@ export const services: Service[] = [
     description:
       'Add-on to a haircut or blowout: soothing scalp massage with nourishing masks and essential oils.',
     photo: assetUrl('photos/sl-shampoo.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-scalp'),
     tags: ['calm-hydrated', 'self-care', 'sixty'],
     listedOnline: false,
   },
@@ -967,7 +965,7 @@ export const services: Service[] = [
     description:
       'Added to color or lightener services to repair and strengthen bonds.',
     photo: assetUrl('photos/sl-color.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-k18'),
     tags: ['dimensional-color', 'hair-refresh'],
     listedOnline: false,
   },
@@ -979,7 +977,7 @@ export const services: Service[] = [
     price: '$0',
     description:
       'A complimentary consult with your service provider to talk through questions before you book.',
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-consult'),
     tags: ['expert-chat', 'start'],
   },
   {
@@ -990,7 +988,7 @@ export const services: Service[] = [
     price: '$0',
     description:
       'An extended consultation for new guests who want a personalized conversation about hair goals and a customized approach.',
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-new-guest-consult'),
     tags: ['expert-chat', 'start'],
   },
   {
@@ -1003,7 +1001,7 @@ export const services: Service[] = [
       'In-salon bridal styling for the wedding day. Brides booking in-salon services receive 15% off spa services at The MOD Medspa.',
     details: 'Email stylelounge.bridal@gmail.com or call (507) 437-9333. Arriving with wet hair adds $10.',
     photo: assetUrl('photos/sl-bridal.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-bridal-event'),
     tags: ['event-prep', 'bridal-styling', 'high-impact'],
     listedOnline: false,
   },
@@ -1015,7 +1013,7 @@ export const services: Service[] = [
     price: '$95+',
     description: 'Event styling that begins with wet hair.',
     photo: assetUrl('photos/sl-bridal.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-event-wet'),
     tags: ['event-prep', 'bridal-styling'],
     listedOnline: false,
   },
@@ -1027,7 +1025,7 @@ export const services: Service[] = [
     price: '$85+',
     description: 'Polished event styling for celebrations, photos, and special nights.',
     photo: assetUrl('photos/sl-style.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-event-style'),
     tags: ['event-prep', 'bridal-styling', 'instant-glow'],
     listedOnline: false,
   },
@@ -1039,7 +1037,7 @@ export const services: Service[] = [
     price: '$80+',
     description: 'Airbrush makeup for bridal and event days.',
     photo: assetUrl('photos/sl-bridal.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-airbrush'),
     tags: ['event-prep', 'bridal-styling', 'instant-glow'],
     listedOnline: false,
   },
@@ -1051,7 +1049,7 @@ export const services: Service[] = [
     price: '$51+',
     description: 'Gentle event styling for flower girls.',
     photo: assetUrl('photos/sl-bridal.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-flower-girl'),
     tags: ['event-prep', 'bridal-styling'],
     listedOnline: false,
   },
@@ -1063,7 +1061,7 @@ export const services: Service[] = [
     price: '$48+',
     description: 'A special-occasion blowout with a finished, lasting style.',
     photo: assetUrl('photos/sl-blowout.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-event-blowout'),
     tags: ['event-prep', 'bridal-styling', 'cut-blowout'],
     listedOnline: false,
   },
@@ -1075,7 +1073,7 @@ export const services: Service[] = [
     price: '$15+',
     description: 'Lash application to complete a bridal or event look.',
     photo: assetUrl('photos/sl-bridal.jpg'),
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-lash-app'),
     tags: ['event-prep', 'bridal-styling', 'brows-lashes'],
     listedOnline: false,
   },
@@ -1086,7 +1084,7 @@ export const services: Service[] = [
     name: 'Brow Arching',
     price: '$19',
     description: 'Shape and define brows with a clean arch.',
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-brow-arching'),
     tags: ['brows-lashes', 'quick', 'sl-treat'],
   },
   {
@@ -1096,7 +1094,7 @@ export const services: Service[] = [
     name: 'Brow Tint',
     price: '$15',
     description: 'Soft tint for more defined, filled-in looking brows.',
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-brow-tint'),
     tags: ['brows-lashes', 'quick'],
   },
   {
@@ -1106,7 +1104,7 @@ export const services: Service[] = [
     name: 'Chin Wax',
     price: '$15',
     description: 'Smooth, hair-free chin with a quick salon wax.',
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-chin-wax'),
     tags: ['quick', 'self-care'],
   },
   {
@@ -1116,7 +1114,7 @@ export const services: Service[] = [
     name: 'Lip Wax',
     price: '$11',
     description: 'A quick lip wax for a smooth finish.',
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-lip-wax'),
     tags: ['quick'],
   },
   {
@@ -1126,7 +1124,7 @@ export const services: Service[] = [
     name: 'Unibrow Wax',
     price: '$7',
     description: 'A tidy mid-brow wax between fuller brow appointments.',
-    bookingUrl: SL,
+    bookingUrl: bookingUrlForService('sl-mid-brow'),
     tags: ['brows-lashes', 'quick'],
   },
 ]

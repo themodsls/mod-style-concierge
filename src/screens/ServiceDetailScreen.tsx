@@ -117,7 +117,7 @@ export function ServiceDetailScreen() {
         <section className="mt-10 border-t border-blush pt-8">
           <h2 className="brand-display text-[1.7rem]">Related Services</h2>
           <p className="mt-2 font-body text-sm text-charcoal/75">
-            A natural pairing from both sister studios.
+            A natural pairing from both studios.
           </p>
           {service.category === 'bridal' && (
             <p className="mt-2 font-body text-sm">

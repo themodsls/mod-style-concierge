@@ -1,6 +1,5 @@
 import { CherryFinancingBand } from '../components/CherryFinancing'
 import { StartGuideBand } from '../components/StartGuideBand'
-import { ADDRESS } from '../data/brands'
 import { bridalCrossPromo, DECEMBER_SPECIALS_THROUGH, decemberSpecials } from '../data/specials'
 import { useConcierge } from '../context/ConciergeContext'
 import { assetUrl } from '../lib/assets'
@@ -20,12 +19,11 @@ export function WelcomeScreen() {
 
       <section className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16">
         <p className="eyebrow">417 North Main Street, Austin, MN</p>
-        <h1 className="mt-3 max-w-3xl font-display text-[2.15rem] leading-[1.1] text-charcoal md:text-[3.15rem]">
-          Empowering Beauty
+        <h1 className="mt-3 max-w-4xl text-balance font-display text-[1.9rem] leading-[1.12] text-charcoal sm:text-[2.25rem] md:text-[2.85rem] lg:text-[3.15rem]">
+          Welcome to The Style Lounge Salon and The MOD Medspa.
         </h1>
-        <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-charcoal/85 md:text-lg">
-          Two sister studios under one roof. The MOD Medspa and The Style Lounge Salon share a
-          downtown destination at {ADDRESS}.
+        <p className="mt-4 max-w-3xl font-display text-[1.4rem] leading-snug text-charcoal md:text-[1.85rem]">
+          Together, we are Empowering Beauty.
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-8">
           <img src={assetUrl('logos/mod-logo.svg')} alt="The MOD Medspa" className="h-8 w-auto" />
@@ -34,6 +32,64 @@ export function WelcomeScreen() {
             alt="The Style Lounge Salon"
             className="h-12 w-auto"
           />
+        </div>
+
+        <div className="mt-12 grid gap-10 border-t border-blush pt-10 md:mt-14 md:grid-cols-2 md:gap-14 md:pt-12">
+          <article>
+            <h2 className="font-display text-[1.45rem] leading-tight text-charcoal md:text-[1.65rem]">
+              Our Story
+            </h2>
+            <p className="mt-4 font-body text-base leading-relaxed text-charcoal/85">
+              The Style Lounge Salon has been part of downtown Austin since 2010, founded by Lindsey
+              Compton to bring elevated hair artistry and a warm, personal salon experience home to
+              our community. In 2022, Lindsey and Betsy Morem launched The MOD Medspa to bring that
+              same standard to medical aesthetics and advanced skincare—so neighbors wouldn't have to
+              travel to Rochester or the Twin Cities for trusted, approachable care. Today, both
+              studios are reunited under one restored historic roof at 417 North Main Street.
+            </p>
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              <figure>
+                <img
+                  src={assetUrl('photos/mod-team-group.jpg')}
+                  alt="The MOD Medspa team"
+                  className="aspect-[4/3] w-full object-cover object-center"
+                />
+                <figcaption className="mt-2 font-nav text-[11px] uppercase tracking-[0.14em] text-taupe">
+                  The MOD Medspa
+                </figcaption>
+              </figure>
+              <figure>
+                <img
+                  src={assetUrl('assets/style-lounge-hero-team.jpg')}
+                  alt="The Style Lounge Salon team"
+                  className="aspect-[4/3] w-full object-cover object-[center_28%]"
+                />
+                <figcaption className="mt-2 font-nav text-[11px] uppercase tracking-[0.14em] text-taupe">
+                  The Style Lounge Salon
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+          <article>
+            <h2 className="font-display text-[1.45rem] leading-tight text-charcoal md:text-[1.65rem]">
+              Our Why
+            </h2>
+            <p className="mt-4 font-body text-base leading-relaxed text-charcoal/85">
+              We believe living in a smaller community should never mean compromising on quality,
+              expertise, or how you feel when you walk through the door. Whether you're sitting in a
+              styling chair or exploring skincare and aesthetic treatments for the first time, our
+              why is simple: helping you feel seen, heard, educated, and genuinely
+              confident—never intimidated—while building meaningful careers for our team and
+              investing in a thriving downtown Austin we're proud to call home.
+            </p>
+            <img
+              src={assetUrl('photos/betsy-lindsey-our-why.jpg')}
+              alt="Lindsey Compton and Betsy Morem, founders of The Style Lounge Salon and The MOD Medspa"
+              width={456}
+              height={375}
+              className="mt-6 h-auto w-full max-w-[456px] object-cover"
+            />
+          </article>
         </div>
       </section>
 
@@ -47,7 +103,7 @@ export function WelcomeScreen() {
           <div className="flex flex-col justify-center px-5 py-10 md:px-10">
             <p className="eyebrow">One destination</p>
             <h2 className="mt-3 font-display text-[1.7rem] leading-tight md:text-[2rem]">
-              Skin, hair, and a slower kind of visit
+              Luxury Hair and Skin - Under One Roof
             </h2>
             <p className="mt-4 font-body text-base leading-relaxed text-charcoal/85">
               Walk in for a facial, a color appointment, or both. The reception and retail lounge

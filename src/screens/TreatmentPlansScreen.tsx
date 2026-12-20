@@ -7,7 +7,7 @@ export function TreatmentPlansScreen() {
 
   return (
     <div className="fade-up">
-      <section className="bg-charcoal text-ivory">
+      <section className="bg-espresso text-ivory">
         <div className="mx-auto max-w-[1180px] px-5 py-6 md:px-8 md:py-6">
           <div className="flex flex-wrap items-center gap-5">
             <button type="button" onClick={goBack} className="text-link text-ivory">
@@ -17,7 +17,7 @@ export function TreatmentPlansScreen() {
               Home
             </button>
           </div>
-          <p className="mt-8 font-nav text-[11px] uppercase tracking-[0.2em] text-ochre">
+          <p className="mt-8 font-nav text-[11px] uppercase tracking-[0.2em] text-camel">
             The MOD Medspa
           </p>
           <h1 className="mt-3 max-w-3xl font-display text-[2.15rem] font-bold leading-[1.1] md:text-[2.5rem]">
@@ -30,7 +30,7 @@ export function TreatmentPlansScreen() {
         </div>
       </section>
 
-      <section className="bg-peach">
+      <section className="bg-plaster">
         <div className="mx-auto grid max-w-[1180px] gap-6 px-5 py-8 md:grid-cols-3 md:px-8 md:py-8">
           {treatmentPlans.map((plan) => (
             <article key={plan.id} className="flex flex-col bg-ivory shadow-sm">
@@ -47,7 +47,7 @@ export function TreatmentPlansScreen() {
               <div className="flex flex-1 flex-col px-5 py-4">
                 {plan.bestFor && (
                   <p className="font-body text-sm leading-relaxed text-charcoal/85">
-                    <span className="font-nav text-[11px] uppercase tracking-[0.16em] text-terracotta">
+                    <span className="font-nav text-[11px] uppercase tracking-[0.16em] text-brick">
                       Best for:{' '}
                     </span>
                     {plan.bestFor}
@@ -55,7 +55,7 @@ export function TreatmentPlansScreen() {
                 )}
                 <ul className={`space-y-2 ${plan.bestFor ? 'mt-4' : ''}`}>
                   {plan.includes.map((item) => (
-                    <li key={item} className="border-t border-clay/50 pt-2 font-body text-sm leading-relaxed text-charcoal">
+                    <li key={item} className="border-t border-stone pt-2 font-body text-sm leading-relaxed text-charcoal">
                       {item}
                     </li>
                   ))}

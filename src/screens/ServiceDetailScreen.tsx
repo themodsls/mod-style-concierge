@@ -32,7 +32,7 @@ export function ServiceDetailScreen() {
     .filter((item) => Boolean(item))
 
   return (
-    <div className={`fade-up ${service.brand === 'mod' ? 'bg-blush' : 'bg-palemint'}`}>
+    <div className={`fade-up ${service.brand === 'mod' ? 'bg-linen' : 'bg-terrazzo'}`}>
       {service.photo ? (
         <img
           src={service.photo}

@@ -11,19 +11,19 @@ export function WelcomeScreen() {
 
   return (
     <div className="fade-up">
-      <section className="border-b-4 border-teal bg-gradient-to-r from-peach via-blush to-peach">
+      <section className="border-b-4 border-brick bg-walnut text-ivory">
         <div className="mx-auto max-w-[1180px] px-5 pb-4 pt-4 md:px-8 md:pb-5 md:pt-5">
-          <p className="eyebrow">417 North Main Street, Austin, MN</p>
-          <h1 className="mt-2 max-w-4xl text-balance font-display text-[1.7rem] font-bold leading-[1.12] text-charcoal sm:mt-3 sm:text-[2.25rem] md:text-[2.85rem] lg:text-[3.15rem]">
+          <p className="font-nav text-[11px] uppercase tracking-[0.2em] text-camel">417 North Main Street, Austin, MN</p>
+          <h1 className="mt-2 max-w-4xl text-balance font-display text-[1.7rem] font-bold leading-[1.12] text-ivory sm:mt-3 sm:text-[2.25rem] md:text-[2.85rem] lg:text-[3.15rem]">
             Welcome to The Style Lounge Salon and The MOD Medspa.
           </h1>
-          <p className="mt-2 max-w-3xl font-display text-[1.25rem] font-semibold leading-snug text-charcoal sm:mt-3 md:text-[1.85rem]">
+          <p className="mt-2 max-w-3xl font-display text-[1.25rem] font-semibold leading-snug text-ivory sm:mt-3 md:text-[1.85rem]">
             Together, we are Empowering Beauty.
           </p>
         </div>
       </section>
 
-      <section className="bg-peach">
+      <section className="bg-ivory">
         <div className="mx-auto max-w-[1180px] px-5 py-3 md:px-8 md:py-4">
           <p className="eyebrow">{QUIZ_TITLE}</p>
           <h2 className="mt-2 font-display text-[1.7rem] font-bold leading-tight sm:text-[1.9rem] md:text-[2.45rem]">
@@ -44,7 +44,7 @@ export function WelcomeScreen() {
       </section>
 
       <section className="grid md:grid-cols-2">
-        <article className="border-t-4 border-terracotta bg-blush">
+        <article className="border-t-4 border-brick bg-linen">
           <img
             src={assetUrl('photos/mod-team-group.jpg')}
             alt="The MOD Medspa team"
@@ -62,7 +62,7 @@ export function WelcomeScreen() {
             </button>
           </div>
         </article>
-        <article className="border-t-4 border-teal bg-paleblue">
+        <article className="border-t-4 border-walnut bg-terrazzo">
           <img
             src={assetUrl('assets/style-lounge-hero-team.jpg')}
             alt="The Style Lounge Salon team in front of the arched styling stations"
@@ -88,9 +88,9 @@ export function WelcomeScreen() {
         </article>
       </section>
 
-      <section className="bg-peach">
+      <section className="bg-plaster">
         <div className="mx-auto grid max-w-[1180px] gap-8 px-5 py-12 md:grid-cols-2 md:gap-10 md:px-8 md:py-16">
-          <article className="border-l-4 border-terracotta bg-blush/70 px-5 py-6">
+          <article className="border-l-4 border-brick bg-linen px-5 py-6">
             <h2 className="font-display text-[1.45rem] font-bold leading-tight text-charcoal md:text-[1.65rem]">
               Our Story
             </h2>
@@ -109,7 +109,7 @@ export function WelcomeScreen() {
                   alt="The MOD Medspa team"
                   className="aspect-[4/3] w-full object-cover object-center"
                 />
-                <figcaption className="mt-2 font-nav text-[11px] uppercase tracking-[0.14em] text-terracotta">
+                <figcaption className="mt-2 font-nav text-[11px] uppercase tracking-[0.14em] text-brick">
                   The MOD Medspa
                 </figcaption>
               </figure>
@@ -119,17 +119,17 @@ export function WelcomeScreen() {
                   alt="The Style Lounge Salon team"
                   className="aspect-[4/3] w-full object-cover object-[center_28%]"
                 />
-                <figcaption className="mt-2 font-nav text-[11px] uppercase tracking-[0.14em] text-teal">
+                <figcaption className="mt-2 font-nav text-[11px] uppercase tracking-[0.14em] text-walnut">
                   The Style Lounge Salon
                 </figcaption>
               </figure>
             </div>
           </article>
-          <article className="border-l-4 border-teal bg-sage/80 px-5 py-6">
-            <h2 className="font-display text-[1.45rem] font-bold leading-tight text-charcoal md:text-[1.65rem]">
+          <article className="border-l-4 border-brass bg-walnut px-5 py-6 text-ivory">
+            <h2 className="font-display text-[1.45rem] font-bold leading-tight text-ivory md:text-[1.65rem]">
               Our Why
             </h2>
-            <p className="mt-4 font-body text-base leading-relaxed text-charcoal/85">
+            <p className="mt-4 font-body text-base leading-relaxed text-ivory/90">
               We believe living in a smaller community should never mean compromising on quality,
               expertise, or how you feel when you walk through the door. Whether you're sitting in a
               styling chair or exploring skincare and aesthetic treatments for the first time, our
@@ -156,7 +156,7 @@ export function WelcomeScreen() {
         />
       </section>
 
-      <section className="bg-teal text-white">
+      <section className="bg-espresso text-ivory">
         <div className="mx-auto grid max-w-[1180px] md:grid-cols-[1.15fr_0.85fr]">
           <img
             src={assetUrl('photos/reception.jpg')}
@@ -164,11 +164,11 @@ export function WelcomeScreen() {
             className="h-[320px] w-full object-cover md:h-full md:min-h-[420px]"
           />
           <div className="flex flex-col justify-center px-5 py-10 md:px-10">
-            <p className="font-nav text-[11px] uppercase tracking-[0.2em] text-paleblue">One destination</p>
+            <p className="font-nav text-[11px] uppercase tracking-[0.2em] text-brass">One destination</p>
             <h2 className="mt-3 font-display text-[1.7rem] font-bold leading-tight md:text-[2rem]">
               Luxury Hair and Skin - Under One Roof
             </h2>
-            <p className="mt-4 font-body text-base leading-relaxed text-white/90">
+            <p className="mt-4 font-body text-base leading-relaxed text-ivory/90">
               Walk in for a facial, a color appointment, or both. The reception and retail lounge
               open onto both studios, so a beauty day can move easily from one chair to the next.
             </p>
@@ -176,7 +176,7 @@ export function WelcomeScreen() {
         </div>
       </section>
 
-      <section className="bg-sage">
+      <section className="bg-stone">
         <div className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -196,7 +196,7 @@ export function WelcomeScreen() {
               </article>
             ))}
             <p className="border-t border-clay pt-5 font-body text-sm leading-relaxed text-charcoal/80">
-              <span className="font-nav text-[11px] uppercase tracking-[0.16em] text-terracotta">
+              <span className="font-nav text-[11px] uppercase tracking-[0.16em] text-brick">
                 {bridalCrossPromo.title}.{' '}
               </span>
               {bridalCrossPromo.detail}
@@ -205,14 +205,14 @@ export function WelcomeScreen() {
         </div>
       </section>
 
-      <section className="bg-paleblue">
+      <section className="bg-terrazzo">
         <div className="mx-auto max-w-[1024px] px-5 py-12 md:px-8 md:py-16">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="font-nav text-[11px] uppercase tracking-[0.2em] text-teal">Instagram</p>
+              <p className="font-nav text-[11px] uppercase tracking-[0.2em] text-sagedeep">Instagram</p>
               <h2 className="mt-2 font-display text-[1.7rem] font-bold md:text-[2rem]">From both studios</h2>
             </div>
-            <button type="button" onClick={() => goTo('instagram')} className="text-link text-teal">
+            <button type="button" onClick={() => goTo('instagram')} className="text-link text-walnut">
               See Instagram
             </button>
           </div>
@@ -220,23 +220,23 @@ export function WelcomeScreen() {
             Current posts from @themodmedspa and @styleloungesalon.
           </p>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
-            <button type="button" onClick={() => goTo('instagram')} className="border-t-4 border-terracotta bg-blush p-3 text-left">
+            <button type="button" onClick={() => goTo('instagram')} className="border-t-4 border-brick bg-linen p-3 text-left">
               <img
                 src={assetUrl('photos/team-duo.jpg')}
                 alt="Two MOD Medspa providers together"
                 className="h-64 w-full object-cover object-top"
               />
-              <p className="mt-3 font-nav text-[11px] uppercase tracking-[0.16em] text-terracotta">
+              <p className="mt-3 font-nav text-[11px] uppercase tracking-[0.16em] text-brick">
                 @themodmedspa
               </p>
             </button>
-            <button type="button" onClick={() => goTo('instagram')} className="border-t-4 border-teal bg-palemint p-3 text-left">
+            <button type="button" onClick={() => goTo('instagram')} className="border-t-4 border-walnut bg-ivory p-3 text-left">
               <img
                 src={assetUrl('assets/style-lounge-styling-stations-in-action.jpg')}
                 alt="Stylists working with clients at The Style Lounge Salon"
                 className="h-64 w-full object-cover object-center"
               />
-              <p className="mt-3 font-nav text-[11px] uppercase tracking-[0.16em] text-teal">
+              <p className="mt-3 font-nav text-[11px] uppercase tracking-[0.16em] text-walnut">
                 @styleloungesalon
               </p>
             </button>
@@ -246,30 +246,30 @@ export function WelcomeScreen() {
 
       <CherryFinancingBand />
 
-      <section className="bg-charcoal text-ivory">
+      <section className="bg-espresso text-ivory">
         <div className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16">
-          <p className="font-nav text-[11px] uppercase tracking-[0.2em] text-ochre">Ways to explore</p>
+          <p className="font-nav text-[11px] uppercase tracking-[0.2em] text-brass">Ways to explore</p>
           <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            <button type="button" onClick={() => startQuiz()} className="border-t-4 border-terracotta bg-ivory/5 pt-4 text-left">
+            <button type="button" onClick={() => startQuiz()} className="border-t-4 border-brick bg-ivory/5 pt-4 text-left">
               <h3 className="font-display text-2xl font-bold">{QUIZ_TITLE}</h3>
               <p className="mt-2 font-body text-sm leading-relaxed text-ivory/80">
                 Choose Skin or Hair, then answer a short questionnaire in everyday words. Never a
                 medical assessment.
               </p>
             </button>
-            <button type="button" onClick={() => goTo('treatment-plans')} className="border-t-4 border-ochre bg-ivory/5 pt-4 text-left">
+            <button type="button" onClick={() => goTo('treatment-plans')} className="border-t-4 border-brass bg-ivory/5 pt-4 text-left">
               <h3 className="font-display text-2xl font-bold">Total transformation</h3>
               <p className="mt-2 font-body text-sm leading-relaxed text-ivory/80">
                 See MOD REFINE, MOD RENEW, and MOD TRANSFORM, then book a consultation.
               </p>
             </button>
-            <button type="button" onClick={openBeautyDay} className="border-t-4 border-teal bg-ivory/5 pt-4 text-left">
+            <button type="button" onClick={openBeautyDay} className="border-t-4 border-cognac bg-ivory/5 pt-4 text-left">
               <h3 className="font-display text-2xl font-bold">Build Your Beauty Day</h3>
               <p className="mt-2 font-body text-sm leading-relaxed text-ivory/80">
                 Save services from both studios and book each stop from one place.
               </p>
             </button>
-            <button type="button" onClick={() => goTo('beauty-edit')} className="border-t-4 border-blush bg-ivory/5 pt-4 text-left">
+            <button type="button" onClick={() => goTo('beauty-edit')} className="border-t-4 border-linen bg-ivory/5 pt-4 text-left">
               <h3 className="font-display text-2xl font-bold">The Beauty Edit</h3>
               <p className="mt-2 font-body text-sm leading-relaxed text-ivory/80">
                 Seasonal notes, team spotlights, and treatment stories from both studios.

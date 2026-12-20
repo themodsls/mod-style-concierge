@@ -25,8 +25,8 @@ export const treatmentPlans: TreatmentPlan[] = [
       '2 Geneo facials (quarterly frequency)',
       'Cleanser & sunscreen',
     ],
-    badgeClass: 'bg-charcoal text-ivory',
-    headerClass: 'bg-blush text-charcoal',
+    badgeClass: 'bg-walnut text-ivory',
+    headerClass: 'bg-stone text-charcoal',
   },
   {
     id: 'mod-renew',
@@ -41,8 +41,8 @@ export const treatmentPlans: TreatmentPlan[] = [
       'Jan Marini skincare kit',
       '1 Neurotoxin (wrinkle relaxer) treatment (units reviewed at consultation)',
     ],
-    badgeClass: 'bg-palemint text-teal',
-    headerClass: 'bg-teal text-white',
+    badgeClass: 'bg-ivory text-sagedeep',
+    headerClass: 'bg-sagedeep text-white',
   },
   {
     id: 'mod-transform',
@@ -57,7 +57,7 @@ export const treatmentPlans: TreatmentPlan[] = [
       'Jan Marini skincare kit + Retinol',
       '3 Neurotoxin (wrinkle relaxer) treatments',
     ],
-    badgeClass: 'bg-ochre text-charcoal',
-    headerClass: 'bg-terracotta text-ivory',
+    badgeClass: 'bg-brass text-walnut',
+    headerClass: 'bg-walnut text-white',
   },
 ]

@@ -40,9 +40,9 @@ export function DirectoryScreen({
   const isSalon = brand === 'style-lounge'
 
   return (
-    <div className={`fade-up ${isMod ? 'bg-ivory' : isSalon ? 'bg-palemint' : 'bg-peach'}`}>
+    <div className={`fade-up ${isMod ? 'bg-ivory' : isSalon ? 'bg-terrazzo' : 'bg-plaster'}`}>
       {isMod && (
-        <section className="border-b-4 border-terracotta bg-blush">
+        <section className="border-b-4 border-brick bg-linen">
         <div className="mx-auto grid max-w-[1180px] md:grid-cols-[0.9fr_1.1fr]">
           <div className="flex flex-col justify-center px-5 py-10 md:px-8 md:py-14">
             <img src={assetUrl('logos/mod-logo.svg')} alt="The MOD Medspa" className="h-8 w-auto" />
@@ -84,9 +84,9 @@ export function DirectoryScreen({
       )}
 
       {isSalon && (
-        <section className="border-b-4 border-teal bg-palemint">
+        <section className="border-b-4 border-walnut bg-terrazzo">
           <div className="mx-auto grid max-w-[1024px] md:grid-cols-[1.05fr_0.95fr]">
-            <div className="flex items-center bg-paleblue p-4 md:p-6">
+            <div className="flex items-center bg-ivory p-4 md:p-6">
               <img
                 src={assetUrl('assets/style-lounge-hero-team.jpg')}
                 alt="The Style Lounge Salon team in front of the arched styling stations"
@@ -132,7 +132,7 @@ export function DirectoryScreen({
       )}
 
       {isSalon && (
-        <section className="bg-paleblue">
+        <section className="bg-stone">
         <div className="mx-auto max-w-[1024px] px-5 py-12 md:px-8 md:py-16">
           <p className="eyebrow">Inside the salon</p>
           <h2 className="mt-2 font-display text-[1.7rem] font-bold text-slcharcoal md:text-[2rem]">
@@ -194,7 +194,7 @@ export function DirectoryScreen({
       {isSalon && <CherryFinancingNote brand="style-lounge" />}
 
       {brand === 'all' && (
-        <section className="bg-peach">
+        <section className="bg-plaster">
         <div className="mx-auto max-w-[1180px] px-5 py-10 md:px-8">
           <p className="eyebrow">Both studios</p>
           <h1 className="mt-2 font-display text-[2.15rem] leading-[1.1] md:text-[3rem]">
@@ -210,7 +210,7 @@ export function DirectoryScreen({
         </p>
       )}
 
-      <div className={`mx-auto max-w-[1180px] px-5 py-8 md:px-8 ${isMod ? 'bg-ivory' : isSalon ? 'bg-palemint' : ''}`}>
+      <div className={`mx-auto max-w-[1180px] px-5 py-8 md:px-8 ${isMod ? 'bg-ivory' : isSalon ? 'bg-terrazzo' : ''}`}>
         <div className="flex gap-5 overflow-x-auto pb-2">
           {pills.map((pill) => (
             <button

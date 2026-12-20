@@ -12,7 +12,7 @@ export function ResultsScreen() {
   const isHair = quizAnswers.path === 'hair'
 
   return (
-    <div className={`fade-up ${isHair ? 'bg-palemint' : 'bg-blush'}`}>
+    <div className={`fade-up ${isHair ? 'bg-terrazzo' : 'bg-linen'}`}>
     <div className="mx-auto max-w-[820px] px-5 py-10 md:px-8 md:py-14">
       <QuizNav />
       <p className="eyebrow mt-8">

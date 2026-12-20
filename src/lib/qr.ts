@@ -6,8 +6,8 @@ export async function toQrSvg(value: string) {
     margin: 1,
     width: 220,
     color: {
-      dark: '#373938',
-      light: '#f8f2e7',
+      dark: '#1e1d1b',
+      light: '#faf8f5',
     },
   })
 }

@@ -12,8 +12,8 @@ export function SkinHairQualifier({
       <button
         type="button"
         onClick={() => onChoose('skin')}
-        className={`border-l-4 border-terracotta px-3 py-3 text-left sm:px-5 sm:py-4 md:px-6 md:py-4 ${
-          selected === 'skin' ? 'bg-clay text-charcoal' : 'bg-blush text-charcoal'
+        className={`border-l-4 border-brick px-3 py-3 text-left sm:px-5 sm:py-4 md:px-6 md:py-4 ${
+          selected === 'skin' ? 'bg-stone text-charcoal' : 'bg-linen text-charcoal'
         }`}
       >
         <img src={assetUrl('logos/mod-logo.svg')} alt="" className="h-5 w-auto sm:h-7" />
@@ -26,15 +26,15 @@ export function SkinHairQualifier({
         <span className="mt-3 hidden font-body text-base leading-relaxed text-charcoal/85 sm:block">
           The MOD Medspa — injectables, facials, laser, brows, and lashes
         </span>
-        <span className="mt-3 inline-flex font-nav text-[10px] uppercase tracking-[0.16em] text-terracotta sm:mt-4 sm:text-[11px]">
+        <span className="mt-3 inline-flex font-nav text-[10px] uppercase tracking-[0.16em] text-brick sm:mt-4 sm:text-[11px]">
           Choose Skin
         </span>
       </button>
       <button
         type="button"
         onClick={() => onChoose('hair')}
-        className={`border-l-4 border-teal px-3 py-3 text-left sm:px-5 sm:py-4 md:px-6 md:py-4 ${
-          selected === 'hair' ? 'bg-teal text-white' : 'bg-paleblue text-charcoal'
+        className={`border-l-4 border-walnut px-3 py-3 text-left sm:px-5 sm:py-4 md:px-6 md:py-4 ${
+          selected === 'hair' ? 'bg-sagedeep text-ivory' : 'bg-terrazzo text-charcoal'
         }`}
       >
         <img
@@ -51,7 +51,7 @@ export function SkinHairQualifier({
         <span className="mt-3 hidden font-body text-base leading-relaxed text-charcoal/85 sm:block">
           The Style Lounge Salon — color, cuts, extensions, treatments, and event styling
         </span>
-        <span className="mt-3 inline-flex font-nav text-[10px] uppercase tracking-[0.16em] text-teal sm:mt-4 sm:text-[11px]">
+        <span className="mt-3 inline-flex font-nav text-[10px] uppercase tracking-[0.16em] text-walnut sm:mt-4 sm:text-[11px]">
           Choose Hair
         </span>
       </button>

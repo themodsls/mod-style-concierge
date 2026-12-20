@@ -12,8 +12,8 @@ export function QuizScreen() {
   const pathLabel = quizAnswers.path === 'hair' ? 'Hair' : quizAnswers.path === 'skin' ? 'Skin' : null
   const isSkinGoals = question.id === 'skin-goal'
   const isHairPath = quizAnswers.path === 'hair'
-  const bandClass = isHairPath ? 'bg-palemint' : quizAnswers.path === 'skin' ? 'bg-blush' : 'bg-peach'
-  const cardClass = isHairPath ? 'border-teal bg-paleblue' : 'border-terracotta bg-ivory'
+  const bandClass = isHairPath ? 'bg-terrazzo' : quizAnswers.path === 'skin' ? 'bg-linen' : 'bg-ivory'
+  const cardClass = isHairPath ? 'border-walnut bg-ivory' : 'border-brick bg-plaster'
 
   const choose = (optionId: string) => {
     if (question.id === 'path' && (optionId === 'skin' || optionId === 'hair')) {
@@ -57,7 +57,7 @@ export function QuizScreen() {
           ? 'Start with Skin at The MOD Medspa or Hair at The Style Lounge Salon. A few short questions follow, in everyday words. This is never a medical assessment.'
           : 'Pick the option that sounds most like you. You do not need to know the treatment name.'}
       </p>
-      <p className={`${isSkinGoals ? 'mt-3' : 'mt-6'} font-nav text-[11px] uppercase tracking-[0.16em] ${isHairPath ? 'text-teal' : 'text-terracotta'}`}>
+      <p className={`${isSkinGoals ? 'mt-3' : 'mt-6'} font-nav text-[11px] uppercase tracking-[0.16em] ${isHairPath ? 'text-walnut' : 'text-brick'}`}>
         {question.id === 'path'
           ? 'Start with Skin or Hair'
           : `Question ${quizStep} of ${questions.length - 1}`}
@@ -83,8 +83,8 @@ export function QuizScreen() {
                 type="button"
                 onClick={() => choose(option.id)}
                 className={`border-l-4 px-4 py-3 text-left md:px-5 md:py-3 ${
-                  isConsult ? 'md:col-span-2 border-terracotta bg-peach' : 'border-clay bg-ivory'
-                } ${selected === option.id ? 'ring-2 ring-terracotta' : ''}`}
+                  isConsult ? 'md:col-span-2 border-brick bg-stone' : 'border-cognac bg-ivory'
+                } ${selected === option.id ? 'ring-2 ring-brick' : ''}`}
               >
                 <span className="block font-display text-[1.15rem] font-semibold leading-snug md:text-[1.25rem]">
                   {option.label}
@@ -97,7 +97,7 @@ export function QuizScreen() {
           })}
         </div>
       ) : (
-        <div className="mt-8 border-b border-blush">
+        <div className="mt-8 grid gap-3">
           {question.options.map((option) => (
             <button
               key={option.id}

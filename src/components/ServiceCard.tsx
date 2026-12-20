@@ -13,7 +13,7 @@ export function ServiceCard({ service }: { service: Service; showLearnMore?: boo
   return (
     <article
       className={`grid gap-4 border-l-4 py-6 pl-4 md:gap-6 ${
-        service.brand === 'mod' ? 'border-terracotta bg-blush/40' : 'border-teal bg-paleblue/50'
+        service.brand === 'mod' ? 'border-brick bg-linen' : 'border-walnut bg-terrazzo'
       } ${service.photo ? 'md:grid-cols-[180px_1fr]' : ''}`}
     >
       {service.photo && (

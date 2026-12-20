@@ -5,7 +5,7 @@ import { TransformationCard } from './TransformationCard'
 
 export function StartGuideBand({ tone = 'shared' }: { tone?: 'shared' | 'mod' | 'salon' }) {
   const { startQuiz, goTo } = useConcierge()
-  const background = tone === 'salon' ? 'bg-paleblue' : tone === 'mod' ? 'bg-blush' : 'bg-peach'
+  const background = tone === 'salon' ? 'bg-terrazzo' : tone === 'mod' ? 'bg-linen' : 'bg-ivory'
 
   return (
     <section className={`${background} border-y border-blush`}>

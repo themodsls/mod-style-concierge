@@ -50,9 +50,9 @@ export function WelcomeScreen() {
             <div className="mt-6 grid grid-cols-2 gap-3">
               <figure>
                 <img
-                  src={assetUrl('photos/team-duo.jpg')}
+                  src={assetUrl('photos/mod-team-group.jpg')}
                   alt="The MOD Medspa team"
-                  className="aspect-[4/3] w-full object-cover object-top"
+                  className="aspect-[4/3] w-full object-cover object-center"
                 />
                 <figcaption className="mt-2 font-nav text-[11px] uppercase tracking-[0.14em] text-taupe">
                   The MOD Medspa

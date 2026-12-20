@@ -45,7 +45,7 @@ export function WelcomeScreen() {
               our community. In 2022, Lindsey and Betsy Morem launched The MOD Medspa to bring that
               same standard to medical aesthetics and advanced skincare—so neighbors wouldn't have to
               travel to Rochester or the Twin Cities for trusted, approachable care. Today, both
-              sister studios are reunited under one restored historic roof at 417 North Main Street.
+              studios are reunited under one restored historic roof at 417 North Main Street.
             </p>
           </article>
           <article>
@@ -60,6 +60,13 @@ export function WelcomeScreen() {
               confident—never intimidated—while building meaningful careers for our team and
               investing in a thriving downtown Austin we're proud to call home.
             </p>
+            <img
+              src={assetUrl('photos/betsy-lindsey-our-why.jpg')}
+              alt="Lindsey Compton and Betsy Morem, founders of The Style Lounge Salon and The MOD Medspa"
+              width={456}
+              height={375}
+              className="mt-6 h-auto w-full max-w-[456px] object-cover"
+            />
           </article>
         </div>
       </section>

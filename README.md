@@ -16,6 +16,8 @@ npm run build
 npm run preview
 ```
 
+GitHub Pages is published from `main` to `https://themodsls.github.io/mod-style-concierge/`. Asset URLs use `import.meta.env.BASE_URL` so images, logos, and fonts load under that subpath.
+
 ## What’s included
 
 - Three-pillar homepage with December 2026 specials

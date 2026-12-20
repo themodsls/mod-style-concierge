@@ -1,3 +1,4 @@
+import { assetUrl } from '../lib/assets'
 import type { BrandId } from '../types'
 
 export const ADDRESS = '417 North Main Street, Austin, MN'
@@ -23,8 +24,8 @@ export const brands = {
       'Sat By Appointment Only',
       'Sun Closed',
     ],
-    logo: '/logos/mod-logo.svg',
-    logoFooter: '/logos/mod-logo-footer.svg',
+    logo: assetUrl('logos/mod-logo.svg'),
+    logoFooter: assetUrl('logos/mod-logo-footer.svg'),
   },
   'style-lounge': {
     id: 'style-lounge' as const,
@@ -42,9 +43,9 @@ export const brands = {
       'Sat 8:00 AM–2:00 PM',
       'Sun Closed',
     ],
-    logoFull: '/logos/style-lounge-logo-full.svg',
-    logoSmall: '/logos/style-lounge-logo-small.svg',
-    logoOnLight: '/logos/style-lounge-logo-on-mod-site.png',
+    logoFull: assetUrl('logos/style-lounge-logo-full.svg'),
+    logoSmall: assetUrl('logos/style-lounge-logo-small.svg'),
+    logoOnLight: assetUrl('logos/style-lounge-logo-on-mod-site.png'),
   },
 }
 

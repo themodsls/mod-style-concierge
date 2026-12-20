@@ -1,4 +1,5 @@
 import { useConcierge } from '../context/ConciergeContext'
+import { assetUrl } from '../lib/assets'
 
 export function ConciergeBar() {
   const {
@@ -31,9 +32,9 @@ export function ConciergeBar() {
             </span>
           </button>
           <div className="flex items-center gap-3">
-            <img src="/logos/mod-logo.svg" alt="The MOD Medspa" className="h-5 w-auto md:h-6" />
+            <img src={assetUrl('logos/mod-logo.svg')} alt="The MOD Medspa" className="h-5 w-auto md:h-6" />
             <img
-              src="/logos/style-lounge-logo-small.svg"
+              src={assetUrl('logos/style-lounge-logo-small.svg')}
               alt="The Style Lounge Salon"
               className="h-6 w-auto md:h-7"
             />
@@ -43,7 +44,7 @@ export function ConciergeBar() {
           <button
             type="button"
             onClick={goHome}
-            className="tap border border-charcoal bg-charcoal px-2 font-nav text-[11px] uppercase tracking-[0.14em] text-cream"
+            className="tap border border-charcoal bg-charcoal px-3 font-nav text-[11px] uppercase tracking-[0.12em] text-cream"
           >
             Home
           </button>
@@ -51,35 +52,35 @@ export function ConciergeBar() {
             type="button"
             onClick={goBack}
             disabled={!canGoBack}
-            className="tap border border-tan px-2 font-nav text-[11px] uppercase tracking-[0.14em] text-charcoal disabled:opacity-40"
+            className="tap border border-tan px-3 font-nav text-[11px] uppercase tracking-[0.12em] text-charcoal disabled:opacity-40"
           >
             Back
           </button>
           <button
             type="button"
             onClick={startQuiz}
-            className="tap border border-gold bg-ivory px-2 font-nav text-[11px] uppercase tracking-[0.14em] text-charcoal"
+            className="tap border border-gold bg-ivory px-3 font-nav text-[11px] uppercase tracking-[0.12em] text-charcoal"
           >
             Glow Finder
           </button>
           <button
             type="button"
             onClick={() => goTo('beauty-edit')}
-            className="tap border border-nude bg-white px-2 font-nav text-[11px] uppercase tracking-[0.14em] text-charcoal"
+            className="tap border border-nude bg-white px-3 font-nav text-[11px] uppercase tracking-[0.12em] text-charcoal"
           >
             The Beauty Edit
           </button>
           <button
             type="button"
             onClick={() => goTo('transformations')}
-            className="tap border border-nude bg-white px-2 font-nav text-[11px] uppercase tracking-[0.14em] text-charcoal"
+            className="tap border border-nude bg-white px-3 font-nav text-[11px] uppercase tracking-[0.12em] text-charcoal"
           >
-            Transformations
+            Results
           </button>
           <button
             type="button"
             onClick={openBeautyDay}
-            className="tap relative border border-sage bg-mint/40 px-2 font-nav text-[11px] uppercase tracking-[0.14em] text-ink"
+            className="tap relative border border-sage bg-mint/40 px-3 font-nav text-[11px] uppercase tracking-[0.12em] text-ink"
           >
             My Beauty Day
             {wishlistIds.length > 0 && (
@@ -91,7 +92,7 @@ export function ConciergeBar() {
           <button
             type="button"
             onClick={resetGuest}
-            className="tap border border-peach bg-peach/30 px-2 font-nav text-[11px] uppercase tracking-[0.14em] text-ink"
+            className="tap border border-peach bg-peach/30 px-3 font-nav text-[11px] uppercase tracking-[0.12em] text-ink"
           >
             Reset for Next Guest
           </button>

@@ -1,6 +1,7 @@
 import { ADDRESS, brands } from '../data/brands'
 import { bridalCrossPromo, DECEMBER_SPECIALS_THROUGH, decemberSpecials } from '../data/specials'
 import { useConcierge } from '../context/ConciergeContext'
+import { assetUrl } from '../lib/assets'
 
 export function WelcomeScreen() {
   const { goTo, startQuiz, openBeautyDay } = useConcierge()
@@ -23,9 +24,9 @@ export function WelcomeScreen() {
           Style Lounge Salon.
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-4">
-          <img src="/logos/mod-logo.svg" alt="The MOD Medspa" className="h-8 w-auto" />
+          <img src={assetUrl('logos/mod-logo.svg')} alt="The MOD Medspa" className="h-8 w-auto" />
           <img
-            src="/logos/style-lounge-logo-on-mod-site.png"
+            src={assetUrl('logos/style-lounge-logo-on-mod-site.png')}
             alt="The Style Lounge Salon"
             className="h-28 w-44 object-cover object-center"
           />
@@ -46,10 +47,10 @@ export function WelcomeScreen() {
           className="group overflow-hidden border border-nude bg-white text-left"
         >
           <div className="photo-frame">
-            <img src="/photos/mod-injectors.jpg" alt="The MOD Medspa injectors Brenda and Amanda" />
+            <img src={assetUrl('photos/mod-injectors.jpg')} alt="The MOD Medspa injectors Brenda and Amanda" />
           </div>
           <div className="space-y-3 p-4">
-            <img src="/logos/mod-logo.svg" alt="" className="h-7 w-auto" />
+            <img src={assetUrl('logos/mod-logo.svg')} alt="" className="h-7 w-auto" />
             <h2 className="font-display text-3xl text-charcoal">Explore MOD Medspa</h2>
             <p className="font-body text-sm leading-relaxed text-charcoal/85">
               Skin, injectables, laser, brows, lashes, waxing, memberships, and wellness — curated
@@ -67,11 +68,11 @@ export function WelcomeScreen() {
           className="group overflow-hidden border border-mint bg-white text-left"
         >
           <div className="photo-frame">
-            <img src="/photos/sl-color.jpg" alt="Style Lounge color service" />
+            <img src={assetUrl('photos/sl-color.jpg')} alt="Style Lounge color service" />
           </div>
           <div className="space-y-3 p-4">
             <img
-              src="/logos/style-lounge-logo-small.svg"
+              src={assetUrl('logos/style-lounge-logo-small.svg')}
               alt=""
               className="h-8 w-auto"
             />
@@ -92,7 +93,7 @@ export function WelcomeScreen() {
           className="group overflow-hidden border border-gold bg-white text-left"
         >
           <div className="photo-frame">
-            <img src="/photos/mod-geneo.jpg" alt="A relaxing glow facial" />
+            <img src={assetUrl('photos/mod-geneo.jpg')} alt="A relaxing glow facial" />
           </div>
           <div className="space-y-3 p-4">
             <p className="font-nav text-xs uppercase tracking-[0.18em] text-gold">60–90 seconds</p>
@@ -115,7 +116,7 @@ export function WelcomeScreen() {
           className="grid w-full text-left md:grid-cols-[1.1fr_0.9fr]"
         >
           <div className="photo-frame md:aspect-auto md:min-h-[220px]">
-            <img src="/photos/mod-skincare.jpg" alt="Editorial skincare still life" />
+            <img src={assetUrl('photos/mod-skincare.jpg')} alt="Editorial skincare still life" />
           </div>
           <div className="flex flex-col justify-center p-5 md:p-7">
             <p className="font-nav text-xs uppercase tracking-[0.2em] text-gold">The waiting-room magazine</p>
@@ -184,7 +185,7 @@ export function WelcomeScreen() {
 
       <section className="mt-5 grid gap-4 md:grid-cols-2">
         <article className="border border-nude bg-ivory p-4">
-          <img src="/logos/mod-logo.svg" alt="The MOD Medspa" className="h-7 w-auto" />
+          <img src={assetUrl('logos/mod-logo.svg')} alt="The MOD Medspa" className="h-7 w-auto" />
           <p className="mt-3 font-body text-sm">{brands.mod.phone}</p>
           <p className="font-body text-sm">{brands.mod.email}</p>
           <p className="mt-2 font-body text-xs leading-relaxed text-charcoal/75">
@@ -193,7 +194,7 @@ export function WelcomeScreen() {
         </article>
         <article className="border border-mint bg-white p-4">
           <img
-            src="/logos/style-lounge-logo-on-mod-site.png"
+            src={assetUrl('logos/style-lounge-logo-on-mod-site.png')}
             alt="The Style Lounge Salon"
             className="h-28 w-44 object-cover object-center"
           />

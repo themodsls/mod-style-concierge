@@ -12,6 +12,9 @@
  * - Use only current, verified team members
  */
 
+import { assetUrl } from '../lib/assets'
+
+
 export type BeautyEditSectionId =
   | 'trending'
   | 'seasonal'
@@ -117,7 +120,7 @@ export const trendingTreatments: TrendingTreatment[] = [
     serviceId: 'mod-glowtox',
     title: 'GlowTox',
     hook: 'VI Peel + 40 units of Tox in one visit, for a smoother, more luminous-looking finish.',
-    photo: '/photos/mod-tox-vials.jpg',
+    photo: assetUrl('photos/mod-tox-vials.jpg'),
     brandLabel: 'MOD Medspa',
   },
   {
@@ -125,7 +128,7 @@ export const trendingTreatments: TrendingTreatment[] = [
     serviceId: 'mod-vipeel',
     title: 'VI Peel',
     hook: 'A medical-grade peel that supports brighter, more even-looking skin for all skin tones.',
-    photo: '/photos/mod-vipeel.jpg',
+    photo: assetUrl('photos/mod-vipeel.jpg'),
     brandLabel: 'MOD Medspa',
   },
   {
@@ -133,7 +136,7 @@ export const trendingTreatments: TrendingTreatment[] = [
     serviceId: 'mod-skinpen',
     title: 'SkinPen Microneedling',
     hook: 'Tiny sterile channels that invite skin to look smoother, fresher, and more refined.',
-    photo: '/photos/mod-skinpen.jpg',
+    photo: assetUrl('photos/mod-skinpen.jpg'),
     brandLabel: 'MOD Medspa',
   },
   {
@@ -141,7 +144,7 @@ export const trendingTreatments: TrendingTreatment[] = [
     serviceId: 'mod-dermaplane',
     title: 'Dermaplaning Facial',
     hook: 'A bright, peach-fuzz-free canvas — especially lovely before photos, events, or makeup.',
-    photo: '/photos/mod-dermaplane.jpg',
+    photo: assetUrl('photos/mod-dermaplane.jpg'),
     brandLabel: 'MOD Medspa',
   },
   {
@@ -149,7 +152,7 @@ export const trendingTreatments: TrendingTreatment[] = [
     serviceId: 'sl-full-dimensional',
     title: 'Dimensional Color & Gloss',
     hook: 'Highlights and lowlights for movement and shine, finished with salon gloss care.',
-    photo: '/photos/sl-color.jpg',
+    photo: assetUrl('photos/sl-color.jpg'),
     brandLabel: 'Style Lounge',
   },
   {
@@ -157,7 +160,7 @@ export const trendingTreatments: TrendingTreatment[] = [
     serviceId: 'sl-handtied',
     title: 'Hand-Tied Extensions',
     hook: 'Fullness and movement without added tension, sewn into a beaded foundation.',
-    photo: '/photos/sl-extensions-install.jpg',
+    photo: assetUrl('photos/sl-extensions-install.jpg'),
     brandLabel: 'Style Lounge',
   },
 ]
@@ -169,7 +172,7 @@ export const seasonalFeatures: SeasonalFeature[] = [
     title: 'Neurotoxin / wrinkle relaxer',
     price: '$12/unit',
     note: 'Through December 31, 2026 with Brenda & Amanda · regular $14/unit',
-    photo: '/photos/mod-injectors.jpg',
+    photo: assetUrl('photos/mod-injectors.jpg'),
     serviceId: 'mod-special-tox',
   },
   {
@@ -177,7 +180,7 @@ export const seasonalFeatures: SeasonalFeature[] = [
     title: 'Cheek or lip filler',
     price: '$650/vial',
     note: 'Through December 31, 2026 with Brenda & Amanda · regular $700/syringe',
-    photo: '/photos/mod-tox-vials.jpg',
+    photo: assetUrl('photos/mod-tox-vials.jpg'),
     serviceId: 'mod-special-filler',
   },
   {
@@ -185,21 +188,21 @@ export const seasonalFeatures: SeasonalFeature[] = [
     title: 'Dermaplaning with Mikayla',
     price: '$99',
     note: 'Through December 31, 2026 · regular dermaplaning facial $150',
-    photo: '/photos/mod-dermaplane.jpg',
+    photo: assetUrl('photos/mod-dermaplane.jpg'),
     serviceId: 'mod-special-dermaplane',
   },
   {
     id: 'season-winter-glow',
     title: 'Winter glow pairing',
     note: 'Dermaplaning at MOD, then a Style Lounge blowout — radiant skin and a polished finish under one roof.',
-    photo: '/photos/sl-blowout.jpg',
+    photo: assetUrl('photos/sl-blowout.jpg'),
     pairingServiceIds: ['mod-dermaplane', 'sl-blowout'],
   },
   {
     id: 'season-holiday-blowout',
     title: 'Holiday blowout pairing',
     note: 'A Geneo glow at MOD with an event blowout at Style Lounge for parties, photos, and December plans.',
-    photo: '/photos/sl-style.jpg',
+    photo: assetUrl('photos/sl-style.jpg'),
     pairingServiceIds: ['mod-geneo', 'sl-event-blowout'],
   },
 ]
@@ -219,7 +222,7 @@ export const newServiceFeatures: NewServiceFeature[] = [
     title: 'Style Lounge Extensions & Hair Toppers',
     price: 'Consultation',
     hook: 'Hand-Tied, Tape-In, and K-Tip extensions, plus a Hair Toppers Consultation. Details and pricing are shared with the Style Lounge team.',
-    photo: '/photos/sl-extensions-result.jpg',
+    photo: assetUrl('photos/sl-extensions-result.jpg'),
     serviceId: 'sl-handtied',
     extraServiceIds: ['sl-tapein', 'sl-ktip', 'sl-toppers'],
   },
@@ -234,14 +237,14 @@ export const productShowcases: ProductShowcase[] = [
     id: 'products-mod',
     title: 'MOD medical-grade skincare guidance',
     hook: 'Ask your provider for a personalized regimen + remember 10% off skincare perk on the Glow Finder wheel.',
-    photo: '/photos/mod-skincare.jpg',
+    photo: assetUrl('photos/mod-skincare.jpg'),
     brandLabel: 'MOD Medspa',
   },
   {
     id: 'products-sl',
     title: 'Style Lounge salon-professional haircare',
     hook: 'Ask your stylist which home-care essentials match your hair goals.',
-    photo: '/photos/sl-shampoo.jpg',
+    photo: assetUrl('photos/sl-shampoo.jpg'),
     brandLabel: 'Style Lounge',
   },
 ]
@@ -256,21 +259,21 @@ export const teamSpotlights: TeamSpotlight[] = [
     name: 'Brenda & Amanda',
     role: 'MOD Medspa Injectors',
     hook: 'Approachable, pressure-free consultations for wrinkle relaxers and dermal filler — always featured together.',
-    photos: ['/photos/mod-injectors.jpg'],
+    photos: [assetUrl('photos/mod-injectors.jpg')],
   },
   {
     id: 'team-mikayla',
     name: 'Mikayla',
     role: 'MOD Medspa Esthetics',
     hook: 'Relaxing dermaplaning and skin-glow sessions with a calm, welcoming chairside manner.',
-    photos: ['/photos/mod-dermaplane.jpg'],
+    photos: [assetUrl('photos/mod-dermaplane.jpg')],
   },
   {
     id: 'team-style-lounge',
     name: 'The Style Lounge Salon Team',
     role: 'Color, extensions, blowouts & bridal',
     hook: 'Dimensional color, extensions and toppers, effortless blowouts, and bridal styling with seriously good vibes.',
-    photos: ['/photos/sl-color.jpg', '/photos/sl-bridal.jpg'],
+    photos: [assetUrl('photos/sl-color.jpg'), assetUrl('photos/sl-bridal.jpg')],
   },
 ]
 

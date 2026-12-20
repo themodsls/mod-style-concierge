@@ -1,3 +1,4 @@
+import { assetUrl } from '../lib/assets'
 import type { SpecialOffer } from '../types'
 
 export const DECEMBER_SPECIALS_THROUGH = 'December 31, 2026'
@@ -9,7 +10,7 @@ export const decemberSpecials: SpecialOffer[] = [
     title: 'Neurotoxin / wrinkle relaxer',
     price: '$12/unit',
     note: 'With Brenda & Amanda · regular $14/unit',
-    photo: '/photos/mod-injectors.jpg',
+    photo: assetUrl('photos/mod-injectors.jpg'),
   },
   {
     id: 'special-filler',
@@ -17,7 +18,7 @@ export const decemberSpecials: SpecialOffer[] = [
     title: 'Cheek or lip filler',
     price: '$650/vial',
     note: 'With Brenda & Amanda · regular $700/syringe',
-    photo: '/photos/mod-tox-vials.jpg',
+    photo: assetUrl('photos/mod-tox-vials.jpg'),
   },
   {
     id: 'special-dermaplane',
@@ -25,7 +26,7 @@ export const decemberSpecials: SpecialOffer[] = [
     title: 'Dermaplaning with Mikayla',
     price: '$99',
     note: 'Through December 31 · regular $150 facial',
-    photo: '/photos/mod-dermaplane.jpg',
+    photo: assetUrl('photos/mod-dermaplane.jpg'),
   },
 ]
 

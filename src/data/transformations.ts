@@ -14,6 +14,9 @@
  * - MOD cards and lightboxes must show "Individual results vary."
  */
 
+import { assetUrl } from '../lib/assets'
+
+
 import type { TransformationCategory, TransformationItem } from '../types'
 
 export const TRANSFORMATION_DISCLAIMER =
@@ -36,7 +39,7 @@ export const transformations: TransformationItem[] = [
     category: 'BBL Forever Young',
     title: 'Forever Young BBL Results',
     displayMode: 'combined',
-    image: '/images/transformations/01-mod-bbl-forever-young-results.jpg',
+    image: assetUrl('images/transformations/01-mod-bbl-forever-young-results.jpg'),
     relatedServiceId: 'mod-bbl-young',
     summary:
       'A side-by-side look at client skin before and after Forever Young BBL, a light-based treatment used for brown spots, redness, uneven tone and sun damage.',
@@ -48,7 +51,7 @@ export const transformations: TransformationItem[] = [
     category: 'BBL Forever Young',
     title: 'Forever Young BBL: Clearing the Reds',
     displayMode: 'combined',
-    image: '/images/transformations/02-mod-bbl-forever-young-redness-1.jpg',
+    image: assetUrl('images/transformations/02-mod-bbl-forever-young-redness-1.jpg'),
     relatedServiceId: 'mod-bbl-young',
     summary:
       'This client transformation shows Forever Young BBL for skin with redness, uneven pigmentation, small visible vessels and sun damage, with the skin looking clearer and more even afterward.',
@@ -60,7 +63,7 @@ export const transformations: TransformationItem[] = [
     category: 'BBL Forever Young',
     title: 'Forever Young BBL: Before & After',
     displayMode: 'combined',
-    image: '/images/transformations/03-mod-bbl-forever-young-redness-2.jpg',
+    image: assetUrl('images/transformations/03-mod-bbl-forever-young-redness-2.jpg'),
     relatedServiceId: 'mod-bbl-young',
     summary:
       'Another angle from the same Forever Young BBL transformation, showing redness and uneven tone before and clearer, brighter-looking skin after.',
@@ -72,7 +75,7 @@ export const transformations: TransformationItem[] = [
     category: 'BBL Forever Young',
     title: 'Forever Young BBL: Redness & Sun Damage',
     displayMode: 'combined',
-    image: '/images/transformations/04-mod-bbl-forever-young-redness-3.jpg',
+    image: assetUrl('images/transformations/04-mod-bbl-forever-young-redness-3.jpg'),
     relatedServiceId: 'mod-bbl-young',
     summary:
       'A third view of the same Forever Young BBL client transformation, focused on redness and signs of sun damage.',
@@ -84,7 +87,7 @@ export const transformations: TransformationItem[] = [
     category: 'BBL Forever Young',
     title: 'BBL Transformation: Redness & Vessels',
     displayMode: 'combined',
-    image: '/images/transformations/05-mod-bbl-redness-vessels.jpg',
+    image: assetUrl('images/transformations/05-mod-bbl-redness-vessels.jpg'),
     relatedServiceId: 'mod-bbl-young',
     summary:
       'A BBL before-and-after for facial redness and visible vessels. The original post notes these photos were taken one hour apart and that the client had one treatment about a year earlier.',
@@ -96,7 +99,7 @@ export const transformations: TransformationItem[] = [
     category: 'SkinPen Microneedling',
     title: 'SkinPen Microneedling Results',
     displayMode: 'combined',
-    image: '/images/transformations/06-mod-skinpen-microneedling-results.jpg',
+    image: assetUrl('images/transformations/06-mod-skinpen-microneedling-results.jpg'),
     relatedServiceId: 'mod-skinpen',
     summary:
       'A side-by-side look at client skin before and after SkinPen microneedling, a treatment that creates controlled micro-channels to support the skin’s natural healing response, often chosen for texture, pores, acne scarring and fine lines.',
@@ -108,7 +111,7 @@ export const transformations: TransformationItem[] = [
     category: 'VI Peel',
     title: 'VI Peel Results',
     displayMode: 'combined',
-    image: '/images/transformations/07-mod-vi-peel-results.jpg',
+    image: assetUrl('images/transformations/07-mod-vi-peel-results.jpg'),
     relatedServiceId: 'mod-vipeel',
     summary:
       'A side-by-side look at client skin before and after a VI Peel, a professional chemical peel designed to address uneven tone, sun damage, pigmentation, acne and texture.',
@@ -120,8 +123,8 @@ export const transformations: TransformationItem[] = [
     category: 'Hair Color & Styling',
     title: 'Dimensional Blonde Bob, Gray Coverage',
     displayMode: 'before-after-pair',
-    beforeImage: '/images/transformations/08-sl-dimensional-blonde-bob-before.jpg',
-    afterImage: '/images/transformations/08-sl-dimensional-blonde-bob-after.jpg',
+    beforeImage: assetUrl('images/transformations/08-sl-dimensional-blonde-bob-before.jpg'),
+    afterImage: assetUrl('images/transformations/08-sl-dimensional-blonde-bob-after.jpg'),
     relatedServiceId: 'sl-full-dimensional',
     summary:
       'From before to after: longer hair was transformed into a dimensional blonde bob with gray coverage.',
@@ -133,8 +136,8 @@ export const transformations: TransformationItem[] = [
     category: 'Hair Color & Styling',
     title: 'Dimensional Brunette Transformation',
     displayMode: 'before-after-pair',
-    beforeImage: '/images/transformations/09-sl-dimensional-brunette-before.jpg',
-    afterImage: '/images/transformations/09-sl-dimensional-brunette-after.jpg',
+    beforeImage: assetUrl('images/transformations/09-sl-dimensional-brunette-before.jpg'),
+    afterImage: assetUrl('images/transformations/09-sl-dimensional-brunette-after.jpg'),
     relatedServiceId: 'sl-full-dimensional',
     summary:
       'A brunette transformation that takes the hair from more golden tones to richer, dimensional brunette.',

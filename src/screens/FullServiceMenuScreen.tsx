@@ -160,7 +160,7 @@ export function FullServiceMenuScreen() {
 
       <div className="mx-auto max-w-[1180px] px-5 py-10 md:px-8">
         <div
-          className="flex flex-wrap gap-x-5 gap-y-2 border-b border-blush pb-3"
+          className="flex flex-wrap gap-x-5 gap-y-1 border-b border-blush pb-3"
           role="tablist"
           aria-label="Filter services by location"
         >

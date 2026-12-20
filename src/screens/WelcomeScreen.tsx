@@ -1,6 +1,5 @@
 import { CherryFinancingBand } from '../components/CherryFinancing'
 import { StartGuideBand } from '../components/StartGuideBand'
-import { ADDRESS } from '../data/brands'
 import { bridalCrossPromo, DECEMBER_SPECIALS_THROUGH, decemberSpecials } from '../data/specials'
 import { useConcierge } from '../context/ConciergeContext'
 import { assetUrl } from '../lib/assets'
@@ -19,21 +18,53 @@ export function WelcomeScreen() {
       </section>
 
       <section className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16">
-        <p className="eyebrow">417 North Main Street, Austin, MN</p>
-        <h1 className="mt-3 max-w-3xl font-display text-[2.15rem] leading-[1.1] text-charcoal md:text-[3.15rem]">
-          Empowering Beauty
-        </h1>
-        <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-charcoal/85 md:text-lg">
-          Two sister studios under one roof. The MOD Medspa and The Style Lounge Salon share a
-          downtown destination at {ADDRESS}.
-        </p>
-        <div className="mt-8 flex flex-wrap items-center gap-8">
-          <img src={assetUrl('logos/mod-logo.svg')} alt="The MOD Medspa" className="h-8 w-auto" />
-          <img
-            src={assetUrl('logos/style-lounge-logo-dark.svg')}
-            alt="The Style Lounge Salon"
-            className="h-12 w-auto"
-          />
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+          <div className="max-w-3xl">
+            <p className="eyebrow">417 North Main Street, Austin, MN</p>
+            <h1 className="mt-3 font-display text-[1.85rem] leading-[1.15] text-charcoal sm:text-[2.2rem] md:text-[2.65rem] lg:text-[2.9rem]">
+              Welcome to The Style Lounge Salon and The MOD Medspa.
+            </h1>
+            <p className="mt-4 font-display text-[1.35rem] leading-snug text-charcoal md:text-[1.7rem]">
+              Together, we are Empowering Beauty.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-8 lg:shrink-0 lg:pb-1">
+            <img src={assetUrl('logos/mod-logo.svg')} alt="The MOD Medspa" className="h-8 w-auto" />
+            <img
+              src={assetUrl('logos/style-lounge-logo-dark.svg')}
+              alt="The Style Lounge Salon"
+              className="h-12 w-auto"
+            />
+          </div>
+        </div>
+
+        <div className="mt-12 grid gap-10 border-t border-blush pt-10 md:mt-14 md:grid-cols-2 md:gap-14 md:pt-12">
+          <article>
+            <h2 className="font-display text-[1.45rem] leading-tight text-charcoal md:text-[1.65rem]">
+              Our Story
+            </h2>
+            <p className="mt-4 font-body text-base leading-relaxed text-charcoal/85">
+              The Style Lounge Salon has been part of downtown Austin since 2010, founded by Lindsey
+              Compton to bring elevated hair artistry and a warm, personal salon experience home to
+              our community. In 2022, Lindsey and Betsy Morem launched The MOD Medspa to bring that
+              same standard to medical aesthetics and advanced skincare—so neighbors wouldn't have to
+              travel to Rochester or the Twin Cities for trusted, approachable care. Today, both
+              sister studios are reunited under one restored historic roof at 417 North Main Street.
+            </p>
+          </article>
+          <article>
+            <h2 className="font-display text-[1.45rem] leading-tight text-charcoal md:text-[1.65rem]">
+              Our Why
+            </h2>
+            <p className="mt-4 font-body text-base leading-relaxed text-charcoal/85">
+              We believe living in a smaller community should never mean compromising on quality,
+              expertise, or how you feel when you walk through the door. Whether you're sitting in a
+              styling chair or exploring skincare and aesthetic treatments for the first time, our
+              why is simple: helping you feel seen, heard, educated, and genuinely
+              confident—never intimidated—while building meaningful careers for our team and
+              investing in a thriving downtown Austin we're proud to call home.
+            </p>
+          </article>
         </div>
       </section>
 
@@ -47,7 +78,7 @@ export function WelcomeScreen() {
           <div className="flex flex-col justify-center px-5 py-10 md:px-10">
             <p className="eyebrow">One destination</p>
             <h2 className="mt-3 font-display text-[1.7rem] leading-tight md:text-[2rem]">
-              Skin, hair, and a slower kind of visit
+              Luxury Hair and Skin - Under One Roof
             </h2>
             <p className="mt-4 font-body text-base leading-relaxed text-charcoal/85">
               Walk in for a facial, a color appointment, or both. The reception and retail lounge

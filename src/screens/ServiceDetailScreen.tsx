@@ -9,8 +9,7 @@ import { getService } from '../data/services'
 import { useConcierge } from '../context/ConciergeContext'
 
 export function ServiceDetailScreen() {
-  const { serviceId, openService, toggleWishlist, wishlistIds, openQr, openFullServiceMenu, goTo, goBack } =
-    useConcierge()
+  const { serviceId, openService, openQr, openFullServiceMenu, goTo, goBack } = useConcierge()
   const service = serviceId ? getService(serviceId) : undefined
   const [openFaq, setOpenFaq] = useState<number | null>(0)
 
@@ -24,7 +23,6 @@ export function ServiceDetailScreen() {
 
   const detail = getServiceDetail(service)
   const brand = brands[service.brand]
-  const saved = wishlistIds.includes(service.id)
   const price = service.specialPrice ?? service.price
   const actionUrl = bookingActionUrl(service)
   const related = detail.relatedIds
@@ -62,9 +60,6 @@ export function ServiceDetailScreen() {
           <a href={actionUrl} target="_blank" rel="noreferrer" className="btn-book">
             {bookingActionLabel(service)}
           </a>
-          <button type="button" onClick={() => toggleWishlist(service.id)} className="text-link">
-            {saved ? 'Saved to my list' : 'Save to my list'}
-          </button>
           <button
             type="button"
             onClick={() => openQr(bookingActionLabel(service), actionUrl)}

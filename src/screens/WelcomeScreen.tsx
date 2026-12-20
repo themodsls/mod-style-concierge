@@ -267,7 +267,7 @@ export function WelcomeScreen() {
             <button type="button" onClick={openFullServiceMenu} className="border-t-4 border-cognac bg-ivory/5 pt-4 text-left">
               <h3 className="font-display text-2xl font-bold">Our Full Service Menu</h3>
               <p className="mt-2 font-body text-sm leading-relaxed text-ivory/80">
-                Browse both studios, save what you love, and book each stop from one place.
+                Browse every service from both locations, then book straight from the menu.
               </p>
             </button>
             <button type="button" onClick={() => goTo('products')} className="border-t-4 border-sagedeep bg-ivory/5 pt-4 text-left">

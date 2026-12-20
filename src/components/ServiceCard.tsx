@@ -4,8 +4,7 @@ import { useConcierge } from '../context/ConciergeContext'
 import type { Service } from '../types'
 
 export function ServiceCard({ service }: { service: Service; showLearnMore?: boolean }) {
-  const { toggleWishlist, wishlistIds, openService, openQr } = useConcierge()
-  const saved = wishlistIds.includes(service.id)
+  const { openService, openQr } = useConcierge()
   const brand = brands[service.brand]
   const price = service.specialPrice ?? service.price
   const actionUrl = bookingActionUrl(service)
@@ -48,9 +47,6 @@ export function ServiceCard({ service }: { service: Service; showLearnMore?: boo
           </a>
           <button type="button" onClick={() => openService(service.id)} className="text-link">
             View service
-          </button>
-          <button type="button" onClick={() => toggleWishlist(service.id)} className="text-link">
-            {saved ? 'Saved to my list' : 'Save to my list'}
           </button>
           <button
             type="button"

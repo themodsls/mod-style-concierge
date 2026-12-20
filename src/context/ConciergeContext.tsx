@@ -15,7 +15,6 @@ interface ConciergeState {
   screen: ScreenId
   serviceId: string | null
   history: NavFrame[]
-  wishlistIds: string[]
   quizAnswers: QuizAnswers
   quizStep: number
   spunPerk: SpinPerk | null
@@ -27,13 +26,10 @@ interface ConciergeContextValue extends ConciergeState {
   goTo: (screen: ScreenId) => void
   openService: (serviceId: string) => void
   openFullServiceMenu: () => void
-  openBeautyDay: () => void
   startQuiz: (path?: QuizPath) => void
   goHome: () => void
   goBack: () => void
   resetGuest: () => void
-  toggleWishlist: (id: string) => void
-  clearWishlist: () => void
   setQuizAnswer: (questionId: string, optionId: string) => void
   setQuizStep: (step: number) => void
   setSpunPerk: (perk: SpinPerk) => void
@@ -45,7 +41,6 @@ const blankState: ConciergeState = {
   screen: 'welcome',
   serviceId: null,
   history: [],
-  wishlistIds: [],
   quizAnswers: {},
   quizStep: 0,
   spunPerk: null,
@@ -59,10 +54,14 @@ function currentFrame(state: ConciergeState): NavFrame {
   return { screen: state.screen, serviceId: state.serviceId }
 }
 
+function hashesMatch(nextHash: string, current: string) {
+  return nextHash === current || (nextHash === '' && (current === '' || current === '#'))
+}
+
 function writeHash(screen: ScreenId, serviceId: string | null, replace = false) {
   const nextHash = hashForRoute(screen, serviceId)
   const current = window.location.hash
-  if (nextHash === current || (nextHash === '' && (current === '' || current === '#'))) {
+  if (hashesMatch(nextHash, current)) {
     return
   }
   const url = `${window.location.pathname}${window.location.search}${nextHash}`
@@ -71,6 +70,11 @@ function writeHash(screen: ScreenId, serviceId: string | null, replace = false) 
     return
   }
   window.history.pushState(null, '', url)
+}
+
+function canonicalizeHash() {
+  const parsed = parseHash(window.location.hash)
+  writeHash(parsed.screen, parsed.serviceId, true)
 }
 
 function initialStateFromHash(): ConciergeState {
@@ -95,6 +99,7 @@ export function ConciergeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const applyHash = () => {
       const parsed = parseHash(window.location.hash)
+      canonicalizeHash()
       setState((prev) => {
         if (prev.screen === parsed.screen && prev.serviceId === parsed.serviceId) {
           return prev
@@ -108,6 +113,7 @@ export function ConciergeProvider({ children }: { children: ReactNode }) {
       })
     }
 
+    canonicalizeHash()
     window.addEventListener('hashchange', applyHash)
     window.addEventListener('popstate', applyHash)
     return () => {
@@ -200,19 +206,6 @@ export function ConciergeProvider({ children }: { children: ReactNode }) {
     setState(blankState)
   }, [])
 
-  const toggleWishlist = useCallback((id: string) => {
-    setState((prev) => ({
-      ...prev,
-      wishlistIds: prev.wishlistIds.includes(id)
-        ? prev.wishlistIds.filter((item) => item !== id)
-        : [...prev.wishlistIds, id],
-    }))
-  }, [])
-
-  const clearWishlist = useCallback(() => {
-    setState((prev) => ({ ...prev, wishlistIds: [] }))
-  }, [])
-
   const setQuizAnswer = useCallback((questionId: string, optionId: string) => {
     setState((prev) => ({
       ...prev,
@@ -242,13 +235,10 @@ export function ConciergeProvider({ children }: { children: ReactNode }) {
       goTo,
       openService,
       openFullServiceMenu,
-      openBeautyDay: openFullServiceMenu,
       startQuiz,
       goHome,
       goBack,
       resetGuest,
-      toggleWishlist,
-      clearWishlist,
       setQuizAnswer,
       setQuizStep,
       setSpunPerk,
@@ -264,8 +254,6 @@ export function ConciergeProvider({ children }: { children: ReactNode }) {
       goHome,
       goBack,
       resetGuest,
-      toggleWishlist,
-      clearWishlist,
       setQuizAnswer,
       setQuizStep,
       setSpunPerk,

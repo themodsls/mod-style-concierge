@@ -9,7 +9,6 @@ export function ConciergeBar() {
     screen,
     history,
     quizStep,
-    wishlistIds,
     goHome,
     goBack,
     startQuiz,
@@ -61,7 +60,6 @@ export function ConciergeBar() {
             className="font-nav text-[11px] uppercase tracking-[0.14em]"
           >
             {FULL_SERVICE_MENU_TITLE}
-            {wishlistIds.length > 0 ? ` (${wishlistIds.length})` : ''}
           </button>
           <button
             type="button"
@@ -184,7 +182,6 @@ export function ConciergeBar() {
             </button>
             <button type="button" onClick={() => navigate(openFullServiceMenu)} className="tap text-left font-nav text-sm uppercase tracking-[0.14em]">
               {FULL_SERVICE_MENU_TITLE}
-              {wishlistIds.length > 0 ? ` (${wishlistIds.length})` : ''}
             </button>
             <button type="button" onClick={() => navigate(() => goTo('products'))} className="tap text-left font-nav text-sm uppercase tracking-[0.14em]">
               {PRODUCTS_TITLE}

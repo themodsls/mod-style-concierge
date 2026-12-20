@@ -1,4 +1,5 @@
 import { CherryFinancingBand } from '../components/CherryFinancing'
+import { ReferralReminder } from '../components/ReferralReminder'
 import { SkinHairQualifier } from '../components/SkinHairQualifier'
 import { TransformationCard } from '../components/TransformationCard'
 import { bridalCrossPromo, DECEMBER_SPECIALS_THROUGH, decemberSpecials } from '../data/specials'
@@ -197,6 +198,7 @@ export function WelcomeScreen() {
                     target="_blank"
                     rel="noreferrer"
                     className="text-link mt-2"
+                    data-track-detail={special.title}
                   >
                     Book this special
                   </a>
@@ -204,6 +206,7 @@ export function WelcomeScreen() {
                 <p className="font-body text-base text-charcoal">{special.price}</p>
               </article>
             ))}
+            <ReferralReminder />
             <p className="border-t border-clay pt-5 font-body text-sm leading-relaxed text-charcoal/80">
               <span className="font-nav text-[11px] uppercase tracking-[0.16em] text-brick">
                 {bridalCrossPromo.title}.{' '}

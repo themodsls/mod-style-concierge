@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ReferralReminder } from './ReferralReminder'
 import { useConcierge } from '../context/ConciergeContext'
 import { toQrSvg } from '../lib/qr'
 
@@ -29,6 +30,7 @@ export function QrModal() {
           dangerouslySetInnerHTML={{ __html: svg }}
         />
         <p className="mt-3 break-all font-body text-sm text-charcoal/80">{qrTarget.url}</p>
+        <ReferralReminder />
         <button type="button" onClick={closeQr} className="btn-book mt-5 w-full">
           Close
         </button>

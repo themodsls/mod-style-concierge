@@ -7,6 +7,7 @@ import {
   styleLoungeCategories,
 } from '../data/brands'
 import { isListedOnline, services } from '../data/services'
+import { ReferralReminder } from '../components/ReferralReminder'
 import { useConcierge } from '../context/ConciergeContext'
 import { FULL_SERVICE_MENU_TITLE } from '../lib/routes'
 import type { BrandId, Service } from '../types'
@@ -55,7 +56,13 @@ function MenuServiceCard({ service }: { service: Service }) {
         {service.description}
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <a href={actionUrl} target="_blank" rel="noreferrer" className={bookClass}>
+        <a
+          href={actionUrl}
+          target="_blank"
+          rel="noreferrer"
+          className={bookClass}
+          data-track-detail={service.name}
+        >
           {bookingActionLabel(service)}
         </a>
         <button type="button" onClick={() => openService(service.id)} className="text-link">
@@ -161,6 +168,7 @@ function BrandMenu({
             target="_blank"
             rel="noreferrer"
             className={bookClass}
+            data-track-detail={bookLabel}
           >
             {bookLabel}
           </a>
@@ -235,7 +243,13 @@ export function FullServiceMenuScreen() {
             whole plot.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            <a href={brands.mod.bookingUrl} target="_blank" rel="noreferrer" className="btn-book">
+            <a
+              href={brands.mod.bookingUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-book"
+              data-track-detail="Book The MOD Medspa"
+            >
               Book The MOD Medspa
             </a>
             <a
@@ -243,6 +257,7 @@ export function FullServiceMenuScreen() {
               target="_blank"
               rel="noreferrer"
               className="btn-book-on-dark"
+              data-track-detail="Book The Style Lounge"
             >
               Book The Style Lounge
             </a>
@@ -250,6 +265,7 @@ export function FullServiceMenuScreen() {
               Our Products
             </button>
           </div>
+          <ReferralReminder className="text-ivory/80" />
         </div>
       </section>
 

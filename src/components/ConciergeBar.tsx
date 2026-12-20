@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { brands } from '../data/brands'
+import { ReferralReminder } from './ReferralReminder'
 import { useConcierge } from '../context/ConciergeContext'
 import { isKioskMode } from '../lib/kiosk'
 import { FULL_SERVICE_MENU_TITLE, PRODUCTS_TITLE } from '../lib/routes'
@@ -140,6 +141,7 @@ export function ConciergeBar() {
               target="_blank"
               rel="noreferrer"
               className="btn-book"
+              data-track-detail="Book The MOD Medspa"
               onClick={closePanels}
             >
               Book The MOD Medspa
@@ -149,10 +151,14 @@ export function ConciergeBar() {
               target="_blank"
               rel="noreferrer"
               className="btn-book-teal"
+              data-track-detail="Book The Style Lounge"
               onClick={closePanels}
             >
               Book The Style Lounge
             </a>
+          </div>
+          <div className="mx-auto max-w-[1180px]">
+            <ReferralReminder />
           </div>
         </div>
       )}

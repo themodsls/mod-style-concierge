@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { ReferralReminder } from '../components/ReferralReminder'
 import { ServiceCard } from '../components/ServiceCard'
 import { CherryFinancingNote } from '../components/CherryFinancing'
 import { StartGuideBand } from '../components/StartGuideBand'
@@ -61,6 +62,7 @@ export function DirectoryScreen({
                 target="_blank"
                 rel="noreferrer"
                 className="btn-book"
+                data-track-detail="Book with The MOD Medspa"
               >
                 Book with The MOD Medspa
               </a>
@@ -72,6 +74,7 @@ export function DirectoryScreen({
                 Scan QR
               </button>
             </div>
+            <ReferralReminder />
           </div>
           <div className="relative h-[360px] overflow-hidden md:h-[560px]">
             <img
@@ -114,6 +117,7 @@ export function DirectoryScreen({
                   target="_blank"
                   rel="noreferrer"
                   className="btn-book"
+                  data-track-detail="Book with The Style Lounge"
                 >
                   Book with The Style Lounge
                 </a>
@@ -127,6 +131,7 @@ export function DirectoryScreen({
                   Scan QR
                 </button>
               </div>
+              <ReferralReminder />
             </div>
           </div>
         </section>
@@ -215,6 +220,7 @@ export function DirectoryScreen({
       )}
 
       <div className={`mx-auto max-w-[1180px] px-5 py-8 md:px-8 ${isMod ? 'bg-ivory' : isSalon ? 'bg-terrazzo' : ''}`}>
+        <ReferralReminder className="mb-4" />
         <div className="flex gap-5 overflow-x-auto pb-2">
           {pills.map((pill) => (
             <button

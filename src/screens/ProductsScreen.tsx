@@ -1,5 +1,6 @@
 import { brands } from '../data/brands'
 import { medspaProductLines, salonProductLines, type ProductLine } from '../data/products'
+import { ReferralReminder } from '../components/ReferralReminder'
 import { useConcierge } from '../context/ConciergeContext'
 import { assetUrl } from '../lib/assets'
 import { PRODUCTS_TITLE } from '../lib/routes'
@@ -88,6 +89,7 @@ export function ProductsScreen() {
               target="_blank"
               rel="noreferrer"
               className="btn-book-teal"
+              data-track-detail="Ask a stylist for a custom routine"
             >
               Ask a stylist for a custom routine
             </a>
@@ -104,6 +106,7 @@ export function ProductsScreen() {
               Explore Style Lounge services
             </button>
           </div>
+          <ReferralReminder />
         </div>
       </section>
 
@@ -130,6 +133,7 @@ export function ProductsScreen() {
               target="_blank"
               rel="noreferrer"
               className="btn-book"
+              data-track-detail="Book a consultation"
             >
               Book a consultation
             </a>
@@ -147,6 +151,7 @@ export function ProductsScreen() {
               Explore MOD services
             </button>
           </div>
+          <ReferralReminder />
         </div>
       </section>
 

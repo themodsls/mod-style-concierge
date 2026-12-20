@@ -20,7 +20,7 @@ const salonPreview = [
 
 export function InstagramScreen() {
   return (
-    <div className="fade-up">
+    <div className="fade-up bg-paleblue">
       <section className="mx-auto max-w-[1024px] px-5 py-12 md:px-8 md:py-16">
         <p className="eyebrow">Both studios</p>
         <h1 className="mt-3 font-display text-[2.15rem] leading-[1.1] md:text-[3rem]">Instagram</h1>

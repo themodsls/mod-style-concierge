@@ -7,6 +7,7 @@ export type ScreenId =
   | 'all'
   | 'quiz'
   | 'results'
+  | 'treatment-plans'
   | 'detail'
   | 'beauty-day'
   | 'beauty-edit'

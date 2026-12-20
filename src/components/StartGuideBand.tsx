@@ -1,10 +1,11 @@
 import { QUIZ_TITLE } from '../data/quiz'
 import { useConcierge } from '../context/ConciergeContext'
 import { SkinHairQualifier } from './SkinHairQualifier'
+import { TransformationCard } from './TransformationCard'
 
 export function StartGuideBand({ tone = 'shared' }: { tone?: 'shared' | 'mod' | 'salon' }) {
-  const { startQuiz } = useConcierge()
-  const background = tone === 'salon' ? 'bg-peach' : tone === 'mod' ? 'bg-white' : 'bg-white'
+  const { startQuiz, goTo } = useConcierge()
+  const background = tone === 'salon' ? 'bg-paleblue' : tone === 'mod' ? 'bg-blush' : 'bg-peach'
 
   return (
     <section className={`${background} border-y border-blush`}>
@@ -19,6 +20,7 @@ export function StartGuideBand({ tone = 'shared' }: { tone?: 'shared' | 'mod' | 
         </p>
         <div className="mt-8">
           <SkinHairQualifier onChoose={(path) => startQuiz(path)} />
+          <TransformationCard onOpen={() => goTo('treatment-plans')} />
         </div>
       </div>
     </section>

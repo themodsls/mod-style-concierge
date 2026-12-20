@@ -9,9 +9,11 @@ export function ResultsScreen() {
   const { quizAnswers, goTo, startQuiz, openBeautyDay, openService, openQr } = useConcierge()
   const matches = recommendGuide(quizAnswers)
   const pathLabel = quizAnswers.path === 'hair' ? 'Hair' : 'Skin'
+  const isHair = quizAnswers.path === 'hair'
 
   return (
-    <div className="fade-up mx-auto max-w-[820px] px-5 py-10 md:px-8 md:py-14">
+    <div className={`fade-up ${isHair ? 'bg-palemint' : 'bg-blush'}`}>
+    <div className="mx-auto max-w-[820px] px-5 py-10 md:px-8 md:py-14">
       <QuizNav />
       <p className="eyebrow mt-8">
         {QUIZ_TITLE} · {pathLabel}
@@ -30,6 +32,7 @@ export function ResultsScreen() {
           const price = match.service.specialPrice ?? match.service.price
           const bookLabel =
             match.service.brand === 'mod' ? 'Book on Phorest' : 'Book The Style Lounge'
+          const bookClass = match.service.brand === 'mod' ? 'btn-book' : 'btn-book-teal'
           return (
             <article key={match.service.id} className="border-t border-blush py-6">
               <p className="eyebrow">{brands[match.service.brand].shortName}</p>
@@ -42,7 +45,7 @@ export function ResultsScreen() {
                   href={match.service.bookingUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-book"
+                  className={bookClass}
                 >
                   {bookLabel}
                 </a>
@@ -84,6 +87,7 @@ export function ResultsScreen() {
           Build Your Beauty Day
         </button>
       </div>
+    </div>
     </div>
   )
 }

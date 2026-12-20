@@ -1,5 +1,6 @@
 import { QuizNav } from '../components/QuizNav'
 import { SkinHairQualifier } from '../components/SkinHairQualifier'
+import { TransformationCard } from '../components/TransformationCard'
 import { questionsForPath, QUIZ_TITLE } from '../data/quiz'
 import { useConcierge } from '../context/ConciergeContext'
 
@@ -10,6 +11,9 @@ export function QuizScreen() {
   const selected = quizAnswers[question.id]
   const pathLabel = quizAnswers.path === 'hair' ? 'Hair' : quizAnswers.path === 'skin' ? 'Skin' : null
   const isSkinGoals = question.id === 'skin-goal'
+  const isHairPath = quizAnswers.path === 'hair'
+  const bandClass = isHairPath ? 'bg-palemint' : quizAnswers.path === 'skin' ? 'bg-blush' : 'bg-peach'
+  const cardClass = isHairPath ? 'border-teal bg-paleblue' : 'border-terracotta bg-ivory'
 
   const choose = (optionId: string) => {
     if (question.id === 'path' && (optionId === 'skin' || optionId === 'hair')) {
@@ -30,8 +34,9 @@ export function QuizScreen() {
   }
 
   return (
+    <div className={`fade-up ${bandClass}`}>
     <div
-      className={`fade-up mx-auto px-5 md:px-8 ${
+      className={`mx-auto px-5 md:px-8 ${
         isSkinGoals ? 'max-w-[1080px] py-5 md:py-5' : 'max-w-[820px] py-10 md:py-14'
       }`}
     >
@@ -52,7 +57,7 @@ export function QuizScreen() {
           ? 'Start with Skin at The MOD Medspa or Hair at The Style Lounge Salon. A few short questions follow, in everyday words. This is never a medical assessment.'
           : 'Pick the option that sounds most like you. You do not need to know the treatment name.'}
       </p>
-      <p className={`${isSkinGoals ? 'mt-3' : 'mt-6'} font-nav text-[11px] uppercase tracking-[0.16em] text-taupe`}>
+      <p className={`${isSkinGoals ? 'mt-3' : 'mt-6'} font-nav text-[11px] uppercase tracking-[0.16em] ${isHairPath ? 'text-teal' : 'text-terracotta'}`}>
         {question.id === 'path'
           ? 'Start with Skin or Hair'
           : `Question ${quizStep} of ${questions.length - 1}`}
@@ -65,6 +70,7 @@ export function QuizScreen() {
           </h2>
           <div className="mt-5">
             <SkinHairQualifier onChoose={choose} selected={selected} />
+            <TransformationCard onOpen={() => goTo('treatment-plans')} />
           </div>
         </div>
       ) : isSkinGoals ? (
@@ -76,15 +82,9 @@ export function QuizScreen() {
                 key={option.id}
                 type="button"
                 onClick={() => choose(option.id)}
-                className={`border px-4 py-3 text-left md:px-5 md:py-3 ${
-                  isConsult ? 'md:col-span-2 bg-ivory' : ''
-                } ${
-                  selected === option.id
-                    ? 'border-charcoal bg-white'
-                    : isConsult
-                      ? 'border-charcoal/30'
-                      : 'border-blush bg-white/70'
-                }`}
+                className={`border-l-4 px-4 py-3 text-left md:px-5 md:py-3 ${
+                  isConsult ? 'md:col-span-2 border-terracotta bg-peach' : 'border-clay bg-ivory'
+                } ${selected === option.id ? 'ring-2 ring-terracotta' : ''}`}
               >
                 <span className="block font-display text-[1.15rem] font-semibold leading-snug md:text-[1.25rem]">
                   {option.label}
@@ -103,8 +103,8 @@ export function QuizScreen() {
               key={option.id}
               type="button"
               onClick={() => choose(option.id)}
-              className={`flex w-full items-start justify-between gap-4 border-t px-0 py-4 text-left ${
-                selected === option.id ? 'border-charcoal' : 'border-blush'
+              className={`flex w-full items-start justify-between gap-4 border-l-4 px-4 py-4 text-left ${cardClass} ${
+                selected === option.id ? 'ring-2 ring-charcoal' : ''
               }`}
             >
               <span>
@@ -122,6 +122,7 @@ export function QuizScreen() {
           ))}
         </div>
       )}
+    </div>
     </div>
   )
 }

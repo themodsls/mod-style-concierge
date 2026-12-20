@@ -7,9 +7,10 @@ export function SiteFooter() {
 
   return (
     <footer className="bg-charcoal text-ivory">
-      <div className="border-b border-ivory/20">
+      <div className="h-2 bg-gradient-to-r from-terracotta via-ochre to-teal" />
+      <div className="border-b border-ivory/20 bg-teal">
         <div className="mx-auto max-w-[1180px] px-5 py-8 md:px-8">
-          <p className="font-nav text-[11px] uppercase tracking-[0.18em] text-blush">Visit</p>
+          <p className="font-nav text-[11px] uppercase tracking-[0.18em] text-paleblue">Visit</p>
           <p className="mt-3 font-body text-base">{ADDRESS_FULL}</p>
           <p className="mt-2 max-w-3xl font-body text-sm leading-relaxed text-ivory/80">
             {SHARED_HOURS_LINE}
@@ -17,7 +18,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="mx-auto grid max-w-[1180px] gap-10 px-5 py-12 md:grid-cols-2 md:px-8 md:py-16">
-        <div>
+        <div className="border-l-4 border-terracotta pl-5">
           <img src={assetUrl('logos/mod-logo-footer.svg')} alt="The MOD Medspa" className="h-8 w-auto" />
           <p className="mt-4 font-body text-sm">{brands.mod.phone}</p>
           <p className="font-body text-sm">{brands.mod.email}</p>
@@ -26,7 +27,7 @@ export function SiteFooter() {
               href={brands.mod.bookingUrl}
               target="_blank"
               rel="noreferrer"
-              className="btn-book bg-ivory text-charcoal"
+              className="btn-book"
             >
               Book MOD Medspa
             </a>
@@ -47,7 +48,7 @@ export function SiteFooter() {
             Instagram
           </a>
         </div>
-        <div>
+        <div className="border-l-4 border-teal pl-5">
           <img
             src={assetUrl('logos/style-lounge-logo-full.svg')}
             alt="The Style Lounge Salon"
@@ -60,7 +61,7 @@ export function SiteFooter() {
               href={brands['style-lounge'].bookingUrl}
               target="_blank"
               rel="noreferrer"
-              className="btn-book bg-ivory text-charcoal"
+              className="btn-book-teal"
             >
               Book Style Lounge
             </a>
@@ -84,7 +85,7 @@ export function SiteFooter() {
           </a>
         </div>
       </div>
-      <div className="border-t border-ivory/20 px-5 py-5 text-center font-nav text-[11px] uppercase tracking-[0.16em] text-blush md:px-8">
+      <div className="border-t border-ivory/20 bg-terracotta px-5 py-5 text-center font-nav text-[11px] uppercase tracking-[0.16em] text-ivory md:px-8">
         Empowering Beauty
       </div>
     </footer>

@@ -9,6 +9,7 @@ export function QuizScreen() {
   const question = questions[Math.min(quizStep, questions.length - 1)]
   const selected = quizAnswers[question.id]
   const pathLabel = quizAnswers.path === 'hair' ? 'Hair' : quizAnswers.path === 'skin' ? 'Skin' : null
+  const isSkinGoals = question.id === 'skin-goal'
 
   const choose = (optionId: string) => {
     if (question.id === 'path' && (optionId === 'skin' || optionId === 'hair')) {
@@ -27,7 +28,11 @@ export function QuizScreen() {
   }
 
   return (
-    <div className="fade-up mx-auto max-w-[820px] px-5 py-10 md:px-8 md:py-14">
+    <div
+      className={`fade-up mx-auto px-5 py-8 md:px-8 md:py-12 ${
+        isSkinGoals ? 'max-w-[1080px]' : 'max-w-[820px] py-10 md:py-14'
+      }`}
+    >
       <QuizNav />
       <p className="eyebrow mt-8">
         {QUIZ_TITLE}
@@ -55,6 +60,26 @@ export function QuizScreen() {
           <div className="mt-5">
             <SkinHairQualifier onChoose={choose} selected={selected} />
           </div>
+        </div>
+      ) : isSkinGoals ? (
+        <div className="mt-6 grid gap-3 md:grid-cols-2">
+          {question.options.map((option) => (
+            <button
+              key={option.id}
+              type="button"
+              onClick={() => choose(option.id)}
+              className={`border px-4 py-3.5 text-left md:px-5 md:py-4 ${
+                selected === option.id ? 'border-charcoal bg-white' : 'border-blush bg-white/70'
+              }`}
+            >
+              <span className="block font-display text-[1.15rem] font-semibold leading-snug md:text-[1.25rem]">
+                {option.label}
+              </span>
+              <span className="mt-1 block font-body text-sm leading-relaxed text-charcoal/75">
+                {option.hint}
+              </span>
+            </button>
+          ))}
         </div>
       ) : (
         <div className="mt-8 border-b border-blush">

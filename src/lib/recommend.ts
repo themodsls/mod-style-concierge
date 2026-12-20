@@ -31,7 +31,116 @@ const SKIN_GOAL_MATCHES: Record<string, MatchSeed[]> = {
       why: 'A calm first step if you want someone to explain wrinkle-relaxer and skin options in person.',
     },
   ],
-  'glow-texture': [
+  volume: [
+    {
+      id: 'mod-filler',
+      plainName: 'Cheek or lip filler',
+      why: 'Dermal filler is listed for cheeks and lips and is described as restoring volume for natural-looking results.',
+    },
+    {
+      id: 'mod-consult',
+      plainName: 'Skincare Consultation',
+      why: 'A good first conversation if you want to ask whether cheek or lip filler fits what you have in mind.',
+    },
+  ],
+  'unwanted-hair': [
+    {
+      id: 'mod-bbl-bare',
+      plainName: 'Forever Bare BBL',
+      why: 'Light-based hair reduction listed to slow hair growth and make body hair finer over time.',
+    },
+    {
+      id: 'mod-waxing',
+      plainName: 'Face & Body Waxing',
+      why: 'The waxing menu includes face and body areas for smooth, hair-free skin for several weeks.',
+    },
+    {
+      id: 'mod-consult',
+      plainName: 'Skincare Consultation',
+      why: 'A calm first step if you want help choosing between laser hair removal and waxing.',
+    },
+  ],
+  lashes: [
+    {
+      id: 'mod-lash-lift',
+      plainName: 'Lash Lift',
+      why: 'Curls and lifts natural lashes for a more open look with less daily makeup.',
+    },
+    {
+      id: 'mod-lash-tint',
+      plainName: 'Lash Tint',
+      why: 'Darkens natural lashes for more definition with less daily makeup.',
+    },
+    {
+      id: 'mod-consult',
+      plainName: 'Skincare Consultation',
+      why: 'A first visit if you want to talk through lash lift and tint before booking.',
+    },
+  ],
+  brows: [
+    {
+      id: 'mod-brow-lam-tint',
+      plainName: 'Brow Lamination, Wax & Tint',
+      why: 'Lamination plus wax and tint for defined brows with a finished, wake-up-ready look.',
+    },
+    {
+      id: 'mod-wax-brows',
+      plainName: 'Eyebrow Wax',
+      why: 'Clean, defined brows with smooth, hair-free skin.',
+    },
+    {
+      id: 'mod-consult',
+      plainName: 'Skincare Consultation',
+      why: 'A first conversation if you want help choosing a brow service for gray coverage or darker color.',
+    },
+  ],
+  'acne-scars': [
+    {
+      id: 'mod-skinpen',
+      plainName: 'SkinPen Microneedling',
+      why: 'Described as supporting smoother texture and a refreshed look.',
+    },
+    {
+      id: 'mod-vipeel',
+      plainName: 'VI Peel',
+      why: 'A medical-grade peel described for smoother, brighter, more even-looking skin.',
+    },
+    {
+      id: 'mod-consult',
+      plainName: 'Skincare Consultation',
+      why: 'A one-on-one visit to talk through texture goals and leave with a personalized plan.',
+    },
+  ],
+  acne: [
+    {
+      id: 'mod-bbl-clear',
+      plainName: 'Forever Clear BBL',
+      why: 'BroadBand Light treatment listed to target acne.',
+    },
+    {
+      id: 'mod-consult',
+      plainName: 'Skincare Consultation',
+      why: 'A calm first step if you want someone to talk through acne-focused options on the menu.',
+    },
+  ],
+  pigmentation: [
+    {
+      id: 'mod-bbl-young',
+      plainName: 'Forever Young BBL',
+      why: 'This light treatment is listed for the look of age spots, freckles, small vessels, and other visible signs of aging.',
+    },
+    {
+      id: 'mod-vipeel',
+      plainName: 'VI Peel',
+      why: 'A medical-grade peel described for smoother, brighter, more even-looking skin.',
+    },
+    {
+      id: 'mod-consult',
+      plainName: 'Skincare Consultation',
+      why: 'A one-on-one visit to talk through dark spots, uneven tone, or visible redness.',
+    },
+  ],
+  brighten: [
     {
       id: 'mod-dermaplane',
       plainName: 'Dermaplaning Facial',
@@ -48,50 +157,16 @@ const SKIN_GOAL_MATCHES: Record<string, MatchSeed[]> = {
       why: 'A 3-in-1 facial with gentle exfoliation, oxygenation, and a relaxing finish.',
     },
   ],
-  filler: [
+  weight: [
     {
-      id: 'mod-filler',
-      plainName: 'Cheek or lip filler',
-      why: 'Dermal filler is listed for cheeks and lips and is described as tailored for natural-looking results.',
+      id: 'mod-weight-loss',
+      plainName: 'Medical Weight Loss Program',
+      why: 'The wellness menu includes this physician-backed program, which begins with a consultation. This is not a promise of individual results.',
     },
     {
       id: 'mod-consult',
       plainName: 'Skincare Consultation',
-      why: 'A good first conversation if you want to ask whether cheek or lip filler fits what you have in mind.',
-    },
-  ],
-  'brows-lashes': [
-    {
-      id: 'mod-brow-lam-tint',
-      plainName: 'Brow Lamination, Wax & Tint',
-      why: 'Defined brows with a finished, wake-up-ready look.',
-    },
-    {
-      id: 'mod-lash-lift',
-      plainName: 'Lash Lift',
-      why: 'Curls and lifts natural lashes for a more open look with less daily makeup.',
-    },
-    {
-      id: 'mod-brow-lam',
-      plainName: 'Brow Lamination',
-      why: 'Fuller, more uniform brows that stay in place.',
-    },
-  ],
-  laser: [
-    {
-      id: 'mod-bbl-young',
-      plainName: 'Forever Young BBL',
-      why: 'This light treatment is listed for the look of age spots, freckles, and other visible signs of aging.',
-    },
-    {
-      id: 'mod-skinpen',
-      plainName: 'SkinPen Microneedling',
-      why: 'Described as supporting smoother texture and a refreshed look.',
-    },
-    {
-      id: 'mod-vipeel',
-      plainName: 'VI Peel',
-      why: 'A medical-grade peel described for smoother, brighter, more even-looking skin.',
+      why: 'You can also book through The MOD Medspa on Phorest and ask the team how to begin a weight-management conversation.',
     },
   ],
 }
@@ -191,6 +266,9 @@ const SKIN_QUICK_IDS = new Set([
   'mod-geneo-express',
   'mod-brow-lam',
   'mod-lash-lift',
+  'mod-lash-tint',
+  'mod-wax-brows',
+  'mod-waxing',
   'mod-tox',
 ])
 
@@ -205,6 +283,9 @@ const SKIN_LOW_DOWNTIME_IDS = new Set([
   'mod-brow-lam',
   'mod-brow-lam-tint',
   'mod-lash-lift',
+  'mod-lash-tint',
+  'mod-wax-brows',
+  'mod-waxing',
   'mod-consult',
 ])
 
@@ -236,9 +317,9 @@ function collect(seeds: MatchSeed[], brand: Service['brand']): GuidedMatch[] {
 }
 
 function recommendSkin(answers: QuizAnswers): GuidedMatch[] {
-  const seeds = [...(SKIN_GOAL_MATCHES[answers['skin-goal']] ?? SKIN_GOAL_MATCHES['glow-texture'])]
+  const seeds = [...(SKIN_GOAL_MATCHES[answers['skin-goal']] ?? SKIN_GOAL_MATCHES.brighten)]
 
-  if (answers['skin-downtime'] === 'no-downtime' && answers['skin-goal'] === 'glow-texture') {
+  if (answers['skin-downtime'] === 'no-downtime' && answers['skin-goal'] === 'brighten') {
     seeds.unshift(
       {
         id: 'mod-dermaplane',
@@ -253,7 +334,7 @@ function recommendSkin(answers: QuizAnswers): GuidedMatch[] {
     )
   }
 
-  if (answers['skin-downtime'] === 'some-downtime' && answers['skin-goal'] === 'glow-texture') {
+  if (answers['skin-downtime'] === 'some-downtime' && answers['skin-goal'] === 'brighten') {
     seeds.unshift({
       id: 'mod-vipeel',
       plainName: 'VI Peel',
@@ -261,11 +342,19 @@ function recommendSkin(answers: QuizAnswers): GuidedMatch[] {
     })
   }
 
-  if (answers['skin-start'] === 'quick' && answers['skin-goal'] === 'glow-texture') {
+  if (answers['skin-start'] === 'quick' && answers['skin-goal'] === 'brighten') {
     seeds.unshift({
       id: 'mod-dermaplane-express',
       plainName: 'Express Dermaplane Facial',
       why: 'A quicker dermaplane visit for instant smoothness and glow.',
+    })
+  }
+
+  if (answers['skin-start'] === 'quick' && answers['skin-goal'] === 'unwanted-hair') {
+    seeds.unshift({
+      id: 'mod-waxing',
+      plainName: 'Face & Body Waxing',
+      why: 'A quicker hair-removal visit for face or body areas on the waxing menu.',
     })
   }
 

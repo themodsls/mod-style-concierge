@@ -10,7 +10,7 @@ export type ScreenId =
   | 'detail'
   | 'beauty-day'
   | 'beauty-edit'
-  | 'transformations'
+  | 'instagram'
 
 export type TransformationDisplayMode = 'combined' | 'before-after-pair'
 

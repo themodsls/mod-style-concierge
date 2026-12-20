@@ -6,7 +6,6 @@ import {
   getServiceDetail,
 } from '../data/serviceDetails'
 import { getService } from '../data/services'
-import { hasTransformationsForService } from '../data/transformations'
 import { useConcierge } from '../context/ConciergeContext'
 
 export function ServiceDetailScreen() {
@@ -153,11 +152,6 @@ export function ServiceDetailScreen() {
         </section>
 
         <div className="mt-10 flex flex-wrap gap-5 border-t border-blush pt-8">
-          {hasTransformationsForService(service.id, service.category) && (
-            <button type="button" onClick={() => goTo('transformations')} className="text-link">
-              See Real Results
-            </button>
-          )}
           <button type="button" onClick={openBeautyDay} className="text-link">
             Build Your Beauty Day
           </button>

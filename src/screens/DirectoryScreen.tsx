@@ -82,12 +82,12 @@ export function DirectoryScreen({
 
       {isSalon && (
         <section className="bg-butter">
-          <div className="mx-auto grid max-w-[1180px] md:grid-cols-[1.1fr_0.9fr]">
-            <div className="relative h-[380px] overflow-hidden md:h-[640px]">
+          <div className="mx-auto grid max-w-[1024px] md:grid-cols-[1.05fr_0.95fr]">
+            <div className="flex items-center bg-butter p-4 md:p-6">
               <img
-                src={assetUrl('photos/sl-blonde-after.jpg')}
-                alt="Dimensional blonde result from The Style Lounge Salon"
-                className="absolute inset-0 h-full w-full object-cover object-[center_18%]"
+                src={assetUrl('assets/style-lounge-hero-team.jpg')}
+                alt="The Style Lounge Salon team in front of the arched styling stations"
+                className="h-auto w-full"
               />
             </div>
             <div className="flex flex-col justify-center px-5 py-10 md:px-8 md:py-14">
@@ -124,6 +124,62 @@ export function DirectoryScreen({
                 </button>
               </div>
             </div>
+          </div>
+        </section>
+      )}
+
+      {isSalon && (
+        <section className="mx-auto max-w-[1024px] px-5 py-12 md:px-8 md:py-16">
+          <p className="eyebrow">Inside the salon</p>
+          <h2 className="mt-2 font-serif text-[1.7rem] text-slcharcoal md:text-[2rem]">
+            The rooms, the chairs, and the team
+          </h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-[0.85fr_1.15fr] md:items-center">
+            <img
+              src={assetUrl('assets/style-lounge-reception-desk-team.jpg')}
+              alt="Three Style Lounge team members behind the walnut reception desk"
+              className="mx-auto h-auto w-full max-w-[420px]"
+            />
+            <div>
+              <img
+                src={assetUrl('assets/style-lounge-staircase-interior.jpg')}
+                alt="Warm-lit staircase with a brass globe chandelier"
+                className="h-auto w-full"
+              />
+              <p className="mt-4 font-body text-base leading-relaxed text-slcharcoal/85">
+                The reception desk, brick ceiling, and staircase are part of the same downtown
+                salon guests walk into for cuts, color, and event hair.
+              </p>
+            </div>
+          </div>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <img
+              src={assetUrl('assets/style-lounge-vintage-dryer-chairs.jpg')}
+              alt="Vintage hooded dryer chairs against wood paneling"
+              className="h-auto w-full"
+            />
+            <img
+              src={assetUrl('assets/style-lounge-styling-stations-in-action.jpg')}
+              alt="Stylists working with clients at the arched mirror stations"
+              className="h-auto w-full"
+            />
+          </div>
+          <div className="mt-6 grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:items-center">
+            <img
+              src={assetUrl('assets/style-lounge-lounge-cabinet-art.jpg')}
+              alt="Sunburst cabinet with framed hair art and fresh flowers"
+              className="mx-auto h-auto w-full max-w-[380px]"
+            />
+            <figure>
+              <img
+                src={assetUrl('assets/style-lounge-duo-portrait.jpg')}
+                alt="Two women from The Style Lounge Salon beside the white breeze-block screen"
+                className="h-auto w-full"
+              />
+              <figcaption className="mt-3 font-body text-sm text-slcharcoal/75">
+                Two members of The Style Lounge Salon team.
+              </figcaption>
+            </figure>
           </div>
         </section>
       )}

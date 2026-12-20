@@ -10,7 +10,7 @@ import { DirectoryScreen } from './screens/DirectoryScreen'
 import { QuizScreen } from './screens/QuizScreen'
 import { ResultsScreen } from './screens/ResultsScreen'
 import { ServiceDetailScreen } from './screens/ServiceDetailScreen'
-import { TransformationGalleryScreen } from './screens/TransformationGalleryScreen'
+import { InstagramScreen } from './screens/InstagramScreen'
 import { WelcomeScreen } from './screens/WelcomeScreen'
 
 function brandForScreen(screen: string, serviceId: string | null) {
@@ -39,7 +39,7 @@ function ConciergeApp() {
         {screen === 'detail' && <ServiceDetailScreen key={serviceId ?? 'detail'} />}
         {screen === 'beauty-day' && <BeautyDayScreen />}
         {screen === 'beauty-edit' && <BeautyEditScreen />}
-        {screen === 'transformations' && <TransformationGalleryScreen />}
+        {screen === 'instagram' && <InstagramScreen />}
       </main>
       <SiteFooter />
       <QrModal />

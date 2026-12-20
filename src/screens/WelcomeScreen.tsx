@@ -1,13 +1,11 @@
 import { StartGuideBand } from '../components/StartGuideBand'
-import { ADDRESS, brands } from '../data/brands'
+import { ADDRESS } from '../data/brands'
 import { bridalCrossPromo, DECEMBER_SPECIALS_THROUGH, decemberSpecials } from '../data/specials'
-import { transformations } from '../data/transformations'
 import { useConcierge } from '../context/ConciergeContext'
 import { assetUrl } from '../lib/assets'
 
 export function WelcomeScreen() {
   const { goTo, startQuiz, openBeautyDay } = useConcierge()
-  const preview = transformations.slice(0, 3)
 
   return (
     <div className="fade-up">
@@ -79,9 +77,9 @@ export function WelcomeScreen() {
         </article>
         <article className="bg-white">
           <img
-            src={assetUrl('photos/sl-blonde-after.jpg')}
-            alt="Dimensional blonde result from The Style Lounge Salon"
-            className="h-[340px] w-full object-cover object-top md:h-[460px]"
+            src={assetUrl('assets/style-lounge-hero-team.jpg')}
+            alt="The Style Lounge Salon team in front of the arched styling stations"
+            className="mx-auto h-auto w-full max-w-[1024px]"
           />
           <div className="px-5 py-8 md:px-8">
             <img
@@ -133,37 +131,41 @@ export function WelcomeScreen() {
       </section>
 
       <section className="bg-white">
-        <div className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16">
+        <div className="mx-auto max-w-[1024px] px-5 py-12 md:px-8 md:py-16">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="eyebrow">Real results</p>
-              <h2 className="mt-2 font-display text-[1.7rem] md:text-[2rem]">Before and after</h2>
+              <p className="eyebrow">Instagram</p>
+              <h2 className="mt-2 font-display text-[1.7rem] md:text-[2rem]">From both studios</h2>
             </div>
-            <button type="button" onClick={() => goTo('transformations')} className="text-link">
-              View the gallery
+            <button type="button" onClick={() => goTo('instagram')} className="text-link">
+              See Instagram
             </button>
           </div>
-          <div className="mt-8 grid gap-8 md:grid-cols-3">
-            {preview.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => goTo('transformations')}
-                className="text-left"
-              >
-                <img
-                  src={item.image ?? item.afterImage}
-                  alt={item.title}
-                  className="h-64 w-full object-contain bg-ivory"
-                />
-                <p className="mt-3 font-nav text-[11px] uppercase tracking-[0.16em] text-taupe">
-                  {brands[item.brand].shortName}
-                </p>
-                <h3 className="mt-1 font-display text-xl leading-snug">{item.title}</h3>
-              </button>
-            ))}
+          <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-charcoal/85">
+            Current posts from @themodmedspa and @styleloungesalon.
+          </p>
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            <button type="button" onClick={() => goTo('instagram')} className="text-left">
+              <img
+                src={assetUrl('photos/team-duo.jpg')}
+                alt="Two MOD Medspa providers together"
+                className="h-64 w-full object-cover object-top"
+              />
+              <p className="mt-3 font-nav text-[11px] uppercase tracking-[0.16em] text-taupe">
+                @themodmedspa
+              </p>
+            </button>
+            <button type="button" onClick={() => goTo('instagram')} className="text-left">
+              <img
+                src={assetUrl('assets/style-lounge-styling-stations-in-action.jpg')}
+                alt="Stylists working with clients at The Style Lounge Salon"
+                className="h-64 w-full object-cover object-center"
+              />
+              <p className="mt-3 font-nav text-[11px] uppercase tracking-[0.16em] text-taupe">
+                @styleloungesalon
+              </p>
+            </button>
           </div>
-          <p className="mt-6 font-body text-sm text-charcoal/70">Individual results vary.</p>
         </div>
       </section>
 

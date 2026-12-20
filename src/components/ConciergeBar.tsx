@@ -56,10 +56,10 @@ export function ConciergeBar() {
           </button>
           <button
             type="button"
-            onClick={() => navigate(() => goTo('transformations'))}
+            onClick={() => navigate(() => goTo('instagram'))}
             className="font-nav text-[11px] uppercase tracking-[0.16em]"
           >
-            Results
+            Instagram
           </button>
           <button
             type="button"
@@ -150,8 +150,8 @@ export function ConciergeBar() {
             <button type="button" onClick={() => navigate(() => goTo('style-lounge'))} className="tap text-left font-nav text-sm uppercase tracking-[0.14em] lg:hidden">
               Style Lounge
             </button>
-            <button type="button" onClick={() => navigate(() => goTo('transformations'))} className="tap text-left font-nav text-sm uppercase tracking-[0.14em] lg:hidden">
-              Results
+            <button type="button" onClick={() => navigate(() => goTo('instagram'))} className="tap text-left font-nav text-sm uppercase tracking-[0.14em] lg:hidden">
+              Instagram
             </button>
             <button type="button" onClick={() => navigate(startQuiz)} className="tap text-left font-nav text-sm uppercase tracking-[0.14em]">
               Not sure where to start?

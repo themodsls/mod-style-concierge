@@ -1,16 +1,24 @@
-import { quizQuestions } from '../data/quiz'
+import { QuizNav } from '../components/QuizNav'
+import { SkinHairQualifier } from '../components/SkinHairQualifier'
+import { questionsForPath, QUIZ_TITLE } from '../data/quiz'
 import { useConcierge } from '../context/ConciergeContext'
 
 export function QuizScreen() {
-  const { quizStep, quizAnswers, setQuizAnswer, setQuizStep, goTo, goBack } = useConcierge()
-  const question = quizQuestions[quizStep]
+  const { quizStep, quizAnswers, setQuizAnswer, setQuizStep, goTo, startQuiz } = useConcierge()
+  const questions = questionsForPath(quizAnswers.path)
+  const question = questions[Math.min(quizStep, questions.length - 1)]
   const selected = quizAnswers[question.id]
-  const groups = [...new Set(question.options.map((option) => option.group).filter(Boolean))]
+  const pathLabel = quizAnswers.path === 'hair' ? 'Hair' : quizAnswers.path === 'skin' ? 'Skin' : null
 
   const choose = (optionId: string) => {
+    if (question.id === 'path' && (optionId === 'skin' || optionId === 'hair')) {
+      startQuiz(optionId)
+      return
+    }
+
     setQuizAnswer(question.id, optionId)
     window.setTimeout(() => {
-      if (quizStep >= quizQuestions.length - 1) {
+      if (quizStep >= questions.length - 1) {
         goTo('results')
       } else {
         setQuizStep(quizStep + 1)
@@ -18,54 +26,59 @@ export function QuizScreen() {
     }, 160)
   }
 
-  const renderOption = (option: (typeof question.options)[number]) => (
-    <button
-      key={option.id}
-      type="button"
-      onClick={() => choose(option.id)}
-      className={`flex w-full items-start justify-between gap-4 border-t px-0 py-4 text-left ${
-        selected === option.id ? 'border-charcoal' : 'border-blush'
-      }`}
-    >
-      <span>
-        <span className="block font-display text-[1.35rem] leading-snug">{option.label}</span>
-        <span className="mt-1 block font-body text-sm leading-relaxed text-charcoal/75">
-          {option.hint}
-        </span>
-      </span>
-      <span className="mt-1 font-nav text-[11px] uppercase tracking-[0.16em] text-taupe">Choose</span>
-    </button>
-  )
-
   return (
     <div className="fade-up mx-auto max-w-[820px] px-5 py-10 md:px-8 md:py-14">
-      <button type="button" onClick={goBack} className="text-link">
-        Back
-      </button>
-      <p className="eyebrow mt-8">Glow Finder · Not sure where to start?</p>
-      <h1 className="mt-3 font-display text-[2.15rem] leading-[1.1] md:text-[3rem]">
-        {question.prompt}
+      <QuizNav />
+      <p className="eyebrow mt-8">
+        {QUIZ_TITLE}
+        {pathLabel ? ` · ${pathLabel}` : ''}
+      </p>
+      <h1 className="mt-3 font-display text-[2.15rem] font-bold leading-[1.1] md:text-[3rem]">
+        {question.id === 'path' ? QUIZ_TITLE : question.prompt}
       </h1>
       <p className="mt-4 font-body text-base leading-relaxed text-charcoal/80">
-        {quizStep === 0
-          ? 'Pick the everyday concern that sounds most like you. You do not need to know the treatment name.'
-          : 'This step is optional. It only changes the order of the suggestions.'}
+        {question.id === 'path'
+          ? 'Start with Skin at The MOD Medspa or Hair at The Style Lounge Salon. A few short questions follow, in everyday words. This is never a medical assessment.'
+          : 'Pick the option that sounds most like you. You do not need to know the treatment name.'}
       </p>
       <p className="mt-6 font-nav text-[11px] uppercase tracking-[0.16em] text-taupe">
-        Step {quizStep + 1} of {quizQuestions.length}
+        Step {quizStep + 1} of {questions.length}
       </p>
 
-      {groups.length > 0 ? (
-        groups.map((group) => (
-          <section key={group} className="mt-8">
-            <h2 className="font-nav text-[11px] uppercase tracking-[0.18em] text-taupe">{group}</h2>
-            <div className="mt-2 border-b border-blush">
-              {question.options.filter((option) => option.group === group).map(renderOption)}
-            </div>
-          </section>
-        ))
+      {question.id === 'path' ? (
+        <div className="mt-8">
+          <h2 className="font-display text-[1.45rem] font-semibold leading-tight md:text-[1.7rem]">
+            {question.prompt}
+          </h2>
+          <div className="mt-5">
+            <SkinHairQualifier onChoose={choose} selected={selected} />
+          </div>
+        </div>
       ) : (
-        <div className="mt-8 border-b border-blush">{question.options.map(renderOption)}</div>
+        <div className="mt-8 border-b border-blush">
+          {question.options.map((option) => (
+            <button
+              key={option.id}
+              type="button"
+              onClick={() => choose(option.id)}
+              className={`flex w-full items-start justify-between gap-4 border-t px-0 py-4 text-left ${
+                selected === option.id ? 'border-charcoal' : 'border-blush'
+              }`}
+            >
+              <span>
+                <span className="block font-display text-[1.35rem] font-semibold leading-snug">
+                  {option.label}
+                </span>
+                <span className="mt-1 block font-body text-sm leading-relaxed text-charcoal/75">
+                  {option.hint}
+                </span>
+              </span>
+              <span className="mt-1 font-nav text-[11px] uppercase tracking-[0.16em] text-taupe">
+                Choose
+              </span>
+            </button>
+          ))}
+        </div>
       )}
     </div>
   )

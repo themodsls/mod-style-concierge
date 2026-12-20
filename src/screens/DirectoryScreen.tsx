@@ -46,7 +46,7 @@ export function DirectoryScreen({
           <div className="flex flex-col justify-center px-5 py-10 md:px-8 md:py-14">
             <img src={assetUrl('logos/mod-logo.svg')} alt="The MOD Medspa" className="h-8 w-auto" />
             <p className="eyebrow mt-6">Modern medical aesthetics</p>
-            <h1 className="mt-3 font-display text-[2.15rem] leading-[1.1] md:text-[3rem]">
+            <h1 className="mt-3 font-display text-[2.15rem] font-bold leading-[1.1] md:text-[3rem]">
               The MOD Medspa
             </h1>
             <p className="mt-4 max-w-xl font-body text-base leading-relaxed text-charcoal/85">
@@ -98,7 +98,7 @@ export function DirectoryScreen({
                 className="h-14 w-auto"
               />
               <p className="eyebrow mt-6">Hair artistry</p>
-              <h1 className="mt-3 font-serif text-[2.15rem] leading-[1.1] text-slcharcoal md:text-[3rem]">
+              <h1 className="mt-3 font-display text-[2.15rem] font-bold leading-[1.1] text-slcharcoal md:text-[3rem]">
                 The Style Lounge Salon
               </h1>
               <p className="mt-4 max-w-xl font-body text-base leading-relaxed text-slcharcoal/85">
@@ -132,7 +132,7 @@ export function DirectoryScreen({
       {isSalon && (
         <section className="mx-auto max-w-[1024px] px-5 py-12 md:px-8 md:py-16">
           <p className="eyebrow">Inside the salon</p>
-          <h2 className="mt-2 font-serif text-[1.7rem] text-slcharcoal md:text-[2rem]">
+          <h2 className="mt-2 font-display text-[1.7rem] font-bold text-slcharcoal md:text-[2rem]">
             The rooms, the chairs, and the team
           </h2>
           <div className="mt-8 grid gap-6 md:grid-cols-[0.85fr_1.15fr] md:items-center">
@@ -240,8 +240,8 @@ export function DirectoryScreen({
               Visit The MOD Medspa
             </button>
           )}
-          <button type="button" onClick={startQuiz} className="text-link">
-            Not sure where to start?
+          <button type="button" onClick={() => startQuiz()} className="text-link">
+            Find Your Perfect Service
           </button>
           <button type="button" onClick={() => goTo('all')} className="text-link">
             View all services

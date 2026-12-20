@@ -36,7 +36,7 @@ function CtaButton({ cta }: { cta: BeautyEditCta }) {
 
   if (cta.type === 'quiz') {
     return (
-      <button type="button" onClick={startQuiz} className="text-link">
+      <button type="button" onClick={() => startQuiz()} className="text-link">
         {cta.label}
       </button>
     )

@@ -236,7 +236,7 @@ export const productShowcases: ProductShowcase[] = [
   {
     id: 'products-mod',
     title: 'MOD medical-grade skincare guidance',
-    hook: 'Ask your provider for a personalized regimen + remember 10% off skincare perk on the Glow Finder wheel.',
+    hook: 'Ask your provider for a personalized regimen + remember 10% off skincare perk on the Find Your Perfect Service wheel.',
     photo: assetUrl('photos/mod-skincare.jpg'),
     brandLabel: 'MOD Medspa',
   },
@@ -306,8 +306,8 @@ export const didYouKnowCards: DidYouKnowCard[] = [
   {
     id: 'dyk-glow-finder',
     title: 'Not sure where to start?',
-    fact: 'The Glow Finder Quiz is a 60–90 second discovery experience across both studios. Finish with the Sister-Brand Perk Wheel — one spin per guest.',
-    cta: { type: 'quiz', label: 'Take the Glow Finder' },
+    fact: 'Find Your Perfect Service is a short discovery experience. Choose Skin or Hair, answer a few questions, then finish with the Sister-Brand Perk Wheel — one spin per guest.',
+    cta: { type: 'quiz', label: 'Find Your Perfect Service' },
   },
   {
     id: 'dyk-extensions',

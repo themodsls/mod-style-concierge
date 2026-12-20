@@ -21,7 +21,7 @@ GitHub Pages is published from `main` to `https://themodsls.github.io/mod-style-
 ## What’s included
 
 - Three-pillar homepage with December 2026 specials
-- Glow Finder Quiz and personalized results
+- Find Your Perfect Service quiz and personalized results
 - Dual-brand service directories and dedicated service detail pages
 - Build Your Beauty Day planner with Phorest booking and SVG QR codes
 - The Beauty Edit editorial magazine hub

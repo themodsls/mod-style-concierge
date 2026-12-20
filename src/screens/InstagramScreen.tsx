@@ -67,7 +67,7 @@ export function InstagramScreen() {
       <section className="border-t border-blush bg-butter">
         <div className="mx-auto max-w-[1024px] px-5 py-12 md:px-8">
           <p className="eyebrow">The Style Lounge Salon</p>
-          <h2 className="mt-2 font-serif text-[1.7rem] text-slcharcoal md:text-[2rem]">
+          <h2 className="mt-2 font-display text-[1.7rem] font-bold text-slcharcoal md:text-[2rem]">
             @styleloungesalon
           </h2>
           <a

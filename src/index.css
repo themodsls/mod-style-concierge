@@ -130,8 +130,8 @@
   --color-peach: #ecd0b9;
   --color-palemint: #eef5f4;
   --color-sage: #e5e5c2;
-  --font-display: "Hiraling", serif;
-  --font-serif: "Bon Vivant Serif", serif;
+  --font-display: "Playfair Display", serif;
+  --font-serif: "Playfair Display", serif;
   --font-sans: "Josefin Sans", sans-serif;
   --font-body: "Open Sans", sans-serif;
 }
@@ -139,7 +139,7 @@
 :root {
   --brand-bg: #f8f2e7;
   --brand-ink: #373938;
-  --brand-display: "Hiraling", serif;
+  --brand-display: "Playfair Display", serif;
   --brand-label: "Josefin Sans", sans-serif;
   --brand-body: "Open Sans", sans-serif;
   --brand-script: "Satisfy", cursive;
@@ -150,7 +150,7 @@
 [data-brand="mod"] {
   --brand-bg: #f8f2e7;
   --brand-ink: #373938;
-  --brand-display: "Hiraling", serif;
+  --brand-display: "Playfair Display", serif;
   --brand-label: "Josefin Sans", sans-serif;
   --brand-body: "Open Sans", sans-serif;
   --brand-script: "Satisfy", cursive;
@@ -161,7 +161,7 @@
 [data-brand="style-lounge"] {
   --brand-bg: #ffffff;
   --brand-ink: #373933;
-  --brand-display: "Bon Vivant Serif", serif;
+  --brand-display: "Playfair Display", serif;
   --brand-label: "Montserrat", sans-serif;
   --brand-body: "Arimo", sans-serif;
   --brand-script: "Bon Vivant", cursive;
@@ -197,20 +197,20 @@ a {
 
 .font-display,
 .brand-display {
-  font-family: var(--brand-display);
-  font-weight: 400;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
 }
 
 header,
 footer {
-  --brand-display: "Hiraling", serif;
+  --brand-display: "Playfair Display", serif;
   --brand-label: "Josefin Sans", sans-serif;
   --brand-body: "Open Sans", sans-serif;
 }
 
 .font-serif {
-  font-family: "Bon Vivant Serif", serif;
-  font-weight: 400;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
 }
 
 .font-nav,
@@ -224,7 +224,21 @@ footer {
 }
 
 .font-display {
-  font-family: var(--brand-display);
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+}
+
+h1,
+h2,
+.font-display,
+.font-serif,
+.brand-display {
+  font-family: "Playfair Display", serif;
+}
+
+h1,
+h2 {
+  font-weight: 700;
 }
 
 .font-bon {

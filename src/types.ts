@@ -86,6 +86,8 @@ export interface Service {
   tags: string[]
 }
 
+export type QuizPath = 'skin' | 'hair'
+
 export interface QuizOption {
   id: string
   label: string

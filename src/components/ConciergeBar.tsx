@@ -37,7 +37,7 @@ export function ConciergeBar() {
         <button
           type="button"
           onClick={() => navigate(goHome)}
-          className="tap text-left font-display text-[1.35rem] leading-none md:text-[1.55rem]"
+          className="tap text-left font-display text-[1.35rem] font-bold leading-none md:text-[1.55rem]"
           aria-label="Empowering Beauty home"
         >
           Empowering Beauty
@@ -153,8 +153,8 @@ export function ConciergeBar() {
             <button type="button" onClick={() => navigate(() => goTo('instagram'))} className="tap text-left font-nav text-sm uppercase tracking-[0.14em] lg:hidden">
               Instagram
             </button>
-            <button type="button" onClick={() => navigate(startQuiz)} className="tap text-left font-nav text-sm uppercase tracking-[0.14em]">
-              Not sure where to start?
+            <button type="button" onClick={() => navigate(() => startQuiz())} className="tap text-left font-nav text-sm uppercase tracking-[0.14em]">
+              Find Your Perfect Service
             </button>
             <button type="button" onClick={() => navigate(openBeautyDay)} className="tap text-left font-nav text-sm uppercase tracking-[0.14em]">
               My Beauty Day{wishlistIds.length > 0 ? ` (${wishlistIds.length})` : ''}

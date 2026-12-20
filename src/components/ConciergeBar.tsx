@@ -11,6 +11,7 @@ export function ConciergeBar() {
     startQuiz,
     resetGuest,
     openBeautyDay,
+    goTo,
   } = useConcierge()
 
   const canGoBack = screen !== 'welcome' && (history.length > 0 || (screen === 'quiz' && quizStep > 0))
@@ -38,7 +39,7 @@ export function ConciergeBar() {
             />
           </div>
         </div>
-        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">
+        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
           <button
             type="button"
             onClick={goHome}
@@ -63,6 +64,13 @@ export function ConciergeBar() {
           </button>
           <button
             type="button"
+            onClick={() => goTo('beauty-edit')}
+            className="tap border border-nude bg-white px-2 font-nav text-[11px] uppercase tracking-[0.14em] text-charcoal"
+          >
+            The Beauty Edit
+          </button>
+          <button
+            type="button"
             onClick={openBeautyDay}
             className="tap relative border border-sage bg-mint/40 px-2 font-nav text-[11px] uppercase tracking-[0.14em] text-ink"
           >
@@ -76,7 +84,7 @@ export function ConciergeBar() {
           <button
             type="button"
             onClick={resetGuest}
-            className="tap col-span-2 border border-peach bg-peach/30 px-2 font-nav text-[11px] uppercase tracking-[0.14em] text-ink sm:col-span-1"
+            className="tap border border-peach bg-peach/30 px-2 font-nav text-[11px] uppercase tracking-[0.14em] text-ink"
           >
             Reset for Next Guest
           </button>

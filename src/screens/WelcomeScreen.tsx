@@ -108,6 +108,29 @@ export function WelcomeScreen() {
         </button>
       </section>
 
+      <section className="mt-5 overflow-hidden border border-gold bg-white">
+        <button
+          type="button"
+          onClick={() => goTo('beauty-edit')}
+          className="grid w-full text-left md:grid-cols-[1.1fr_0.9fr]"
+        >
+          <div className="photo-frame md:aspect-auto md:min-h-[220px]">
+            <img src="/photos/mod-skincare.jpg" alt="Editorial skincare still life" />
+          </div>
+          <div className="flex flex-col justify-center p-5 md:p-7">
+            <p className="font-nav text-xs uppercase tracking-[0.2em] text-gold">The waiting-room magazine</p>
+            <h2 className="mt-2 font-display text-4xl text-charcoal">The Beauty Edit</h2>
+            <p className="mt-3 font-body text-sm leading-relaxed text-charcoal/85">
+              Flip through trending treatments, December notes, team spotlights, and Did You Know?
+              cards from both sister studios.
+            </p>
+            <span className="mt-4 inline-flex tap items-center font-nav text-xs uppercase tracking-[0.16em] text-gold">
+              Open The Beauty Edit
+            </span>
+          </div>
+        </button>
+      </section>
+
       <section className="mt-5 border border-nude bg-white p-4 md:p-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>

@@ -9,6 +9,7 @@ export type ScreenId =
   | 'results'
   | 'detail'
   | 'beauty-day'
+  | 'beauty-edit'
 
 export interface NavFrame {
   screen: ScreenId

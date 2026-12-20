@@ -3,6 +3,7 @@ import { InactivityReset } from './components/InactivityReset'
 import { QrModal } from './components/QrModal'
 import { ConciergeProvider, useConcierge } from './context/ConciergeContext'
 import { BeautyDayScreen } from './screens/BeautyDayScreen'
+import { BeautyEditScreen } from './screens/BeautyEditScreen'
 import { DirectoryScreen } from './screens/DirectoryScreen'
 import { QuizScreen } from './screens/QuizScreen'
 import { ResultsScreen } from './screens/ResultsScreen'
@@ -24,6 +25,7 @@ function ConciergeApp() {
         {screen === 'results' && <ResultsScreen />}
         {screen === 'detail' && <ServiceDetailScreen key={serviceId ?? 'detail'} />}
         {screen === 'beauty-day' && <BeautyDayScreen />}
+        {screen === 'beauty-edit' && <BeautyEditScreen />}
       </main>
       <QrModal />
       <InactivityReset />

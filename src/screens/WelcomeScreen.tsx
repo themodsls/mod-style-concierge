@@ -47,6 +47,28 @@ export function WelcomeScreen() {
               travel to Rochester or the Twin Cities for trusted, approachable care. Today, both
               studios are reunited under one restored historic roof at 417 North Main Street.
             </p>
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              <figure>
+                <img
+                  src={assetUrl('photos/team-duo.jpg')}
+                  alt="The MOD Medspa team"
+                  className="aspect-[4/3] w-full object-cover object-top"
+                />
+                <figcaption className="mt-2 font-nav text-[11px] uppercase tracking-[0.14em] text-taupe">
+                  The MOD Medspa
+                </figcaption>
+              </figure>
+              <figure>
+                <img
+                  src={assetUrl('assets/style-lounge-hero-team.jpg')}
+                  alt="The Style Lounge Salon team"
+                  className="aspect-[4/3] w-full object-cover object-[center_28%]"
+                />
+                <figcaption className="mt-2 font-nav text-[11px] uppercase tracking-[0.14em] text-taupe">
+                  The Style Lounge Salon
+                </figcaption>
+              </figure>
+            </div>
           </article>
           <article>
             <h2 className="font-display text-[1.45rem] leading-tight text-charcoal md:text-[1.65rem]">

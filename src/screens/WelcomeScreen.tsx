@@ -1,6 +1,5 @@
 import { CherryFinancingBand } from '../components/CherryFinancing'
 import { SkinHairQualifier } from '../components/SkinHairQualifier'
-import { StartGuideBand } from '../components/StartGuideBand'
 import { bridalCrossPromo, DECEMBER_SPECIALS_THROUGH, decemberSpecials } from '../data/specials'
 import { QUIZ_TITLE } from '../data/quiz'
 import { useConcierge } from '../context/ConciergeContext'
@@ -11,15 +10,15 @@ export function WelcomeScreen() {
 
   return (
     <div className="fade-up">
-      <section className="mx-auto max-w-[1180px] px-5 pb-8 pt-8 md:px-8 md:pb-10 md:pt-10">
+      <section className="mx-auto max-w-[1180px] px-5 pb-5 pt-6 md:px-8 md:pb-8 md:pt-10">
         <p className="eyebrow">417 North Main Street, Austin, MN</p>
-        <h1 className="mt-3 max-w-4xl text-balance font-display text-[1.9rem] font-bold leading-[1.12] text-charcoal sm:text-[2.25rem] md:text-[2.85rem] lg:text-[3.15rem]">
+        <h1 className="mt-2 max-w-4xl text-balance font-display text-[1.7rem] font-bold leading-[1.12] text-charcoal sm:mt-3 sm:text-[2.25rem] md:text-[2.85rem] lg:text-[3.15rem]">
           Welcome to The Style Lounge Salon and The MOD Medspa.
         </h1>
-        <p className="mt-3 max-w-3xl font-display text-[1.4rem] font-semibold leading-snug text-charcoal md:text-[1.85rem]">
+        <p className="mt-2 max-w-3xl font-display text-[1.25rem] font-semibold leading-snug text-charcoal sm:mt-3 md:text-[1.85rem]">
           Together, we are Empowering Beauty.
         </p>
-        <div className="mt-6 flex flex-wrap items-center gap-8">
+        <div className="mt-6 hidden flex-wrap items-center gap-8 sm:flex">
           <img src={assetUrl('logos/mod-logo.svg')} alt="The MOD Medspa" className="h-8 w-auto" />
           <img
             src={assetUrl('logos/style-lounge-logo-dark.svg')}
@@ -30,16 +29,19 @@ export function WelcomeScreen() {
       </section>
 
       <section className="border-y border-blush bg-white">
-        <div className="mx-auto max-w-[1180px] px-5 py-8 md:px-8 md:py-10">
+        <div className="mx-auto max-w-[1180px] px-5 py-5 md:px-8 md:py-10">
           <p className="eyebrow">{QUIZ_TITLE}</p>
-          <h2 className="mt-3 font-display text-[1.9rem] font-bold leading-tight md:text-[2.45rem]">
+          <h2 className="mt-2 font-display text-[1.7rem] font-bold leading-tight sm:mt-3 sm:text-[1.9rem] md:text-[2.45rem]">
             {QUIZ_TITLE}
           </h2>
-          <p className="mt-3 max-w-2xl font-body text-base leading-relaxed text-charcoal/85">
+          <p className="mt-2 max-w-2xl font-body text-sm leading-relaxed text-charcoal/85 sm:hidden">
+            Are you looking for Skin or Hair today?
+          </p>
+          <p className="mt-3 hidden max-w-2xl font-body text-base leading-relaxed text-charcoal/85 sm:block">
             Are you looking for Skin or Hair today? Choose a path and we will guide you to real
             services from the menu, in everyday words.
           </p>
-          <div className="mt-6">
+          <div className="mt-4 sm:mt-6">
             <SkinHairQualifier onChoose={(path) => startQuiz(path)} />
           </div>
         </div>
@@ -177,8 +179,6 @@ export function WelcomeScreen() {
           </div>
         </div>
       </section>
-
-      <StartGuideBand />
 
       <section className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16">
         <div className="flex flex-wrap items-end justify-between gap-3">

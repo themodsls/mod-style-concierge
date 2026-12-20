@@ -42,7 +42,9 @@ export function QuizScreen() {
           : 'Pick the option that sounds most like you. You do not need to know the treatment name.'}
       </p>
       <p className="mt-6 font-nav text-[11px] uppercase tracking-[0.16em] text-taupe">
-        Step {quizStep + 1} of {questions.length}
+        {question.id === 'path'
+          ? 'Start with Skin or Hair'
+          : `Question ${quizStep} of ${questions.length - 1}`}
       </p>
 
       {question.id === 'path' ? (

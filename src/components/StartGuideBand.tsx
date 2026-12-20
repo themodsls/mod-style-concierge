@@ -14,8 +14,8 @@ export function StartGuideBand({ tone = 'shared' }: { tone?: 'shared' | 'mod' | 
           {QUIZ_TITLE}
         </h2>
         <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-charcoal/85">
-          Choose Skin or Hair, then answer a few short questions in everyday words. You will see
-          real services from the menu, with a plain explanation of why each one fits.
+          Are you looking for Skin or Hair today? Choose a path, then answer a few short questions
+          in everyday words.
         </p>
         <div className="mt-8">
           <SkinHairQualifier onChoose={(path) => startQuiz(path)} />

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import {
   allStaffMembers,
+  groupForLocation,
   isValidRefSlug,
   readCustomStaff,
   referralUrlFor,
@@ -21,12 +22,6 @@ import {
 import { sendTestScanEvent } from '../lib/tracker'
 
 type PrintMode = 'cards' | 'frontdesk' | null
-
-function locationGroup(location: StaffLocation): StaffMember['group'] {
-  if (location === 'The MOD Medspa') return 'mod'
-  if (location === 'The Style Lounge Salon') return 'style-lounge'
-  return 'frontdesk'
-}
 
 function StaffCard({
   member,
@@ -71,7 +66,9 @@ function StaffCard({
         featured ? 'border-brick md:col-span-2' : 'border-blush'
       }`}
     >
-      <p className="font-nav text-[11px] uppercase tracking-[0.16em] text-brick">{member.location}</p>
+      <p className="font-nav text-[11px] uppercase tracking-[0.16em] text-brick">
+        {member.location === 'SLS & MOD' ? 'SLS & MOD' : member.location}
+      </p>
       <h3 className="mt-2 font-display text-[1.7rem] font-bold leading-tight">{member.name}</h3>
       <p className="mt-1 font-body text-sm text-charcoal/75">{member.role}</p>
       <div className={`mt-4 flex ${featured ? 'flex-col gap-5 md:flex-row md:items-center' : 'flex-col'}`}>
@@ -116,8 +113,9 @@ export function StaffQrApp() {
     return [...staffRoster, ...custom]
   }, [customStaff])
 
-  const frontDesk = members.filter((member) => member.group === 'frontdesk' || member.slug === 'frontdesk')
+  const frontDesk = members.filter((member) => member.group === 'frontdesk')
   const modStaff = members.filter((member) => member.group === 'mod')
+  const bothStaff = members.filter((member) => member.group === 'both')
   const salonStaff = members.filter((member) => member.group === 'style-lounge')
 
   useEffect(() => {
@@ -146,7 +144,7 @@ export function StaffQrApp() {
       name: trimmed,
       location,
       role: 'Added from Staff QR Generator',
-      group: locationGroup(location),
+      group: groupForLocation(location),
     }
     const updated = [...customStaff, next]
     writeCustomStaff(updated)
@@ -247,12 +245,21 @@ export function StaffQrApp() {
         </section>
 
         <section className="print-section mt-12">
+          <p className="eyebrow">Both Locations</p>
+          <h2 className="mt-2 font-display text-[1.85rem] font-bold">SLS & MOD</h2>
+          <p className="no-print mt-2 max-w-2xl font-body text-sm leading-relaxed text-charcoal/80">
+            One shared QR for Lindsey across The Style Lounge Salon and The MOD Medspa.
+          </p>
+          <div className="mt-5 grid gap-5">
+            {bothStaff.map((member) => (
+              <StaffCard key={member.slug} member={member} featured />
+            ))}
+          </div>
+        </section>
+
+        <section className="print-section mt-12">
           <p className="eyebrow">The Style Lounge Salon</p>
           <h2 className="mt-2 font-display text-[1.85rem] font-bold">Style Lounge providers</h2>
-          <p className="no-print mt-2 max-w-2xl font-body text-sm leading-relaxed text-charcoal/80">
-            Named Style Lounge team members already listed on the concierge. Add any other current
-            stylist with the form below.
-          </p>
           <div className="mt-5 grid gap-5 md:grid-cols-2">
             {salonStaff.map((member) => (
               <StaffCard key={member.slug} member={member} />
@@ -282,6 +289,7 @@ export function StaffQrApp() {
               >
                 <option>The MOD Medspa</option>
                 <option>The Style Lounge Salon</option>
+                <option>SLS & MOD</option>
                 <option>Shared</option>
               </select>
             </label>

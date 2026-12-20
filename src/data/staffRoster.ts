@@ -1,22 +1,34 @@
 /**
  * Current Empowering Beauty staff used by the hidden Staff QR page
- * and referral tracker. Names come only from this repository's pages
- * and data files. Add a new hire from /staff-qr.html without editing code.
+ * and referral tracker. Add a new hire from /staff-qr.html without editing code.
  */
 
-export type StaffLocation = 'The MOD Medspa' | 'The Style Lounge Salon' | 'Shared'
+export type StaffLocation =
+  | 'The MOD Medspa'
+  | 'The Style Lounge Salon'
+  | 'Shared'
+  | 'SLS & MOD'
+
+export type StaffGroup = 'frontdesk' | 'mod' | 'both' | 'style-lounge'
 
 export interface StaffMember {
   slug: string
   name: string
   location: StaffLocation
   role: string
-  group: 'frontdesk' | 'mod' | 'style-lounge'
+  group: StaffGroup
 }
 
 export const CONCIERGE_PUBLIC_URL = 'https://themodsls.github.io/mod-style-concierge/'
 
 export const CUSTOM_STAFF_STORAGE_KEY = 'eb_custom_staff'
+
+export const STAFF_LOCATIONS: StaffLocation[] = [
+  'The MOD Medspa',
+  'The Style Lounge Salon',
+  'Shared',
+  'SLS & MOD',
+]
 
 export const staffRoster: StaffMember[] = [
   {
@@ -30,35 +42,154 @@ export const staffRoster: StaffMember[] = [
     slug: 'brenda',
     name: 'Brenda',
     location: 'The MOD Medspa',
-    role: 'MOD Medspa Injector',
+    role: 'The MOD Medspa',
     group: 'mod',
   },
   {
     slug: 'amanda',
     name: 'Amanda',
     location: 'The MOD Medspa',
-    role: 'MOD Medspa Injector',
+    role: 'The MOD Medspa',
     group: 'mod',
   },
   {
     slug: 'mikayla',
     name: 'Mikayla',
     location: 'The MOD Medspa',
-    role: 'MOD Medspa Esthetics',
+    role: 'The MOD Medspa',
     group: 'mod',
   },
   {
     slug: 'betsy',
     name: 'Betsy',
     location: 'The MOD Medspa',
-    role: 'Co-owner, The MOD Medspa',
+    role: 'The MOD Medspa',
+    group: 'mod',
+  },
+  {
+    slug: 'ivy',
+    name: 'Ivy',
+    location: 'The MOD Medspa',
+    role: 'The MOD Medspa',
+    group: 'mod',
+  },
+  {
+    slug: 'addie',
+    name: 'Addie',
+    location: 'The MOD Medspa',
+    role: 'The MOD Medspa',
+    group: 'mod',
+  },
+  {
+    slug: 'alondra',
+    name: 'Alondra',
+    location: 'The MOD Medspa',
+    role: 'The MOD Medspa',
     group: 'mod',
   },
   {
     slug: 'lindsey',
     name: 'Lindsey',
+    location: 'SLS & MOD',
+    role: 'Both Locations — SLS & MOD',
+    group: 'both',
+  },
+  {
+    slug: 'bella',
+    name: 'Bella',
     location: 'The Style Lounge Salon',
-    role: 'Owner, The Style Lounge Salon',
+    role: 'The Style Lounge Salon',
+    group: 'style-lounge',
+  },
+  {
+    slug: 'tristen',
+    name: 'Tristen',
+    location: 'The Style Lounge Salon',
+    role: 'The Style Lounge Salon',
+    group: 'style-lounge',
+  },
+  {
+    slug: 'sam-b',
+    name: 'Sam B',
+    location: 'The Style Lounge Salon',
+    role: 'The Style Lounge Salon',
+    group: 'style-lounge',
+  },
+  {
+    slug: 'sam-r',
+    name: 'Sam R',
+    location: 'The Style Lounge Salon',
+    role: 'The Style Lounge Salon',
+    group: 'style-lounge',
+  },
+  {
+    slug: 'jaycie',
+    name: 'Jaycie',
+    location: 'The Style Lounge Salon',
+    role: 'The Style Lounge Salon',
+    group: 'style-lounge',
+  },
+  {
+    slug: 'ashley',
+    name: 'Ashley',
+    location: 'The Style Lounge Salon',
+    role: 'The Style Lounge Salon',
+    group: 'style-lounge',
+  },
+  {
+    slug: 'jules',
+    name: 'Jules',
+    location: 'The Style Lounge Salon',
+    role: 'The Style Lounge Salon',
+    group: 'style-lounge',
+  },
+  {
+    slug: 'hanna',
+    name: 'Hanna',
+    location: 'The Style Lounge Salon',
+    role: 'The Style Lounge Salon',
+    group: 'style-lounge',
+  },
+  {
+    slug: 'claudia',
+    name: 'Claudia',
+    location: 'The Style Lounge Salon',
+    role: 'The Style Lounge Salon',
+    group: 'style-lounge',
+  },
+  {
+    slug: 'natalie',
+    name: 'Natalie',
+    location: 'The Style Lounge Salon',
+    role: 'The Style Lounge Salon',
+    group: 'style-lounge',
+  },
+  {
+    slug: 'lilly',
+    name: 'Lilly',
+    location: 'The Style Lounge Salon',
+    role: 'The Style Lounge Salon',
+    group: 'style-lounge',
+  },
+  {
+    slug: 'katlyn',
+    name: 'Katlyn',
+    location: 'The Style Lounge Salon',
+    role: 'The Style Lounge Salon',
+    group: 'style-lounge',
+  },
+  {
+    slug: 'maribeth',
+    name: 'Maribeth',
+    location: 'The Style Lounge Salon',
+    role: 'The Style Lounge Salon',
+    group: 'style-lounge',
+  },
+  {
+    slug: 'gracie',
+    name: 'Gracie',
+    location: 'The Style Lounge Salon',
+    role: 'The Style Lounge Salon',
     group: 'style-lounge',
   },
 ]
@@ -87,6 +218,17 @@ export function slugFromName(name: string) {
     .replace(/^-+|-+$/g, '')
 }
 
+export function isStaffLocation(value: string): value is StaffLocation {
+  return STAFF_LOCATIONS.includes(value as StaffLocation)
+}
+
+export function groupForLocation(location: StaffLocation): StaffGroup {
+  if (location === 'The MOD Medspa') return 'mod'
+  if (location === 'The Style Lounge Salon') return 'style-lounge'
+  if (location === 'SLS & MOD') return 'both'
+  return 'frontdesk'
+}
+
 export function readCustomStaff(): StaffMember[] {
   if (typeof window === 'undefined') return []
   try {
@@ -99,9 +241,7 @@ export function readCustomStaff(): StaffMember[] {
         item &&
         typeof item.slug === 'string' &&
         typeof item.name === 'string' &&
-        (item.location === 'The MOD Medspa' ||
-          item.location === 'The Style Lounge Salon' ||
-          item.location === 'Shared'),
+        isStaffLocation(item.location),
     )
   } catch {
     return []

@@ -152,7 +152,7 @@ export const trendingTreatments: TrendingTreatment[] = [
     serviceId: 'sl-full-dimensional',
     title: 'Dimensional Color & Gloss',
     hook: 'Highlights and lowlights for movement and shine, finished with salon gloss care.',
-    photo: assetUrl('photos/sl-color.jpg'),
+    photo: assetUrl('photos/sl-foiling-side.jpg'),
     brandLabel: 'Style Lounge',
   },
   {
@@ -273,7 +273,7 @@ export const teamSpotlights: TeamSpotlight[] = [
     name: 'The Style Lounge Salon Team',
     role: 'Color, extensions, blowouts & bridal',
     hook: 'Dimensional color, extensions and toppers, effortless blowouts, and bridal styling with seriously good vibes.',
-    photos: [assetUrl('photos/sl-color.jpg'), assetUrl('photos/sl-bridal.jpg')],
+    photos: [assetUrl('assets/style-lounge-hero-team.jpg')],
   },
 ]
 

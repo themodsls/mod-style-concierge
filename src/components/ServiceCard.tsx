@@ -18,7 +18,11 @@ export function ServiceCard({ service }: { service: Service; showLearnMore?: boo
       {service.photo && (
         <button type="button" onClick={() => openService(service.id)} className="text-left">
           <div className="photo-frame">
-            <img src={service.photo} alt={service.name} />
+            <img
+              src={service.photo}
+              alt={service.name}
+              style={service.photoPosition ? { objectPosition: service.photoPosition } : undefined}
+            />
           </div>
         </button>
       )}

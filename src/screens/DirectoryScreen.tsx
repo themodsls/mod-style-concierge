@@ -147,8 +147,8 @@ export function DirectoryScreen({
             />
             <div>
               <img
-                src={assetUrl('assets/style-lounge-staircase-interior.jpg')}
-                alt="Warm-lit staircase with a brass globe chandelier"
+                src={assetUrl('assets/style-lounge-arched-mirror.jpg')}
+                alt="Stylist foiling a guest in a Style Lounge cape, reflected in an arched salon mirror"
                 className="h-auto w-full"
               />
               <p className="mt-4 font-body text-base leading-relaxed text-slcharcoal/85">
@@ -159,20 +159,20 @@ export function DirectoryScreen({
           </div>
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             <img
-              src={assetUrl('assets/style-lounge-vintage-dryer-chairs.jpg')}
-              alt="Vintage hooded dryer chairs against wood paneling"
+              src={assetUrl('assets/style-lounge-stylist-cape.jpg')}
+              alt="Stylist combing a guest wearing a Style Lounge Salon cape"
               className="h-auto w-full"
             />
             <img
-              src={assetUrl('assets/style-lounge-styling-stations-in-action.jpg')}
-              alt="Stylists working with clients at the arched mirror stations"
+              src={assetUrl('assets/style-lounge-interior-chairs.jpg')}
+              alt="Style Lounge Salon interior with matte black chairs, walnut stations, and arched mirrors"
               className="h-auto w-full"
             />
           </div>
           <div className="mt-6 grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:items-center">
             <img
-              src={assetUrl('assets/style-lounge-lounge-cabinet-art.jpg')}
-              alt="Sunburst cabinet with framed hair art and fresh flowers"
+              src={assetUrl('assets/style-lounge-lanza-color-bar.jpg')}
+              alt="Stylist at the walnut color bar with L'ANZA color"
               className="mx-auto h-auto w-full max-w-[380px]"
             />
             <figure>

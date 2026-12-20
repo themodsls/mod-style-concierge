@@ -241,8 +241,8 @@ export function WelcomeScreen() {
             </button>
             <button type="button" onClick={() => goTo('instagram')} className="border-t-4 border-walnut bg-ivory p-3 text-left">
               <img
-                src={assetUrl('assets/style-lounge-styling-stations-in-action.jpg')}
-                alt="Stylists working with clients at The Style Lounge Salon"
+                src={assetUrl('assets/style-lounge-foiling-stations.jpg')}
+                alt="Stylist foiling a guest at The Style Lounge Salon"
                 className="h-64 w-full object-cover object-center"
               />
               <p className="mt-3 font-nav text-[11px] uppercase tracking-[0.16em] text-walnut">

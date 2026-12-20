@@ -56,10 +56,13 @@ export interface ServiceDetailContent {
 export type ModCategory =
   | 'injectables'
   | 'facials'
+  | 'microneedling'
   | 'laser'
   | 'brows-lashes'
   | 'waxing'
+  | 'brows-waxing'
   | 'wellness'
+  | 'consultations'
   | 'memberships'
 
 export type StyleLoungeCategory =
@@ -67,8 +70,10 @@ export type StyleLoungeCategory =
   | 'color'
   | 'extensions'
   | 'treatments'
+  | 'texture'
   | 'bridal'
   | 'brows-waxing'
+  | 'consultations'
 
 export type ServiceCategory = ModCategory | StyleLoungeCategory
 
@@ -86,6 +91,7 @@ export interface Service {
   specialPrice?: string
   specialNote?: string
   tags: string[]
+  listedOnline?: boolean
 }
 
 export type QuizPath = 'skin' | 'hair'

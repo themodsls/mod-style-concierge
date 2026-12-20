@@ -64,20 +64,32 @@ export function bookingUrlFor(brand: BrandId) {
 export const modCategories: { id: string; label: string }[] = [
   { id: 'all', label: 'All MOD' },
   { id: 'injectables', label: 'Injectables' },
-  { id: 'facials', label: 'Facials & Skin Renewal' },
-  { id: 'laser', label: 'Laser & Light' },
-  { id: 'brows-lashes', label: 'Brows & Lashes' },
-  { id: 'waxing', label: 'Waxing' },
-  { id: 'wellness', label: 'Wellness' },
+  { id: 'facials', label: 'Facials & Peels' },
+  { id: 'microneedling', label: 'Microneedling' },
+  { id: 'laser', label: 'BBL Laser' },
+  { id: 'brows-waxing', label: 'Brows & Waxing' },
+  { id: 'consultations', label: 'Weight Loss & Consultations' },
   { id: 'memberships', label: 'Memberships & Specials' },
 ]
 
 export const styleLoungeCategories: { id: string; label: string }[] = [
   { id: 'all', label: 'All Style Lounge' },
   { id: 'haircuts', label: 'Haircuts & Styling' },
-  { id: 'color', label: 'Color & Blonding' },
+  { id: 'color', label: 'Color & Dimensional Color' },
   { id: 'extensions', label: 'Extensions & Toppers' },
   { id: 'treatments', label: 'Treatments' },
-  { id: 'bridal', label: 'Bridal & Events' },
-  { id: 'brows-waxing', label: 'Brows & Waxing' },
+  { id: 'texture', label: 'Texture' },
+  { id: 'brows-waxing', label: 'Waxing' },
+  { id: 'consultations', label: 'Consultations' },
 ]
+
+export function serviceMatchesCategory(serviceCategory: string, filterId: string) {
+  if (filterId === 'all') return true
+  if (filterId === 'brows-waxing') {
+    return serviceCategory === 'brows-waxing' || serviceCategory === 'brows-lashes' || serviceCategory === 'waxing'
+  }
+  if (filterId === 'consultations') {
+    return serviceCategory === 'consultations' || serviceCategory === 'wellness'
+  }
+  return serviceCategory === filterId
+}

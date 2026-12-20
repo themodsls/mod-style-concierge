@@ -13,19 +13,11 @@ export const decemberSpecials: SpecialOffer[] = [
     photo: assetUrl('photos/mod-injectors.jpg'),
   },
   {
-    id: 'special-filler',
-    brand: 'mod',
-    title: 'Cheek or lip filler',
-    price: '$650/vial',
-    note: 'With Brenda & Amanda · regular $700/syringe',
-    photo: assetUrl('photos/mod-tox-vials.jpg'),
-  },
-  {
     id: 'special-dermaplane',
     brand: 'mod',
     title: 'Dermaplaning with Mikayla',
     price: '$99',
-    note: 'Through December 31 · regular $150 facial',
+    note: 'Through December 31 · regular $165 facial',
     photo: assetUrl('photos/mod-dermaplane.jpg'),
   },
 ]

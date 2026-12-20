@@ -3,7 +3,7 @@ import { ServiceCard } from '../components/ServiceCard'
 import { CherryFinancingNote } from '../components/CherryFinancing'
 import { StartGuideBand } from '../components/StartGuideBand'
 import { useConcierge } from '../context/ConciergeContext'
-import { brands, modCategories, styleLoungeCategories } from '../data/brands'
+import { brands, modCategories, serviceMatchesCategory, styleLoungeCategories } from '../data/brands'
 import { services } from '../data/services'
 import { assetUrl } from '../lib/assets'
 import type { BrandId } from '../types'
@@ -29,10 +29,11 @@ export function DirectoryScreen({
 
   const visible = useMemo(() => {
     return services.filter((service) => {
+      if (service.listedOnline === false) return false
       if (brand !== 'all' && service.brand !== brand) return false
       if (category === 'all') return true
       if (brand === 'all') return service.brand === category
-      return service.category === category
+      return serviceMatchesCategory(service.category, category)
     })
   }, [brand, category])
 

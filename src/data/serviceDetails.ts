@@ -27,7 +27,7 @@ const sisterPairings: Record<string, string[]> = {
   'mod-weight-loss': ['sl-signature-cut', 'mod-consult', 'sl-scalp'],
   'mod-glam': ['sl-premiere', 'mod-geneo', 'sl-blowout'],
   'mod-luxe': ['sl-luxe-cut', 'mod-dermaplane', 'mod-geneo'],
-  'mod-vip': ['sl-transformational', 'mod-skinpen', 'mod-peel-medium'],
+  'mod-vip': ['sl-transformational', 'mod-skinpen', 'mod-vipeel'],
   'mod-special-tox': ['sl-blowout', 'mod-tox', 'mod-consult'],
   'mod-special-filler': ['sl-event-style', 'mod-filler', 'mod-consult'],
   'mod-special-dermaplane': ['sl-blowout', 'mod-dermaplane', 'sl-signature-cut'],
@@ -77,6 +77,8 @@ const categoryExpect: Record<string, string> = {
     'Your visit starts with a conversation about the look you want. Brenda or Amanda will review your goals, talk through comfort, and walk you through each step before treatment. Timing varies by service, and your injector will share aftercare before you leave.',
   facials:
     'You will settle in, talk through your glow goals, and enjoy a paced appointment with cleansing, treatment, and finishing care. Your esthetician will explain each step and share simple at-home notes before you go.',
+  microneedling:
+    'Your provider will review your skin goals, explain the microneedling steps, and share aftercare before you leave. Timing is focused, with a personalized plan for the days that follow.',
   laser:
     'A provider will review your goals, confirm the treatment area, and walk you through what the light-based session feels like. Appointments are typically focused and efficient, with aftercare guidance before you leave.',
   'brows-lashes':
@@ -85,6 +87,8 @@ const categoryExpect: Record<string, string> = {
     'Your specialist will confirm the area, talk through comfort, and complete the wax with a calm, efficient rhythm. You will leave with simple aftercare notes for smooth-looking skin.',
   wellness:
     'The program starts with a comprehensive consultation. Registered nurses review medical history and goals, then discuss whether a tailored plan may be a fit. This kiosk shares general program information only.',
+  consultations:
+    'A consultation is a calm first conversation. Your provider or stylist will talk through goals, timing, and next steps, then help you choose a service that fits.',
   memberships:
     'A team member can walk you through monthly options, savings, and how to book your included services. You can start with a conversation and choose the rhythm that fits your self-care plans.',
   haircuts:
@@ -95,6 +99,8 @@ const categoryExpect: Record<string, string> = {
     'The Style Lounge team will talk through length, fullness, and the method that fits your hair. Consultations cover care, timing, and next steps. Call (507) 437-9333 for a free extension consultation.',
   treatments:
     'These services are designed as focused add-ons or standalone hair-care moments. Your stylist will explain the treatment, apply it with care, and finish with a healthy-looking shine.',
+  texture:
+    'Your stylist will talk through the texture, body, or curl you want, then set and finish the hair for a lasting style.',
   bridal:
     'Bridal and event services start with a conversation about timing, hair, and the overall look. The salon team will style you in-salon and share arrival notes, including wet-hair timing when it applies.',
   'brows-waxing':

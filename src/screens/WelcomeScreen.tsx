@@ -64,9 +64,9 @@ export function WelcomeScreen() {
         </article>
         <article className="border-t-4 border-walnut bg-terrazzo">
           <img
-            src={assetUrl('assets/style-lounge-hero-team.jpg')}
-            alt="The Style Lounge Salon team in front of the arched styling stations"
-            className="aspect-[4/3] w-full object-cover object-center"
+            src={assetUrl('assets/style-lounge-arched-mirror.jpg')}
+            alt="Stylist foiling a guest in a Style Lounge cape, reflected in an arched salon mirror"
+            className="aspect-[4/3] w-full object-cover object-top"
           />
           <div className="px-5 py-8 md:px-8">
             <img
@@ -115,8 +115,8 @@ export function WelcomeScreen() {
               </figure>
               <figure>
                 <img
-                  src={assetUrl('assets/style-lounge-hero-team.jpg')}
-                  alt="The Style Lounge Salon team"
+                  src={assetUrl('assets/style-lounge-foiling-stations.jpg')}
+                  alt="Stylist foiling a guest at The Style Lounge Salon"
                   className="aspect-[4/3] w-full object-cover object-[center_28%]"
                 />
                 <figcaption className="mt-2 font-nav text-[11px] uppercase tracking-[0.14em] text-walnut">
@@ -241,8 +241,8 @@ export function WelcomeScreen() {
             </button>
             <button type="button" onClick={() => goTo('instagram')} className="border-t-4 border-walnut bg-ivory p-3 text-left">
               <img
-                src={assetUrl('assets/style-lounge-styling-stations-in-action.jpg')}
-                alt="Stylists working with clients at The Style Lounge Salon"
+                src={assetUrl('assets/style-lounge-foiling-stations.jpg')}
+                alt="Stylist foiling a guest at The Style Lounge Salon"
                 className="h-64 w-full object-cover object-center"
               />
               <p className="mt-3 font-nav text-[11px] uppercase tracking-[0.16em] text-walnut">

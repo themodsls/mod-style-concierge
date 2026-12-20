@@ -5,16 +5,16 @@ import { assetUrl } from '../lib/assets'
 
 const salonPreview = [
   {
-    src: assetUrl('assets/style-lounge-styling-stations-in-action.jpg'),
-    alt: 'Stylists working with clients at The Style Lounge Salon',
+    src: assetUrl('assets/style-lounge-foiling-stations.jpg'),
+    alt: 'Stylist foiling a guest at The Style Lounge Salon',
   },
   {
-    src: assetUrl('assets/style-lounge-reception-desk-team.jpg'),
-    alt: 'Style Lounge team members at the reception desk',
+    src: assetUrl('assets/style-lounge-stylist-cape.jpg'),
+    alt: 'Stylist combing a guest wearing a Style Lounge Salon cape',
   },
   {
-    src: assetUrl('assets/style-lounge-vintage-dryer-chairs.jpg'),
-    alt: 'Vintage dryer chairs inside The Style Lounge Salon',
+    src: assetUrl('assets/style-lounge-clipper-fade.jpg'),
+    alt: 'Stylist giving a clipper fade at The Style Lounge Salon',
   },
 ]
 
@@ -87,7 +87,7 @@ export function InstagramScreen() {
                   key={photo.src}
                   src={photo.src}
                   alt={photo.alt}
-                  className="h-64 w-full object-cover md:h-72"
+                  className="h-64 w-full object-cover object-top md:h-72"
                 />
               ))}
             </div>

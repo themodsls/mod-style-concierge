@@ -35,7 +35,9 @@ export function ServiceDetailScreen() {
         <img
           src={service.photo}
           alt={service.name}
-          className="h-[42vh] w-full object-cover object-center md:h-[52vh]"
+          className={`h-[42vh] w-full object-cover md:h-[52vh] ${
+            service.brand === 'style-lounge' ? 'object-top' : 'object-center'
+          }`}
         />
       ) : null}
 

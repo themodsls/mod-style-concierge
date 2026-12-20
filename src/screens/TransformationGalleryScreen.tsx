@@ -20,25 +20,17 @@ function TransformationActions({ item }: { item: TransformationItem }) {
   const actionUrl = bookingActionUrl(service)
 
   return (
-    <div className="grid gap-2 sm:grid-cols-3">
-      <button
-        type="button"
-        onClick={() => openService(service.id)}
-        className="tap border border-charcoal bg-charcoal font-nav text-xs uppercase tracking-[0.14em] text-cream"
-      >
+    <div className="mt-4 flex flex-wrap items-center gap-4">
+      <button type="button" onClick={() => openService(service.id)} className="btn-book">
         Explore Service
       </button>
-      <button
-        type="button"
-        onClick={() => toggleWishlist(service.id)}
-        className="tap border border-charcoal font-nav text-xs uppercase tracking-[0.14em]"
-      >
-        {saved ? 'Saved to Beauty Day' : 'Add to My Beauty Day'}
+      <button type="button" onClick={() => toggleWishlist(service.id)} className="text-link">
+        {saved ? 'Saved to Beauty Day' : 'Add to Beauty Day'}
       </button>
       <button
         type="button"
         onClick={() => openQr(`Book ${brands[service.brand].shortName}`, actionUrl)}
-        className="tap border border-sage font-nav text-xs uppercase tracking-[0.14em] text-teal"
+        className="text-link"
       >
         Book with Phorest
       </button>
@@ -54,35 +46,24 @@ function CombinedCard({
   onOpen: () => void
 }) {
   return (
-    <article className="overflow-hidden border border-nude bg-white">
-      <button type="button" onClick={onOpen} className="block w-full bg-ivory">
+    <article className="border-t border-blush pt-6">
+      <button type="button" onClick={onOpen} className="block w-full bg-white">
         <img
           src={item.image}
           alt={item.title}
           className="mx-auto max-h-[520px] w-full object-contain"
         />
       </button>
-      <div className="space-y-3 p-4">
-        <div className="flex flex-wrap gap-2">
-          <span className="bg-nude px-2 py-1 font-nav text-[10px] uppercase tracking-[0.14em]">
-            MOD Medspa
-          </span>
-          <span className="bg-ivory px-2 py-1 font-nav text-[10px] uppercase tracking-[0.14em]">
-            {item.category}
-          </span>
-        </div>
-        <h3 className="font-display text-3xl text-charcoal">{item.title}</h3>
-        <p className="font-body text-sm leading-relaxed text-charcoal/85">{item.summary}</p>
-        <p className="font-nav text-xs uppercase tracking-[0.12em] text-gold">Individual results vary.</p>
-        <button
-          type="button"
-          onClick={onOpen}
-          className="tap w-full border border-tan font-nav text-xs uppercase tracking-[0.14em]"
-        >
-          View full screen
-        </button>
-        <TransformationActions item={item} />
-      </div>
+      <p className="eyebrow mt-4">MOD Medspa · {item.category}</p>
+      <h3 className="mt-2 font-display text-[1.7rem] leading-tight">{item.title}</h3>
+      <p className="mt-2 font-body text-sm leading-relaxed text-charcoal/85">{item.summary}</p>
+      <p className="mt-2 font-nav text-[11px] uppercase tracking-[0.12em] text-taupe">
+        Individual results vary.
+      </p>
+      <button type="button" onClick={onOpen} className="text-link mt-3">
+        View full screen
+      </button>
+      <TransformationActions item={item} />
     </article>
   )
 }
@@ -90,16 +71,9 @@ function CombinedCard({
 function PairCard({ item }: { item: TransformationItem }) {
   if (!item.beforeImage || !item.afterImage) return null
   return (
-    <article className="overflow-hidden border border-mint bg-white p-4">
-      <div className="mb-3 flex flex-wrap gap-2">
-        <span className="bg-mint px-2 py-1 font-nav text-[10px] uppercase tracking-[0.14em]">
-          Style Lounge Salon
-        </span>
-        <span className="bg-ivory px-2 py-1 font-nav text-[10px] uppercase tracking-[0.14em]">
-          {item.category}
-        </span>
-      </div>
-      <h3 className="font-display text-3xl text-charcoal">{item.title}</h3>
+    <article className="border-t border-blush pt-6">
+      <p className="eyebrow">Style Lounge Salon · {item.category}</p>
+      <h3 className="mt-2 font-serif text-[1.7rem] leading-tight">{item.title}</h3>
       <p className="mt-2 font-body text-sm leading-relaxed text-charcoal/85">{item.summary}</p>
       <div className="mt-4">
         <BeforeAfterSlider
@@ -108,9 +82,7 @@ function PairCard({ item }: { item: TransformationItem }) {
           title={item.title}
         />
       </div>
-      <div className="mt-4">
-        <TransformationActions item={item} />
-      </div>
+      <TransformationActions item={item} />
     </article>
   )
 }
@@ -126,23 +98,23 @@ export function TransformationGalleryScreen() {
   const lightbox = transformations.find((item) => item.id === lightboxId) ?? null
 
   return (
-    <div className="fade-up mx-auto max-w-[1280px] px-4 py-5 md:px-6">
-      <section className="border border-nude bg-ivory px-5 py-6 md:px-8">
-        <p className="font-nav text-xs uppercase tracking-[0.22em] text-gold">Real guest transformations</p>
-        <h1 className="mt-2 font-display text-4xl text-charcoal md:text-6xl">Transformation Gallery</h1>
-        <p className="mt-3 max-w-3xl font-body text-charcoal/85">{TRANSFORMATION_DISCLAIMER}</p>
-      </section>
+    <div className="fade-up mx-auto max-w-[1180px] px-5 py-10 md:px-8">
+      <p className="eyebrow">Real guest transformations</p>
+      <h1 className="mt-2 font-display text-[2.15rem] leading-[1.1] md:text-[3rem]">
+        Transformation Gallery
+      </h1>
+      <p className="mt-4 max-w-3xl font-body leading-relaxed text-charcoal/85">
+        {TRANSFORMATION_DISCLAIMER}
+      </p>
 
-      <div className="mt-4 flex gap-2 overflow-x-auto pb-2">
+      <div className="mt-8 flex gap-5 overflow-x-auto pb-2">
         {transformationFilters.map((pill) => (
           <button
             key={pill.id}
             type="button"
             onClick={() => setFilter(pill.id)}
-            className={`tap shrink-0 border px-4 font-nav text-xs uppercase tracking-[0.12em] ${
-              filter === pill.id
-                ? 'border-charcoal bg-charcoal text-cream'
-                : 'border-nude bg-white text-charcoal'
+            className={`tap shrink-0 font-nav text-[11px] uppercase tracking-[0.14em] ${
+              filter === pill.id ? 'border-b border-charcoal' : 'text-taupe'
             }`}
           >
             {pill.label}
@@ -150,7 +122,7 @@ export function TransformationGalleryScreen() {
         ))}
       </div>
 
-      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+      <div className="mt-6 grid gap-10 lg:grid-cols-2">
         {visible.map((item) =>
           item.displayMode === 'combined' ? (
             <CombinedCard key={item.id} item={item} onOpen={() => setLightboxId(item.id)} />
@@ -160,25 +132,19 @@ export function TransformationGalleryScreen() {
         )}
       </div>
 
-      <p className="mt-6 border border-nude bg-white p-4 font-body text-sm text-charcoal/75">
+      <p className="mt-10 border-t border-blush pt-6 font-body text-sm text-charcoal/75">
         {TRANSFORMATION_DISCLAIMER}
       </p>
 
       {lightbox && lightbox.displayMode === 'combined' && lightbox.image && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/80 p-4">
-          <div className="max-h-[92vh] w-full max-w-4xl overflow-y-auto bg-cream p-4 md:p-6">
+          <div className="max-h-[92vh] w-full max-w-4xl overflow-y-auto bg-ivory p-4 md:p-6">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="font-nav text-xs uppercase tracking-[0.16em] text-gold">
-                  {lightbox.category}
-                </p>
-                <h2 className="font-display text-3xl text-charcoal">{lightbox.title}</h2>
+                <p className="eyebrow">{lightbox.category}</p>
+                <h2 className="mt-2 font-display text-3xl">{lightbox.title}</h2>
               </div>
-              <button
-                type="button"
-                onClick={() => setLightboxId(null)}
-                className="tap border border-tan px-3 font-nav text-xs uppercase tracking-[0.14em]"
-              >
+              <button type="button" onClick={() => setLightboxId(null)} className="text-link">
                 Close
               </button>
             </div>
@@ -188,12 +154,10 @@ export function TransformationGalleryScreen() {
               className="mx-auto mt-4 max-h-[62vh] w-full object-contain"
             />
             <p className="mt-4 font-body text-sm leading-relaxed text-charcoal/85">{lightbox.summary}</p>
-            <p className="mt-2 font-nav text-xs uppercase tracking-[0.12em] text-gold">
+            <p className="mt-2 font-nav text-[11px] uppercase tracking-[0.12em] text-taupe">
               Individual results vary.
             </p>
-            <div className="mt-4">
-              <TransformationActions item={lightbox} />
-            </div>
+            <TransformationActions item={lightbox} />
           </div>
         </div>
       )}

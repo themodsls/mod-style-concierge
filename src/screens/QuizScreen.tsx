@@ -19,26 +19,31 @@ export function QuizScreen() {
   }
 
   return (
-    <div className="fade-up mx-auto max-w-[1100px] px-4 py-5 md:px-6">
-      <p className="font-nav text-xs uppercase tracking-[0.2em] text-gold">The Glow Finder Quiz</p>
-      <h1 className="mt-1 font-display text-4xl text-charcoal">A little discovery, one question at a time</h1>
-      <div className="mt-4 h-2 w-full bg-blush">
-        <div className="h-2 bg-gold transition-all" style={{ width: `${progress}%` }} />
+    <div className="fade-up mx-auto max-w-[980px] px-5 py-10 md:px-8">
+      <button type="button" onClick={goBack} className="text-link">
+        Back
+      </button>
+      <p className="eyebrow mt-6">The Glow Finder Quiz</p>
+      <h1 className="mt-2 font-display text-[2.15rem] leading-[1.1] md:text-[3rem]">
+        A little discovery, one question at a time
+      </h1>
+      <div className="mt-6 h-px w-full bg-blush">
+        <div className="h-px bg-charcoal transition-all" style={{ width: `${progress}%` }} />
       </div>
-      <p className="mt-2 font-nav text-xs uppercase tracking-[0.16em] text-charcoal/70">
+      <p className="mt-3 font-nav text-[11px] uppercase tracking-[0.16em] text-taupe">
         Question {quizStep + 1} of {quizQuestions.length}
       </p>
 
-      <h2 className="mt-5 font-serif text-3xl text-charcoal md:text-4xl">{question.prompt}</h2>
+      <h2 className="mt-8 font-display text-[1.7rem] leading-snug md:text-[2rem]">{question.prompt}</h2>
 
-      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+      <div className="mt-6 grid gap-6 sm:grid-cols-2">
         {question.options.map((option) => (
           <button
             key={option.id}
             type="button"
             onClick={() => choose(option.id)}
-            className={`overflow-hidden border text-left ${
-              selected === option.id ? 'border-gold bg-ivory' : 'border-nude bg-white'
+            className={`border-t pt-4 text-left ${
+              selected === option.id ? 'border-charcoal' : 'border-blush'
             }`}
           >
             {option.photo ? (
@@ -46,28 +51,14 @@ export function QuizScreen() {
                 <img src={option.photo} alt="" />
               </div>
             ) : (
-              <div className="flex min-h-[140px] items-center justify-center bg-ivory font-display text-5xl text-gold">
+              <div className="flex min-h-[120px] items-center bg-white px-1 font-display text-4xl text-clay">
                 {option.icon}
               </div>
             )}
-            <div className="p-4">
-              <p className="font-nav text-lg uppercase tracking-[0.08em] text-charcoal">
-                {option.label}
-              </p>
-              <p className="mt-1 font-body text-sm text-charcoal/75">{option.hint}</p>
-            </div>
+            <p className="mt-3 font-nav text-sm uppercase tracking-[0.1em]">{option.label}</p>
+            <p className="mt-1 font-body text-sm text-charcoal/75">{option.hint}</p>
           </button>
         ))}
-      </div>
-
-      <div className="mt-5">
-        <button
-          type="button"
-          onClick={goBack}
-          className="tap border border-tan px-5 font-nav text-xs uppercase tracking-[0.16em]"
-        >
-          Back
-        </button>
       </div>
     </div>
   )

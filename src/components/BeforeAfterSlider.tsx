@@ -52,17 +52,17 @@ export function BeforeAfterSlider({
           style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
         />
         <div
-          className="absolute inset-y-0 z-10 w-1 -translate-x-1/2 bg-cream"
+          className="absolute inset-y-0 z-10 w-1 -translate-x-1/2 bg-ivory"
           style={{ left: `${position}%` }}
         >
-          <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-charcoal bg-cream font-nav text-xs uppercase tracking-[0.12em]">
+          <span className="absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center border border-charcoal bg-ivory font-nav text-xs uppercase tracking-[0.12em]">
             ↔
           </span>
         </div>
-        <span className="absolute left-3 top-3 bg-charcoal/80 px-2 py-1 font-nav text-[10px] uppercase tracking-[0.14em] text-cream">
+        <span className="absolute left-3 top-3 bg-charcoal/80 px-2 py-1 font-nav text-[10px] uppercase tracking-[0.14em] text-ivory">
           Before
         </span>
-        <span className="absolute right-3 top-3 bg-charcoal/80 px-2 py-1 font-nav text-[10px] uppercase tracking-[0.14em] text-cream">
+        <span className="absolute right-3 top-3 bg-charcoal/80 px-2 py-1 font-nav text-[10px] uppercase tracking-[0.14em] text-ivory">
           After
         </span>
       </div>
@@ -70,21 +70,21 @@ export function BeforeAfterSlider({
         <button
           type="button"
           onClick={() => setPosition(100)}
-          className="tap border border-tan font-nav text-xs uppercase tracking-[0.14em]"
+          className="tap border border-blush font-nav text-xs uppercase tracking-[0.14em]"
         >
           Before
         </button>
         <button
           type="button"
           onClick={() => setPosition(50)}
-          className="tap border border-charcoal bg-charcoal font-nav text-xs uppercase tracking-[0.14em] text-cream"
+          className="btn-book"
         >
           Split
         </button>
         <button
           type="button"
           onClick={() => setPosition(0)}
-          className="tap border border-tan font-nav text-xs uppercase tracking-[0.14em]"
+          className="tap border border-blush font-nav text-xs uppercase tracking-[0.14em]"
         >
           After
         </button>

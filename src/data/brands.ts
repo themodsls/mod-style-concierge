@@ -44,8 +44,9 @@ export const brands = {
       'Sun Closed',
     ],
     logoFull: assetUrl('logos/style-lounge-logo-full.svg'),
+    logoDark: assetUrl('logos/style-lounge-logo-dark.svg'),
     logoSmall: assetUrl('logos/style-lounge-logo-small.svg'),
-    logoOnLight: assetUrl('logos/style-lounge-logo-on-mod-site.png'),
+    logoOnLight: assetUrl('logos/style-lounge-logo-dark.svg'),
   },
 }
 

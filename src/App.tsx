@@ -1,7 +1,9 @@
 import { ConciergeBar } from './components/ConciergeBar'
 import { InactivityReset } from './components/InactivityReset'
 import { QrModal } from './components/QrModal'
+import { SiteFooter } from './components/SiteFooter'
 import { ConciergeProvider, useConcierge } from './context/ConciergeContext'
+import { getService } from './data/services'
 import { BeautyDayScreen } from './screens/BeautyDayScreen'
 import { BeautyEditScreen } from './screens/BeautyEditScreen'
 import { DirectoryScreen } from './screens/DirectoryScreen'
@@ -11,13 +13,23 @@ import { ServiceDetailScreen } from './screens/ServiceDetailScreen'
 import { TransformationGalleryScreen } from './screens/TransformationGalleryScreen'
 import { WelcomeScreen } from './screens/WelcomeScreen'
 
+function brandForScreen(screen: string, serviceId: string | null) {
+  if (screen === 'mod') return 'mod'
+  if (screen === 'style-lounge') return 'style-lounge'
+  if (screen === 'detail' && serviceId) {
+    return getService(serviceId)?.brand ?? 'shared'
+  }
+  return 'shared'
+}
+
 function ConciergeApp() {
   const { screen, serviceId } = useConcierge()
+  const brand = brandForScreen(screen, serviceId)
 
   return (
-    <div className="min-h-svh bg-cream text-charcoal">
+    <div className="brand-shell min-h-svh" data-brand={brand}>
       <ConciergeBar />
-      <main className="kiosk-scroll pb-10">
+      <main className="kiosk-scroll">
         {screen === 'welcome' && <WelcomeScreen />}
         {screen === 'mod' && <DirectoryScreen key="mod" brand="mod" />}
         {screen === 'style-lounge' && <DirectoryScreen key="style-lounge" brand="style-lounge" />}
@@ -29,6 +41,7 @@ function ConciergeApp() {
         {screen === 'beauty-edit' && <BeautyEditScreen />}
         {screen === 'transformations' && <TransformationGalleryScreen />}
       </main>
+      <SiteFooter />
       <QrModal />
       <InactivityReset />
     </div>

@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { useConcierge } from '../context/ConciergeContext'
+import { isKioskMode } from '../lib/kiosk'
 
 const IDLE_MS = 3 * 60 * 1000
 const COUNTDOWN_SECONDS = 15
 
 export function InactivityReset() {
   const { screen, resetGuest } = useConcierge()
+  const kiosk = isKioskMode()
   const [secondsLeft, setSecondsLeft] = useState<number | null>(null)
   const idleTimer = useRef<number | null>(null)
   const countdownTimer = useRef<number | null>(null)
@@ -21,7 +23,7 @@ export function InactivityReset() {
     const startIdle = () => {
       clearTimers()
       setSecondsLeft(null)
-      if (screen === 'welcome') return
+      if (!kiosk || screen === 'welcome') return
       idleTimer.current = window.setTimeout(() => {
         setSecondsLeft(COUNTDOWN_SECONDS)
         countdownTimer.current = window.setInterval(() => {
@@ -53,13 +55,13 @@ export function InactivityReset() {
       clearTimers()
       events.forEach((event) => window.removeEventListener(event, onActivity))
     }
-  }, [screen, resetGuest])
+  }, [screen, resetGuest, kiosk])
 
   if (secondsLeft === null) return null
 
   return (
     <div className="fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
-      <div className="rounded-none border border-tan bg-cream px-5 py-4 text-center shadow-lg">
+      <div className="border border-blush bg-ivory px-5 py-4 text-center">
         <p className="font-nav text-sm uppercase tracking-[0.18em] text-charcoal">
           Still exploring? Tap anywhere to stay
         </p>

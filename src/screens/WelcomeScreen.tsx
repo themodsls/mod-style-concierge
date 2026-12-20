@@ -116,9 +116,9 @@ export function WelcomeScreen() {
       <section className="mx-auto grid max-w-[1180px] md:grid-cols-2">
         <article className="border-b border-blush md:border-b-0 md:border-r">
           <img
-            src={assetUrl('photos/team-duo.jpg')}
-            alt="Two MOD Medspa providers together"
-            className="h-[340px] w-full object-cover object-top md:h-[460px]"
+            src={assetUrl('photos/mod-team-group.jpg')}
+            alt="The MOD Medspa team"
+            className="aspect-[4/3] w-full object-cover object-center"
           />
           <div className="px-5 py-8 md:px-8">
             <img src={assetUrl('logos/mod-logo.svg')} alt="" className="h-7 w-auto" />

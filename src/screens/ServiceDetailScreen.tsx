@@ -9,7 +9,7 @@ import { getService } from '../data/services'
 import { useConcierge } from '../context/ConciergeContext'
 
 export function ServiceDetailScreen() {
-  const { serviceId, openService, toggleWishlist, wishlistIds, openQr, openBeautyDay, goTo, goBack } =
+  const { serviceId, openService, toggleWishlist, wishlistIds, openQr, openFullServiceMenu, goTo, goBack } =
     useConcierge()
   const service = serviceId ? getService(serviceId) : undefined
   const [openFaq, setOpenFaq] = useState<number | null>(0)
@@ -63,7 +63,7 @@ export function ServiceDetailScreen() {
             {bookingActionLabel(service)}
           </a>
           <button type="button" onClick={() => toggleWishlist(service.id)} className="text-link">
-            {saved ? 'Saved to Beauty Day' : 'Add to Beauty Day'}
+            {saved ? 'Saved to my list' : 'Save to my list'}
           </button>
           <button
             type="button"
@@ -152,8 +152,11 @@ export function ServiceDetailScreen() {
         </section>
 
         <div className="mt-10 flex flex-wrap gap-5 border-t border-blush pt-8">
-          <button type="button" onClick={openBeautyDay} className="text-link">
-            Build Your Beauty Day
+          <button type="button" onClick={openFullServiceMenu} className="text-link">
+            Our Full Service Menu
+          </button>
+          <button type="button" onClick={() => goTo('products')} className="text-link">
+            Our Products
           </button>
           <button type="button" onClick={() => goTo('beauty-edit')} className="text-link">
             The Beauty Edit

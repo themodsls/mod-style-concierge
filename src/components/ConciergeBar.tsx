@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { brands } from '../data/brands'
 import { useConcierge } from '../context/ConciergeContext'
 import { isKioskMode } from '../lib/kiosk'
+import { FULL_SERVICE_MENU_TITLE, PRODUCTS_TITLE } from '../lib/routes'
 
 export function ConciergeBar() {
   const {
@@ -13,7 +14,7 @@ export function ConciergeBar() {
     goBack,
     startQuiz,
     resetGuest,
-    openBeautyDay,
+    openFullServiceMenu,
     goTo,
   } = useConcierge()
   const kiosk = isKioskMode()
@@ -43,21 +44,36 @@ export function ConciergeBar() {
           Empowering Beauty
         </button>
 
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
-          <button type="button" onClick={() => navigate(() => goTo('mod'))} className="font-nav text-[11px] uppercase tracking-[0.16em]">
+        <nav className="hidden items-center gap-4 xl:flex" aria-label="Primary">
+          <button type="button" onClick={() => navigate(() => goTo('mod'))} className="font-nav text-[11px] uppercase tracking-[0.14em]">
             MOD Medspa
           </button>
           <button
             type="button"
             onClick={() => navigate(() => goTo('style-lounge'))}
-            className="font-nav text-[11px] uppercase tracking-[0.16em]"
+            className="font-nav text-[11px] uppercase tracking-[0.14em]"
           >
             Style Lounge
           </button>
           <button
             type="button"
+            onClick={() => navigate(openFullServiceMenu)}
+            className="font-nav text-[11px] uppercase tracking-[0.14em]"
+          >
+            {FULL_SERVICE_MENU_TITLE}
+            {wishlistIds.length > 0 ? ` (${wishlistIds.length})` : ''}
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate(() => goTo('products'))}
+            className="font-nav text-[11px] uppercase tracking-[0.14em]"
+          >
+            {PRODUCTS_TITLE}
+          </button>
+          <button
+            type="button"
             onClick={() => navigate(() => goTo('instagram'))}
-            className="font-nav text-[11px] uppercase tracking-[0.16em]"
+            className="font-nav text-[11px] uppercase tracking-[0.14em]"
           >
             Instagram
           </button>
@@ -67,14 +83,14 @@ export function ConciergeBar() {
               setBookOpen((open) => !open)
               setMenuOpen(false)
             }}
-            className="border-b border-brass pb-0.5 font-nav text-[11px] uppercase tracking-[0.16em] text-brass"
+            className="border-b border-brass pb-0.5 font-nav text-[11px] uppercase tracking-[0.14em] text-brass"
           >
             Book
           </button>
           <button
             type="button"
             onClick={() => navigate(() => goTo('treatment-plans'))}
-            className="font-nav text-[11px] uppercase tracking-[0.16em] text-brass"
+            className="font-nav text-[11px] uppercase tracking-[0.14em] text-brass"
           >
             Plans
           </button>
@@ -84,14 +100,14 @@ export function ConciergeBar() {
               setMenuOpen((open) => !open)
               setBookOpen(false)
             }}
-            className="font-nav text-[11px] uppercase tracking-[0.16em]"
+            className="font-nav text-[11px] uppercase tracking-[0.14em]"
             aria-expanded={menuOpen}
           >
             Menu
           </button>
         </nav>
 
-        <div className="flex items-center gap-4 lg:hidden">
+        <div className="flex items-center gap-4 xl:hidden">
           <button
             type="button"
             onClick={() => {
@@ -151,13 +167,13 @@ export function ConciergeBar() {
                 Back
               </button>
             )}
-            <button type="button" onClick={() => navigate(() => goTo('mod'))} className="tap text-left font-nav text-sm uppercase tracking-[0.14em] lg:hidden">
+            <button type="button" onClick={() => navigate(() => goTo('mod'))} className="tap text-left font-nav text-sm uppercase tracking-[0.14em] xl:hidden">
               MOD Medspa
             </button>
-            <button type="button" onClick={() => navigate(() => goTo('style-lounge'))} className="tap text-left font-nav text-sm uppercase tracking-[0.14em] lg:hidden">
+            <button type="button" onClick={() => navigate(() => goTo('style-lounge'))} className="tap text-left font-nav text-sm uppercase tracking-[0.14em] xl:hidden">
               Style Lounge
             </button>
-            <button type="button" onClick={() => navigate(() => goTo('instagram'))} className="tap text-left font-nav text-sm uppercase tracking-[0.14em] lg:hidden">
+            <button type="button" onClick={() => navigate(() => goTo('instagram'))} className="tap text-left font-nav text-sm uppercase tracking-[0.14em] xl:hidden">
               Instagram
             </button>
             <button type="button" onClick={() => navigate(() => startQuiz())} className="tap text-left font-nav text-sm uppercase tracking-[0.14em]">
@@ -166,8 +182,12 @@ export function ConciergeBar() {
             <button type="button" onClick={() => navigate(() => goTo('treatment-plans'))} className="tap text-left font-nav text-sm uppercase tracking-[0.14em] text-brick">
               I'm ready for a total transformation
             </button>
-            <button type="button" onClick={() => navigate(openBeautyDay)} className="tap text-left font-nav text-sm uppercase tracking-[0.14em]">
-              My Beauty Day{wishlistIds.length > 0 ? ` (${wishlistIds.length})` : ''}
+            <button type="button" onClick={() => navigate(openFullServiceMenu)} className="tap text-left font-nav text-sm uppercase tracking-[0.14em]">
+              {FULL_SERVICE_MENU_TITLE}
+              {wishlistIds.length > 0 ? ` (${wishlistIds.length})` : ''}
+            </button>
+            <button type="button" onClick={() => navigate(() => goTo('products'))} className="tap text-left font-nav text-sm uppercase tracking-[0.14em]">
+              {PRODUCTS_TITLE}
             </button>
             <button type="button" onClick={() => navigate(() => goTo('beauty-edit'))} className="tap text-left font-nav text-sm uppercase tracking-[0.14em]">
               The Beauty Edit

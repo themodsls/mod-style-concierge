@@ -5,13 +5,14 @@ import { SiteFooter } from './components/SiteFooter'
 import { useEffect } from 'react'
 import { ConciergeProvider, useConcierge } from './context/ConciergeContext'
 import { getService } from './data/services'
-import { BeautyDayScreen } from './screens/BeautyDayScreen'
 import { BeautyEditScreen } from './screens/BeautyEditScreen'
 import { DirectoryScreen } from './screens/DirectoryScreen'
+import { FullServiceMenuScreen } from './screens/FullServiceMenuScreen'
 import { QuizScreen } from './screens/QuizScreen'
 import { ResultsScreen } from './screens/ResultsScreen'
 import { ServiceDetailScreen } from './screens/ServiceDetailScreen'
 import { InstagramScreen } from './screens/InstagramScreen'
+import { ProductsScreen } from './screens/ProductsScreen'
 import { TreatmentPlansScreen } from './screens/TreatmentPlansScreen'
 import { WelcomeScreen } from './screens/WelcomeScreen'
 
@@ -44,7 +45,8 @@ function ConciergeApp() {
         {screen === 'results' && <ResultsScreen />}
         {screen === 'treatment-plans' && <TreatmentPlansScreen />}
         {screen === 'detail' && <ServiceDetailScreen key={serviceId ?? 'detail'} />}
-        {screen === 'beauty-day' && <BeautyDayScreen />}
+        {screen === 'full-service-menu' && <FullServiceMenuScreen />}
+        {screen === 'products' && <ProductsScreen />}
         {screen === 'beauty-edit' && <BeautyEditScreen />}
         {screen === 'instagram' && <InstagramScreen />}
       </main>

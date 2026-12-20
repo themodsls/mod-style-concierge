@@ -9,7 +9,8 @@ export type ScreenId =
   | 'results'
   | 'treatment-plans'
   | 'detail'
-  | 'beauty-day'
+  | 'full-service-menu'
+  | 'products'
   | 'beauty-edit'
   | 'instagram'
 

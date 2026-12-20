@@ -52,7 +52,7 @@ export function DirectoryScreen({
             </h1>
             <p className="mt-4 max-w-xl font-body text-base leading-relaxed text-charcoal/85">
               Skin health, injectables, laser, and elevated self-care, explained in plain language.
-              Our injectors, Brenda and Amanda, specialize in natural-looking results.
+              Our injectors, Brenda and Amanda, specialize in natural-looking results. Curiosity is welcome.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <a
@@ -105,7 +105,7 @@ export function DirectoryScreen({
               </h1>
               <p className="mt-4 max-w-xl font-body text-base leading-relaxed text-slcharcoal/85">
                 Cuts, dimensional color, extensions, treatments, and bridal styling, with the same
-                calm downtown welcome as the studio next door.
+                calm downtown welcome as the studio next door. The chairs are vintage. The standards are not.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-4 pb-2">
                 <a
@@ -198,8 +198,11 @@ export function DirectoryScreen({
         <div className="mx-auto max-w-[1180px] px-5 py-10 md:px-8">
           <p className="eyebrow">Both studios</p>
           <h1 className="mt-2 font-display text-[2.15rem] leading-[1.1] md:text-[3rem]">
-            All services
+            Our Full Service Menu
           </h1>
+          <p className="mt-3 max-w-2xl font-body text-base leading-relaxed text-charcoal/85">
+            Both studios, one downtown address, and a menu you can actually browse without a treasure map.
+          </p>
         </div>
         </section>
       )}
@@ -249,8 +252,11 @@ export function DirectoryScreen({
           <button type="button" onClick={() => startQuiz()} className="text-link">
             Find Your Perfect Service
           </button>
-          <button type="button" onClick={() => goTo('all')} className="text-link">
-            View all services
+          <button type="button" onClick={() => goTo('full-service-menu')} className="text-link">
+            Our Full Service Menu
+          </button>
+          <button type="button" onClick={() => goTo('products')} className="text-link">
+            Our Products
           </button>
         </div>
       </div>

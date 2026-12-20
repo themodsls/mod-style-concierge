@@ -16,7 +16,7 @@ import { getService } from '../data/services'
 import { useConcierge } from '../context/ConciergeContext'
 
 function CtaButton({ cta }: { cta: BeautyEditCta }) {
-  const { openService, openBeautyDay, startQuiz } = useConcierge()
+  const { openService, openFullServiceMenu, startQuiz } = useConcierge()
 
   if (cta.type === 'service') {
     return (
@@ -28,7 +28,7 @@ function CtaButton({ cta }: { cta: BeautyEditCta }) {
 
   if (cta.type === 'beauty-day') {
     return (
-      <button type="button" onClick={openBeautyDay} className="text-link">
+      <button type="button" onClick={openFullServiceMenu} className="text-link">
         {cta.label}
       </button>
     )
@@ -50,7 +50,7 @@ function CtaButton({ cta }: { cta: BeautyEditCta }) {
 }
 
 export function BeautyEditScreen() {
-  const { openService } = useConcierge()
+  const { openService, goTo } = useConcierge()
   const [section, setSection] = useState<BeautyEditSectionId | 'all'>('all')
 
   const show = (id: BeautyEditSectionId) => section === 'all' || section === id
@@ -213,6 +213,9 @@ export function BeautyEditScreen() {
         <section className="mt-14">
           <p className="eyebrow">Home-care notes</p>
           <h2 className="mt-2 font-display text-[1.7rem] md:text-[2rem]">Products We Love</h2>
+          <button type="button" onClick={() => goTo('products')} className="text-link mt-3">
+            See Our Products
+          </button>
           <div className="mt-6 grid gap-10 md:grid-cols-2">
             {productShowcases.map((item) => (
               <article key={item.id}>

@@ -23,6 +23,9 @@ export function TreatmentPlansScreen() {
           <h1 className="mt-3 max-w-3xl font-display text-[2.15rem] font-bold leading-[1.1] md:text-[2.5rem]">
             Treatment Plans
           </h1>
+          <p className="mt-3 max-w-2xl font-display text-[1.2rem] font-semibold leading-snug text-brass md:text-[1.4rem]">
+            A facial is a lovely afternoon. A plan is how the story continues.
+          </p>
           <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-ivory/85">
             Three MOD treatment plans for guests who want a fuller skin journey. Each plan is a
             starting point. A consultation is the place to confirm what fits.

@@ -7,7 +7,7 @@ import { useConcierge } from '../context/ConciergeContext'
 import { assetUrl } from '../lib/assets'
 
 export function WelcomeScreen() {
-  const { goTo, startQuiz, openBeautyDay } = useConcierge()
+  const { goTo, startQuiz, openFullServiceMenu } = useConcierge()
 
   return (
     <div className="fade-up">
@@ -30,11 +30,11 @@ export function WelcomeScreen() {
             {QUIZ_TITLE}
           </h2>
           <p className="mt-2 max-w-2xl font-body text-sm leading-relaxed text-charcoal/85 sm:hidden">
-            Are you looking for Skin or Hair today?
+            Skin or Hair today? Guessing in the parking lot is optional.
           </p>
           <p className="mt-2 hidden max-w-2xl font-body text-base leading-relaxed text-charcoal/85 sm:block">
             Are you looking for Skin or Hair today? Choose a path and we will guide you to real
-            services from the menu, in everyday words.
+            services from the menu, in everyday words. Guessing in the parking lot is optional.
           </p>
           <div className="mt-4">
             <SkinHairQualifier onChoose={(path) => startQuiz(path)} />
@@ -55,7 +55,7 @@ export function WelcomeScreen() {
             <h2 className="mt-4 font-display text-[1.85rem] font-bold leading-tight">The MOD Medspa</h2>
             <p className="mt-3 font-body text-base leading-relaxed text-charcoal/85">
               Modern aesthetics, skin health, and elevated self-care, with beginner-friendly names
-              for injectables, facials, laser, brows, and wellness.
+              for injectables, facials, laser, brows, and wellness. Come curious. Leave clearer.
             </p>
             <button type="button" onClick={() => goTo('mod')} className="btn-book mt-5">
               Enter The MOD Medspa
@@ -79,7 +79,7 @@ export function WelcomeScreen() {
             </h2>
             <p className="mt-3 font-body text-base leading-relaxed text-charcoal/85">
               Hair artistry, dimensional color, extensions, and bridal styling in a salon that
-              shares the same downtown address.
+              shares the same downtown address. Good hair days, professionally plotted.
             </p>
             <button type="button" onClick={() => goTo('style-lounge')} className="btn-book-teal mt-5">
               Enter The Style Lounge
@@ -170,7 +170,8 @@ export function WelcomeScreen() {
             </h2>
             <p className="mt-4 font-body text-base leading-relaxed text-ivory/90">
               Walk in for a facial, a color appointment, or both. The reception and retail lounge
-              open onto both studios, so a beauty day can move easily from one chair to the next.
+              open onto both studios, so the day can move easily from one chair to the next —
+              no hallway pep talk required.
             </p>
           </div>
         </div>
@@ -181,7 +182,7 @@ export function WelcomeScreen() {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="eyebrow">December 2026</p>
-              <h2 className="mt-2 font-display text-[1.7rem] font-bold md:text-[2rem]">Seasonal notes</h2>
+              <h2 className="mt-2 font-display text-[1.7rem] font-bold md:text-[2rem]">December, with a little extra polish</h2>
             </div>
             <p className="font-body text-sm text-charcoal/70">Through {DECEMBER_SPECIALS_THROUGH}</p>
           </div>
@@ -210,7 +211,7 @@ export function WelcomeScreen() {
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="font-nav text-[11px] uppercase tracking-[0.2em] text-sagedeep">Instagram</p>
-              <h2 className="mt-2 font-display text-[1.7rem] font-bold md:text-[2rem]">From both studios</h2>
+              <h2 className="mt-2 font-display text-[1.7rem] font-bold md:text-[2rem]">Fresh from both chairs</h2>
             </div>
             <button type="button" onClick={() => goTo('instagram')} className="text-link text-walnut">
               See Instagram
@@ -248,8 +249,8 @@ export function WelcomeScreen() {
 
       <section className="bg-espresso text-ivory">
         <div className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16">
-          <p className="font-nav text-[11px] uppercase tracking-[0.2em] text-brass">Ways to explore</p>
-          <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <p className="font-nav text-[11px] uppercase tracking-[0.2em] text-brass">Pick a door. We saved you a seat.</p>
+          <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             <button type="button" onClick={() => startQuiz()} className="border-t-4 border-brick bg-ivory/5 pt-4 text-left">
               <h3 className="font-display text-2xl font-bold">{QUIZ_TITLE}</h3>
               <p className="mt-2 font-body text-sm leading-relaxed text-ivory/80">
@@ -263,10 +264,16 @@ export function WelcomeScreen() {
                 See MOD REFINE, MOD RENEW, and MOD TRANSFORM, then book a consultation.
               </p>
             </button>
-            <button type="button" onClick={openBeautyDay} className="border-t-4 border-cognac bg-ivory/5 pt-4 text-left">
-              <h3 className="font-display text-2xl font-bold">Build Your Beauty Day</h3>
+            <button type="button" onClick={openFullServiceMenu} className="border-t-4 border-cognac bg-ivory/5 pt-4 text-left">
+              <h3 className="font-display text-2xl font-bold">Our Full Service Menu</h3>
               <p className="mt-2 font-body text-sm leading-relaxed text-ivory/80">
-                Save services from both studios and book each stop from one place.
+                Browse both studios, save what you love, and book each stop from one place.
+              </p>
+            </button>
+            <button type="button" onClick={() => goTo('products')} className="border-t-4 border-sagedeep bg-ivory/5 pt-4 text-left">
+              <h3 className="font-display text-2xl font-bold">Our Products</h3>
+              <p className="mt-2 font-body text-sm leading-relaxed text-ivory/80">
+                Professional-grade salon and medical-grade lines, minus the drugstore guesswork.
               </p>
             </button>
             <button type="button" onClick={() => goTo('beauty-edit')} className="border-t-4 border-linen bg-ivory/5 pt-4 text-left">

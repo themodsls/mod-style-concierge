@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react'
+import { ServiceCard } from '../components/ServiceCard'
 import { brands } from '../data/brands'
 import { getService, services } from '../data/services'
 import { useConcierge } from '../context/ConciergeContext'
+import { FULL_SERVICE_MENU_TITLE } from '../lib/routes'
 import type { BrandId, Service } from '../types'
 
-const sisterSuggestions: Record<BrandId, string[]> = {
+const nextDoorSuggestions: Record<BrandId, string[]> = {
   mod: ['sl-blowout', 'sl-signature-cut', 'sl-brow-arching'],
   'style-lounge': ['mod-dermaplane', 'mod-geneo', 'mod-lash-lift'],
 }
@@ -27,40 +29,8 @@ function BrandActions({ brand }: { brand: BrandId }) {
   )
 }
 
-function PlannerCard({ service }: { service: Service }) {
-  const { wishlistIds, toggleWishlist, openService } = useConcierge()
-  const saved = wishlistIds.includes(service.id)
-
-  return (
-    <article className="flex gap-3 border-t border-blush py-3">
-      <button type="button" onClick={() => openService(service.id)} className="shrink-0">
-        {service.photo ? (
-          <img src={service.photo} alt="" className="h-16 w-20 object-cover" />
-        ) : (
-          <div className="flex h-16 w-20 items-center justify-center bg-white font-serif text-lg">
-            {service.name.slice(0, 1)}
-          </div>
-        )}
-      </button>
-      <div className="min-w-0 flex-1">
-        <button type="button" onClick={() => openService(service.id)} className="text-left">
-          <p className="font-nav text-sm uppercase tracking-[0.08em]">{service.name}</p>
-          <p className="font-body text-sm">{service.specialPrice ?? service.price}</p>
-        </button>
-        <button
-          type="button"
-          onClick={() => toggleWishlist(service.id)}
-          className="mt-1 font-nav text-[11px] uppercase tracking-[0.12em] text-taupe"
-        >
-          {saved ? 'Remove' : 'Add'}
-        </button>
-      </div>
-    </article>
-  )
-}
-
-export function BeautyDayScreen() {
-  const { wishlistIds, toggleWishlist, openService, clearWishlist } = useConcierge()
+export function FullServiceMenuScreen() {
+  const { wishlistIds, toggleWishlist, openService, clearWishlist, goTo } = useConcierge()
   const [brandFilter, setBrandFilter] = useState<BrandId | 'all'>('all')
 
   const selected = wishlistIds
@@ -73,10 +43,10 @@ export function BeautyDayScreen() {
 
   const suggestions = useMemo(() => {
     if (!onlyBrand) return []
-    const sister: BrandId = onlyBrand === 'mod' ? 'style-lounge' : 'mod'
-    return sisterSuggestions[onlyBrand]
+    const otherBrand: BrandId = onlyBrand === 'mod' ? 'style-lounge' : 'mod'
+    return nextDoorSuggestions[onlyBrand]
       .map((id) => getService(id))
-      .filter((service): service is Service => Boolean(service) && service.brand === sister)
+      .filter((service): service is Service => Boolean(service) && service.brand === otherBrand)
       .filter((service) => !wishlistIds.includes(service.id))
   }, [onlyBrand, wishlistIds])
 
@@ -86,20 +56,45 @@ export function BeautyDayScreen() {
 
   return (
     <div className="fade-up bg-stone">
-    <div className="mx-auto max-w-[1180px] px-5 py-10 md:px-8">
-      <p className="eyebrow">Itinerary planner</p>
-      <h1 className="mt-2 font-display text-[2.15rem] leading-[1.1] md:text-[3rem]">
-        Build Your Beauty Day
-      </h1>
-      <p className="mt-4 max-w-3xl font-body leading-relaxed text-charcoal/85">
-        Add services from The MOD Medspa and The Style Lounge Salon, then book both stops from one
-        place.
-      </p>
+      <section className="border-b-4 border-brick bg-walnut text-ivory">
+        <div className="mx-auto max-w-[1180px] px-5 py-10 md:px-8 md:py-12">
+          <p className="font-nav text-[11px] uppercase tracking-[0.2em] text-camel">
+            The MOD Medspa · The Style Lounge Salon
+          </p>
+          <h1 className="mt-3 font-display text-[2.15rem] font-bold leading-[1.1] md:text-[3rem]">
+            {FULL_SERVICE_MENU_TITLE}
+          </h1>
+          <p className="mt-4 max-w-3xl font-display text-[1.2rem] font-semibold leading-snug text-brass md:text-[1.45rem]">
+            Every chair, one list. No scavenger hunt required.
+          </p>
+          <p className="mt-4 max-w-3xl font-body leading-relaxed text-ivory/90">
+            Filter The MOD Medspa and The Style Lounge Salon, save the services that catch your eye,
+            then book each stop from one place. Hair, skin, or both — downtown Austin can hold the
+            whole plot.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <a href={brands.mod.bookingUrl} target="_blank" rel="noreferrer" className="btn-book">
+              Book The MOD Medspa
+            </a>
+            <a
+              href={brands['style-lounge'].bookingUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-book-on-dark"
+            >
+              Book The Style Lounge
+            </a>
+            <button type="button" onClick={() => goTo('products')} className="text-link text-ivory">
+              Our Products
+            </button>
+          </div>
+        </div>
+      </section>
 
-      <div className="mt-10 grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="mx-auto max-w-[1180px] px-5 py-10 md:px-8">
         <section>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-display text-[1.7rem]">Your Beauty Day</h2>
+            <h2 className="font-display text-[1.7rem] font-bold">Your saved services</h2>
             {selected.length > 0 && (
               <button type="button" onClick={clearWishlist} className="text-link">
                 Clear
@@ -109,7 +104,7 @@ export function BeautyDayScreen() {
 
           {selected.length === 0 ? (
             <p className="mt-4 font-body text-charcoal/80">
-              Your Beauty Day is empty. Browse both studios and tap Add to begin.
+              Nothing saved yet. Browse both studios, tap Save, and we will keep the list tidy.
             </p>
           ) : (
             <div className="mt-6 space-y-8">
@@ -194,7 +189,7 @@ export function BeautyDayScreen() {
                       onClick={() => toggleWishlist(service.id)}
                       className="text-link"
                     >
-                      Add
+                      Save
                     </button>
                   </div>
                 ))}
@@ -203,8 +198,11 @@ export function BeautyDayScreen() {
           )}
         </section>
 
-        <section>
-          <h2 className="font-display text-[1.7rem]">Browse both studios</h2>
+        <section className="mt-12">
+          <h2 className="font-display text-[1.7rem] font-bold">Browse both studios</h2>
+          <p className="mt-2 max-w-2xl font-body text-sm leading-relaxed text-charcoal/80">
+            Filter by studio, open a service, or book straight from the menu.
+          </p>
           <div className="mt-4 flex gap-5 overflow-x-auto pb-2">
             {[
               { id: 'all', label: 'All' },
@@ -223,14 +221,13 @@ export function BeautyDayScreen() {
               </button>
             ))}
           </div>
-          <div className="mt-2 max-h-[70vh] overflow-y-auto pr-1">
+          <div className="mt-2">
             {browse.map((service) => (
-              <PlannerCard key={service.id} service={service} />
+              <ServiceCard key={service.id} service={service} />
             ))}
           </div>
         </section>
       </div>
-    </div>
     </div>
   )
 }

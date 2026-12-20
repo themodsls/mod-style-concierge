@@ -50,7 +50,7 @@ export function ServiceCard({ service }: { service: Service; showLearnMore?: boo
             View service
           </button>
           <button type="button" onClick={() => toggleWishlist(service.id)} className="text-link">
-            {saved ? 'Saved to Beauty Day' : 'Add to Beauty Day'}
+            {saved ? 'Saved to my list' : 'Save to my list'}
           </button>
           <button
             type="button"

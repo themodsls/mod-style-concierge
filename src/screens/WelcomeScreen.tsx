@@ -118,7 +118,7 @@ export function WelcomeScreen() {
           <img
             src={assetUrl('photos/mod-team-group.jpg')}
             alt="The MOD Medspa team"
-            className="aspect-[4/3] w-full object-cover object-center"
+            className="aspect-[4/3] w-full object-cover object-top"
           />
           <div className="px-5 py-8 md:px-8">
             <img src={assetUrl('logos/mod-logo.svg')} alt="" className="h-7 w-auto" />
@@ -136,7 +136,7 @@ export function WelcomeScreen() {
           <img
             src={assetUrl('assets/style-lounge-hero-team.jpg')}
             alt="The Style Lounge Salon team in front of the arched styling stations"
-            className="mx-auto h-auto w-full max-w-[1024px]"
+            className="aspect-[4/3] w-full object-cover object-center"
           />
           <div className="px-5 py-8 md:px-8">
             <img

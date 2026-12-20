@@ -21,19 +21,15 @@ export function QrModal() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/50 p-4">
-      <div className="w-full max-w-md border border-nude bg-cream p-6 text-center shadow-xl">
-        <p className="font-nav text-xs uppercase tracking-[0.2em] text-gold">Scan QR on Phone</p>
+      <div className="w-full max-w-md border border-blush bg-ivory p-6 text-center">
+        <p className="eyebrow">Scan QR on Phone</p>
         <h2 className="mt-2 font-display text-3xl text-charcoal">{qrTarget.title}</h2>
         <div
-          className="mx-auto mt-4 w-[220px] bg-cream"
+          className="mx-auto mt-4 w-[220px] bg-ivory"
           dangerouslySetInnerHTML={{ __html: svg }}
         />
         <p className="mt-3 break-all font-body text-sm text-charcoal/80">{qrTarget.url}</p>
-        <button
-          type="button"
-          onClick={closeQr}
-          className="tap mt-5 w-full border border-charcoal bg-charcoal font-nav text-sm uppercase tracking-[0.16em] text-cream"
-        >
+        <button type="button" onClick={closeQr} className="btn-book mt-5 w-full">
           Close
         </button>
       </div>

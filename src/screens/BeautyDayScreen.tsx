@@ -16,21 +16,12 @@ function BrandActions({ brand }: { brand: BrandId }) {
     brand === 'mod' ? 'Book at The MOD Medspa' : 'Book at The Style Lounge Salon'
 
   return (
-    <div className="mt-3 grid gap-2">
-      <a
-        href={url}
-        target="_blank"
-        rel="noreferrer"
-        className="tap flex items-center justify-center bg-charcoal px-3 font-nav text-xs uppercase tracking-[0.14em] text-cream"
-      >
+    <div className="mt-4 flex flex-wrap items-center gap-4">
+      <a href={url} target="_blank" rel="noreferrer" className="btn-book">
         {bookLabel}
       </a>
-      <button
-        type="button"
-        onClick={() => openQr(bookLabel, url)}
-        className="tap border border-sage font-nav text-xs uppercase tracking-[0.14em] text-teal"
-      >
-        Scan QR on Phone
+      <button type="button" onClick={() => openQr(bookLabel, url)} className="text-link">
+        Scan QR
       </button>
     </div>
   )
@@ -41,12 +32,12 @@ function PlannerCard({ service }: { service: Service }) {
   const saved = wishlistIds.includes(service.id)
 
   return (
-    <article className="flex gap-3 border border-nude bg-white p-2">
+    <article className="flex gap-3 border-t border-blush py-3">
       <button type="button" onClick={() => openService(service.id)} className="shrink-0">
         {service.photo ? (
           <img src={service.photo} alt="" className="h-16 w-20 object-cover" />
         ) : (
-          <div className="flex h-16 w-20 items-center justify-center bg-ivory font-serif text-lg">
+          <div className="flex h-16 w-20 items-center justify-center bg-white font-serif text-lg">
             {service.name.slice(0, 1)}
           </div>
         )}
@@ -54,12 +45,12 @@ function PlannerCard({ service }: { service: Service }) {
       <div className="min-w-0 flex-1">
         <button type="button" onClick={() => openService(service.id)} className="text-left">
           <p className="font-nav text-sm uppercase tracking-[0.08em]">{service.name}</p>
-          <p className="font-body text-sm text-gold">{service.specialPrice ?? service.price}</p>
+          <p className="font-body text-sm">{service.specialPrice ?? service.price}</p>
         </button>
         <button
           type="button"
           onClick={() => toggleWishlist(service.id)}
-          className="tap mt-1 font-nav text-xs uppercase tracking-[0.12em] text-teal"
+          className="mt-1 font-nav text-[11px] uppercase tracking-[0.12em] text-taupe"
         >
           {saved ? 'Remove' : 'Add'}
         </button>
@@ -94,24 +85,22 @@ export function BeautyDayScreen() {
   )
 
   return (
-    <div className="fade-up mx-auto max-w-[1280px] px-4 py-5 md:px-6">
-      <p className="font-nav text-xs uppercase tracking-[0.2em] text-gold">Itinerary planner</p>
-      <h1 className="mt-1 font-display text-4xl text-charcoal md:text-5xl">Build Your Beauty Day</h1>
-      <p className="mt-3 max-w-3xl font-body text-charcoal/85">
+    <div className="fade-up mx-auto max-w-[1180px] px-5 py-10 md:px-8">
+      <p className="eyebrow">Itinerary planner</p>
+      <h1 className="mt-2 font-display text-[2.15rem] leading-[1.1] md:text-[3rem]">
+        Build Your Beauty Day
+      </h1>
+      <p className="mt-4 max-w-3xl font-body leading-relaxed text-charcoal/85">
         Add services from The MOD Medspa and The Style Lounge Salon, then book both stops from one
         place.
       </p>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
-        <section className="border border-nude bg-ivory p-4">
+      <div className="mt-10 grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+        <section>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-display text-3xl">Your Beauty Day</h2>
+            <h2 className="font-display text-[1.7rem]">Your Beauty Day</h2>
             {selected.length > 0 && (
-              <button
-                type="button"
-                onClick={clearWishlist}
-                className="tap border border-charcoal px-3 font-nav text-xs uppercase tracking-[0.14em]"
-              >
+              <button type="button" onClick={clearWishlist} className="text-link">
                 Clear
               </button>
             )}
@@ -122,7 +111,7 @@ export function BeautyDayScreen() {
               Your Beauty Day is empty. Browse both studios and tap Add to begin.
             </p>
           ) : (
-            <div className="mt-4 space-y-5">
+            <div className="mt-6 space-y-8">
               {(['mod', 'style-lounge'] as BrandId[]).map((brand) => {
                 const list = selected.filter((service) => service.brand === brand)
                 if (list.length === 0) return null
@@ -131,9 +120,9 @@ export function BeautyDayScreen() {
                     <h3 className="font-nav text-sm uppercase tracking-[0.16em]">
                       {brands[brand].name}
                     </h3>
-                    <ul className="mt-3 space-y-2">
+                    <ul className="mt-3">
                       {list.map((service) => (
-                        <li key={service.id} className="flex gap-3 border border-nude bg-white p-2">
+                        <li key={service.id} className="flex gap-3 border-t border-blush py-3">
                           <button type="button" onClick={() => openService(service.id)}>
                             {service.photo ? (
                               <img
@@ -142,19 +131,13 @@ export function BeautyDayScreen() {
                                 className="h-16 w-20 object-cover"
                               />
                             ) : (
-                              <div className="flex h-16 w-20 items-center justify-center bg-ivory font-serif">
+                              <div className="flex h-16 w-20 items-center justify-center bg-white font-serif">
                                 {service.name.slice(0, 1)}
                               </div>
                             )}
                           </button>
                           <div className="min-w-0 flex-1">
-                            <span
-                              className={`px-2 py-1 font-nav text-[10px] uppercase tracking-[0.14em] ${
-                                brand === 'mod' ? 'bg-nude' : 'bg-mint'
-                              }`}
-                            >
-                              {brands[brand].shortName}
-                            </span>
+                            <p className="eyebrow">{brands[brand].shortName}</p>
                             <button
                               type="button"
                               onClick={() => openService(service.id)}
@@ -163,14 +146,14 @@ export function BeautyDayScreen() {
                               <p className="font-nav text-sm uppercase tracking-[0.08em]">
                                 {service.name}
                               </p>
-                              <p className="font-body text-sm text-gold">
+                              <p className="font-body text-sm">
                                 {service.specialPrice ?? service.price}
                               </p>
                             </button>
                             <button
                               type="button"
                               onClick={() => toggleWishlist(service.id)}
-                              className="mt-1 font-nav text-xs uppercase tracking-[0.12em] text-teal"
+                              className="mt-1 font-nav text-[11px] uppercase tracking-[0.12em] text-taupe"
                             >
                               Remove
                             </button>
@@ -186,18 +169,16 @@ export function BeautyDayScreen() {
           )}
 
           {suggestions.length > 0 && (
-            <div className="mt-5 border border-mint bg-mint/30 p-4">
-              <p className="font-nav text-xs uppercase tracking-[0.16em] text-teal">
-                Complete Your Experience Next Door
-              </p>
-              <p className="mt-1 font-body text-sm">
+            <div className="mt-8 border-t border-blush pt-6">
+              <p className="eyebrow">Complete Your Experience Next Door</p>
+              <p className="mt-2 font-body text-sm">
                 You have services from one studio. Add a complementary visit next door.
               </p>
-              <div className="mt-3 space-y-2">
+              <div className="mt-4">
                 {suggestions.map((service) => (
                   <div
                     key={service.id}
-                    className="flex items-center justify-between gap-3 border border-mint bg-white p-2"
+                    className="flex items-center justify-between gap-3 border-t border-blush py-3"
                   >
                     <button
                       type="button"
@@ -205,14 +186,12 @@ export function BeautyDayScreen() {
                       className="text-left"
                     >
                       <p className="font-nav text-sm uppercase tracking-[0.08em]">{service.name}</p>
-                      <p className="font-body text-xs text-gold">
-                        {service.specialPrice ?? service.price}
-                      </p>
+                      <p className="font-body text-xs">{service.specialPrice ?? service.price}</p>
                     </button>
                     <button
                       type="button"
                       onClick={() => toggleWishlist(service.id)}
-                      className="tap border border-charcoal px-3 font-nav text-xs uppercase tracking-[0.12em]"
+                      className="text-link"
                     >
                       Add
                     </button>
@@ -223,9 +202,9 @@ export function BeautyDayScreen() {
           )}
         </section>
 
-        <section className="border border-nude bg-white p-4">
-          <h2 className="font-display text-3xl">Browse both studios</h2>
-          <div className="mt-3 flex gap-2 overflow-x-auto pb-2">
+        <section>
+          <h2 className="font-display text-[1.7rem]">Browse both studios</h2>
+          <div className="mt-4 flex gap-5 overflow-x-auto pb-2">
             {[
               { id: 'all', label: 'All' },
               { id: 'mod', label: 'MOD Medspa' },
@@ -235,17 +214,15 @@ export function BeautyDayScreen() {
                 key={pill.id}
                 type="button"
                 onClick={() => setBrandFilter(pill.id as BrandId | 'all')}
-                className={`tap shrink-0 border px-4 font-nav text-xs uppercase tracking-[0.12em] ${
-                  brandFilter === pill.id
-                    ? 'border-charcoal bg-charcoal text-cream'
-                    : 'border-nude bg-ivory'
+                className={`tap shrink-0 font-nav text-[11px] uppercase tracking-[0.14em] ${
+                  brandFilter === pill.id ? 'border-b border-charcoal' : 'text-taupe'
                 }`}
               >
                 {pill.label}
               </button>
             ))}
           </div>
-          <div className="mt-3 grid max-h-[70vh] gap-2 overflow-y-auto pr-1 lg:grid-cols-2">
+          <div className="mt-2 max-h-[70vh] overflow-y-auto pr-1">
             {browse.map((service) => (
               <PlannerCard key={service.id} service={service} />
             ))}

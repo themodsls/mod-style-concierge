@@ -1,8 +1,11 @@
 import { useMemo, useState } from 'react'
 import { ServiceCard } from '../components/ServiceCard'
+import { CherryFinancingNote } from '../components/CherryFinancing'
+import { StartGuideBand } from '../components/StartGuideBand'
 import { useConcierge } from '../context/ConciergeContext'
 import { brands, modCategories, styleLoungeCategories } from '../data/brands'
 import { services } from '../data/services'
+import { assetUrl } from '../lib/assets'
 import type { BrandId } from '../types'
 
 export function DirectoryScreen({
@@ -10,7 +13,7 @@ export function DirectoryScreen({
 }: {
   brand: BrandId | 'all'
 }) {
-  const { goTo, openBeautyDay } = useConcierge()
+  const { goTo, startQuiz, openQr } = useConcierge()
   const [category, setCategory] = useState('all')
 
   const pills =
@@ -33,80 +36,217 @@ export function DirectoryScreen({
     })
   }, [brand, category])
 
-  const title =
-    brand === 'mod'
-      ? 'Explore MOD Medspa'
-      : brand === 'style-lounge'
-        ? 'Explore Style Lounge'
-        : 'All sister-studio services'
+  const isMod = brand === 'mod'
+  const isSalon = brand === 'style-lounge'
 
   return (
-    <div className="fade-up mx-auto max-w-[1280px] px-4 py-5 md:px-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="font-nav text-xs uppercase tracking-[0.2em] text-gold">Service directory</p>
-          <h1 className="font-display text-4xl text-charcoal">{title}</h1>
-          {brand === 'mod' && (
-            <p className="mt-2 max-w-2xl font-body text-sm text-charcoal/80">
-              Verified MOD menu for skin, injectables, laser, brows, waxing, wellness, and
-              memberships. {brands.mod.phone}
+    <div className="fade-up">
+      {isMod && (
+        <section className="mx-auto grid max-w-[1180px] md:grid-cols-[0.9fr_1.1fr]">
+          <div className="flex flex-col justify-center px-5 py-10 md:px-8 md:py-14">
+            <img src={assetUrl('logos/mod-logo.svg')} alt="The MOD Medspa" className="h-8 w-auto" />
+            <p className="eyebrow mt-6">Modern medical aesthetics</p>
+            <h1 className="mt-3 font-display text-[2.15rem] leading-[1.1] md:text-[3rem]">
+              The MOD Medspa
+            </h1>
+            <p className="mt-4 max-w-xl font-body text-base leading-relaxed text-charcoal/85">
+              Skin health, injectables, laser, and elevated self-care, explained in plain language.
+              Our injectors, Brenda and Amanda, specialize in natural-looking results.
             </p>
-          )}
-          {brand === 'style-lounge' && (
-            <p className="mt-2 max-w-2xl font-body text-sm text-charcoal/80">
-              Verified Style Lounge menu for cuts, color, extensions, toppers, treatments, bridal,
-              and brows. {brands['style-lounge'].phone}
-            </p>
-          )}
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => goTo('all')}
-            className="tap border border-tan px-4 font-nav text-xs uppercase tracking-[0.14em]"
-          >
-            View all services
-          </button>
-          <button
-            type="button"
-            onClick={openBeautyDay}
-            className="tap border border-gold bg-ivory px-4 font-nav text-xs uppercase tracking-[0.14em]"
-          >
-            Build Your Beauty Day
-          </button>
-        </div>
-      </div>
-
-      {brand === 'style-lounge' && (
-        <div className="mt-4 border border-mint bg-mint/30 p-4">
-          <p className="font-nav text-xs uppercase tracking-[0.16em] text-teal">Bridal perk</p>
-          <p className="mt-1 font-body text-sm">
-            Brides who book in-salon bridal services receive 15% off spa services at The MOD Medspa.
-          </p>
-        </div>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <a
+                href={brands.mod.bookingUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-book"
+              >
+                Book with The MOD Medspa
+              </a>
+              <button
+                type="button"
+                onClick={() => openQr('Book The MOD Medspa', brands.mod.bookingUrl)}
+                className="text-link"
+              >
+                Scan QR
+              </button>
+            </div>
+          </div>
+          <div className="relative h-[360px] overflow-hidden md:h-[560px]">
+            <img
+              src={assetUrl('photos/team-duo.jpg')}
+              alt="Two MOD Medspa providers together"
+              className="absolute inset-0 h-full w-full object-cover object-top"
+            />
+          </div>
+        </section>
       )}
 
-      <div className="mt-4 flex gap-2 overflow-x-auto pb-2">
-        {pills.map((pill) => (
-          <button
-            key={pill.id}
-            type="button"
-            onClick={() => setCategory(pill.id)}
-            className={`tap shrink-0 border px-4 font-nav text-xs uppercase tracking-[0.12em] ${
-              category === pill.id
-                ? 'border-charcoal bg-charcoal text-cream'
-                : 'border-nude bg-white text-charcoal'
-            }`}
-          >
-            {pill.label}
-          </button>
-        ))}
-      </div>
+      {isSalon && (
+        <section className="bg-butter">
+          <div className="mx-auto grid max-w-[1024px] md:grid-cols-[1.05fr_0.95fr]">
+            <div className="flex items-center bg-butter p-4 md:p-6">
+              <img
+                src={assetUrl('assets/style-lounge-hero-team.jpg')}
+                alt="The Style Lounge Salon team in front of the arched styling stations"
+                className="h-auto w-full"
+              />
+            </div>
+            <div className="flex flex-col justify-center px-5 py-10 md:px-8 md:py-14">
+              <img
+                src={assetUrl('logos/style-lounge-logo-dark.svg')}
+                alt="The Style Lounge Salon"
+                className="h-14 w-auto"
+              />
+              <p className="eyebrow mt-6">Hair artistry</p>
+              <h1 className="mt-3 font-serif text-[2.15rem] leading-[1.1] text-slcharcoal md:text-[3rem]">
+                The Style Lounge Salon
+              </h1>
+              <p className="mt-4 max-w-xl font-body text-base leading-relaxed text-slcharcoal/85">
+                Cuts, dimensional color, extensions, treatments, and bridal styling, with the same
+                calm downtown welcome as the studio next door.
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-4 pb-2">
+                <a
+                  href={brands['style-lounge'].bookingUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-book"
+                >
+                  Book with The Style Lounge
+                </a>
+                <button
+                  type="button"
+                  onClick={() =>
+                    openQr('Book The Style Lounge Salon', brands['style-lounge'].bookingUrl)
+                  }
+                  className="text-link"
+                >
+                  Scan QR
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
-      <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {visible.map((service) => (
-          <ServiceCard key={service.id} service={service} showLearnMore />
-        ))}
+      {isSalon && (
+        <section className="mx-auto max-w-[1024px] px-5 py-12 md:px-8 md:py-16">
+          <p className="eyebrow">Inside the salon</p>
+          <h2 className="mt-2 font-serif text-[1.7rem] text-slcharcoal md:text-[2rem]">
+            The rooms, the chairs, and the team
+          </h2>
+          <div className="mt-8 grid gap-6 md:grid-cols-[0.85fr_1.15fr] md:items-center">
+            <img
+              src={assetUrl('assets/style-lounge-reception-desk-team.jpg')}
+              alt="Three Style Lounge team members behind the walnut reception desk"
+              className="mx-auto h-auto w-full max-w-[420px]"
+            />
+            <div>
+              <img
+                src={assetUrl('assets/style-lounge-staircase-interior.jpg')}
+                alt="Warm-lit staircase with a brass globe chandelier"
+                className="h-auto w-full"
+              />
+              <p className="mt-4 font-body text-base leading-relaxed text-slcharcoal/85">
+                The reception desk, brick ceiling, and staircase are part of the same downtown
+                salon guests walk into for cuts, color, and event hair.
+              </p>
+            </div>
+          </div>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <img
+              src={assetUrl('assets/style-lounge-vintage-dryer-chairs.jpg')}
+              alt="Vintage hooded dryer chairs against wood paneling"
+              className="h-auto w-full"
+            />
+            <img
+              src={assetUrl('assets/style-lounge-styling-stations-in-action.jpg')}
+              alt="Stylists working with clients at the arched mirror stations"
+              className="h-auto w-full"
+            />
+          </div>
+          <div className="mt-6 grid gap-6 md:grid-cols-[0.8fr_1.2fr] md:items-center">
+            <img
+              src={assetUrl('assets/style-lounge-lounge-cabinet-art.jpg')}
+              alt="Sunburst cabinet with framed hair art and fresh flowers"
+              className="mx-auto h-auto w-full max-w-[380px]"
+            />
+            <figure>
+              <img
+                src={assetUrl('assets/style-lounge-duo-portrait.jpg')}
+                alt="Two women from The Style Lounge Salon beside the white breeze-block screen"
+                className="h-auto w-full"
+              />
+              <figcaption className="mt-3 font-body text-sm text-slcharcoal/75">
+                Two members of The Style Lounge Salon team.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+      )}
+
+      {(isMod || isSalon) && <StartGuideBand tone={isSalon ? 'salon' : 'mod'} />}
+      {isMod && <CherryFinancingNote brand="mod" />}
+      {isSalon && <CherryFinancingNote brand="style-lounge" />}
+
+      {brand === 'all' && (
+        <section className="mx-auto max-w-[1180px] px-5 py-10 md:px-8">
+          <p className="eyebrow">Both studios</p>
+          <h1 className="mt-2 font-display text-[2.15rem] leading-[1.1] md:text-[3rem]">
+            All services
+          </h1>
+        </section>
+      )}
+
+      {isSalon && (
+        <p className="mx-auto max-w-[1180px] px-5 pt-8 font-body text-sm leading-relaxed text-slcharcoal/80 md:px-8">
+          Brides who book in-salon bridal services receive 15% off spa services at The MOD Medspa.
+        </p>
+      )}
+
+      <div className="mx-auto max-w-[1180px] px-5 py-8 md:px-8">
+        <div className="flex gap-5 overflow-x-auto pb-2">
+          {pills.map((pill) => (
+            <button
+              key={pill.id}
+              type="button"
+              onClick={() => setCategory(pill.id)}
+              className={`tap shrink-0 font-nav text-[11px] uppercase tracking-[0.14em] ${
+                category === pill.id ? 'border-b border-charcoal' : 'text-taupe'
+              }`}
+            >
+              {pill.label}
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-2">
+          {visible.map((service) => (
+            <ServiceCard key={service.id} service={service} />
+          ))}
+        </div>
+
+        <div className="mt-10 flex flex-wrap gap-5 border-t border-blush pt-8">
+          <button type="button" onClick={() => goTo('welcome')} className="text-link">
+            Back to Empowering Beauty
+          </button>
+          {isMod && (
+            <button type="button" onClick={() => goTo('style-lounge')} className="text-link">
+              Visit The Style Lounge
+            </button>
+          )}
+          {isSalon && (
+            <button type="button" onClick={() => goTo('mod')} className="text-link">
+              Visit The MOD Medspa
+            </button>
+          )}
+          <button type="button" onClick={startQuiz} className="text-link">
+            Not sure where to start?
+          </button>
+          <button type="button" onClick={() => goTo('all')} className="text-link">
+            View all services
+          </button>
+        </div>
       </div>
     </div>
   )

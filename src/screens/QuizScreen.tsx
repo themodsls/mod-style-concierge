@@ -5,7 +5,7 @@ export function QuizScreen() {
   const { quizStep, quizAnswers, setQuizAnswer, setQuizStep, goTo, goBack } = useConcierge()
   const question = quizQuestions[quizStep]
   const selected = quizAnswers[question.id]
-  const progress = ((quizStep + 1) / quizQuestions.length) * 100
+  const groups = [...new Set(question.options.map((option) => option.group).filter(Boolean))]
 
   const choose = (optionId: string) => {
     setQuizAnswer(question.id, optionId)
@@ -15,60 +15,58 @@ export function QuizScreen() {
       } else {
         setQuizStep(quizStep + 1)
       }
-    }, 180)
+    }, 160)
   }
 
+  const renderOption = (option: (typeof question.options)[number]) => (
+    <button
+      key={option.id}
+      type="button"
+      onClick={() => choose(option.id)}
+      className={`flex w-full items-start justify-between gap-4 border-t px-0 py-4 text-left ${
+        selected === option.id ? 'border-charcoal' : 'border-blush'
+      }`}
+    >
+      <span>
+        <span className="block font-display text-[1.35rem] leading-snug">{option.label}</span>
+        <span className="mt-1 block font-body text-sm leading-relaxed text-charcoal/75">
+          {option.hint}
+        </span>
+      </span>
+      <span className="mt-1 font-nav text-[11px] uppercase tracking-[0.16em] text-taupe">Choose</span>
+    </button>
+  )
+
   return (
-    <div className="fade-up mx-auto max-w-[1100px] px-4 py-5 md:px-6">
-      <p className="font-nav text-xs uppercase tracking-[0.2em] text-gold">The Glow Finder Quiz</p>
-      <h1 className="mt-1 font-display text-4xl text-charcoal">A little discovery, one question at a time</h1>
-      <div className="mt-4 h-2 w-full bg-blush">
-        <div className="h-2 bg-gold transition-all" style={{ width: `${progress}%` }} />
-      </div>
-      <p className="mt-2 font-nav text-xs uppercase tracking-[0.16em] text-charcoal/70">
-        Question {quizStep + 1} of {quizQuestions.length}
+    <div className="fade-up mx-auto max-w-[820px] px-5 py-10 md:px-8 md:py-14">
+      <button type="button" onClick={goBack} className="text-link">
+        Back
+      </button>
+      <p className="eyebrow mt-8">Glow Finder · Not sure where to start?</p>
+      <h1 className="mt-3 font-display text-[2.15rem] leading-[1.1] md:text-[3rem]">
+        {question.prompt}
+      </h1>
+      <p className="mt-4 font-body text-base leading-relaxed text-charcoal/80">
+        {quizStep === 0
+          ? 'Pick the everyday concern that sounds most like you. You do not need to know the treatment name.'
+          : 'This step is optional. It only changes the order of the suggestions.'}
+      </p>
+      <p className="mt-6 font-nav text-[11px] uppercase tracking-[0.16em] text-taupe">
+        Step {quizStep + 1} of {quizQuestions.length}
       </p>
 
-      <h2 className="mt-5 font-serif text-3xl text-charcoal md:text-4xl">{question.prompt}</h2>
-
-      <div className="mt-5 grid gap-3 sm:grid-cols-2">
-        {question.options.map((option) => (
-          <button
-            key={option.id}
-            type="button"
-            onClick={() => choose(option.id)}
-            className={`overflow-hidden border text-left ${
-              selected === option.id ? 'border-gold bg-ivory' : 'border-nude bg-white'
-            }`}
-          >
-            {option.photo ? (
-              <div className="photo-frame">
-                <img src={option.photo} alt="" />
-              </div>
-            ) : (
-              <div className="flex min-h-[140px] items-center justify-center bg-ivory font-display text-5xl text-gold">
-                {option.icon}
-              </div>
-            )}
-            <div className="p-4">
-              <p className="font-nav text-lg uppercase tracking-[0.08em] text-charcoal">
-                {option.label}
-              </p>
-              <p className="mt-1 font-body text-sm text-charcoal/75">{option.hint}</p>
+      {groups.length > 0 ? (
+        groups.map((group) => (
+          <section key={group} className="mt-8">
+            <h2 className="font-nav text-[11px] uppercase tracking-[0.18em] text-taupe">{group}</h2>
+            <div className="mt-2 border-b border-blush">
+              {question.options.filter((option) => option.group === group).map(renderOption)}
             </div>
-          </button>
-        ))}
-      </div>
-
-      <div className="mt-5">
-        <button
-          type="button"
-          onClick={goBack}
-          className="tap border border-tan px-5 font-nav text-xs uppercase tracking-[0.16em]"
-        >
-          Back
-        </button>
-      </div>
+          </section>
+        ))
+      ) : (
+        <div className="mt-8 border-b border-blush">{question.options.map(renderOption)}</div>
+      )}
     </div>
   )
 }

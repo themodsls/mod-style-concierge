@@ -33,14 +33,6 @@
 }
 
 @font-face {
-  font-family: "Josefin Sans Light";
-  src: url("../fonts/JosefinSans-Light.ttf") format("truetype");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Josefin Sans";
   src: url("../fonts/JosefinSans-Regular.ttf") format("truetype");
   font-weight: 400;
@@ -52,22 +44,6 @@
   font-family: "Josefin Sans";
   src: url("../fonts/JosefinSans-SemiBold.ttf") format("truetype");
   font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Josefin Sans SemiBold";
-  src: url("../fonts/JosefinSans-SemiBold.ttf") format("truetype");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Josefin Sans";
-  src: url("../fonts/JosefinSans-Bold.ttf") format("truetype");
-  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -89,30 +65,108 @@
 }
 
 @font-face {
-  font-family: "Open Sans SemiBold";
-  src: url("../fonts/OpenSans-SemiBold.ttf") format("truetype");
+  font-family: "Montserrat";
+  src: url("../fonts/Montserrat-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/Montserrat-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/Montserrat-SemiBold.ttf") format("truetype");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Arimo";
+  src: url("../fonts/Arimo-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Arimo";
+  src: url("../fonts/Arimo-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satisfy";
+  src: url("../fonts/Satisfy-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
-  --color-cream: #fcf8f5;
   --color-ivory: #f8f2e7;
-  --color-nude: #ddc0af;
+  --color-white: #ffffff;
+  --color-blush: #d3b5a7;
+  --color-taupe: #a3948b;
   --color-charcoal: #373938;
-  --color-tan: #cea48b;
-  --color-gold: #bc8c44;
-  --color-blush: #f0ddce;
-  --color-mint: #b3d9d2;
-  --color-sage: #83b7ad;
-  --color-teal: #00737a;
-  --color-peach: #fca37d;
-  --color-ink: #1d1d1d;
-  --font-display: "Hiraling", "Bon Vivant Serif", serif;
-  --font-serif: "Bon Vivant Serif", "Bon Vivant", serif;
-  --font-sans: "Josefin Sans", "Open Sans", sans-serif;
+  --color-clay: #cb957e;
+  --color-terracotta: #b15536;
+  --color-ochre: #bc8c44;
+  --color-slate: #717c84;
+  --color-butter: #edeac0;
+  --color-amber: #d28f56;
+  --color-paleblue: #c7d9dd;
+  --color-teal: #4e7880;
+  --color-slcharcoal: #373933;
+  --color-peach: #ecd0b9;
+  --color-palemint: #eef5f4;
+  --color-sage: #e5e5c2;
+  --font-display: "Hiraling", serif;
+  --font-serif: "Bon Vivant Serif", serif;
+  --font-sans: "Josefin Sans", sans-serif;
   --font-body: "Open Sans", sans-serif;
+}
+
+:root {
+  --brand-bg: #f8f2e7;
+  --brand-ink: #373938;
+  --brand-display: "Hiraling", serif;
+  --brand-label: "Josefin Sans", sans-serif;
+  --brand-body: "Open Sans", sans-serif;
+  --brand-script: "Satisfy", cursive;
+  --brand-rule: #d3b5a7;
+  --brand-muted: #a3948b;
+}
+
+[data-brand="mod"] {
+  --brand-bg: #f8f2e7;
+  --brand-ink: #373938;
+  --brand-display: "Hiraling", serif;
+  --brand-label: "Josefin Sans", sans-serif;
+  --brand-body: "Open Sans", sans-serif;
+  --brand-script: "Satisfy", cursive;
+  --brand-rule: #d3b5a7;
+  --brand-muted: #a3948b;
+}
+
+[data-brand="style-lounge"] {
+  --brand-bg: #ffffff;
+  --brand-ink: #373933;
+  --brand-display: "Bon Vivant Serif", serif;
+  --brand-label: "Montserrat", sans-serif;
+  --brand-body: "Arimo", sans-serif;
+  --brand-script: "Bon Vivant", cursive;
+  --brand-rule: #ecd0b9;
+  --brand-muted: #a3948b;
 }
 
 html,
@@ -123,15 +177,11 @@ body,
 
 body {
   margin: 0;
-  background: #fcf8f5;
+  background: #f8f2e7;
   color: #373938;
   font-family: "Open Sans", sans-serif;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-}
-
-.font-bon {
-  font-family: "Bon Vivant", "Bon Vivant Serif", serif;
 }
 
 button,
@@ -139,16 +189,55 @@ a {
   touch-action: manipulation;
 }
 
-.font-display {
-  font-family: "Hiraling", "Bon Vivant Serif", serif;
+.brand-shell {
+  background: var(--brand-bg);
+  color: var(--brand-ink);
+  font-family: var(--brand-body);
+}
+
+.font-display,
+.brand-display {
+  font-family: var(--brand-display);
+  font-weight: 400;
+}
+
+header,
+footer {
+  --brand-display: "Hiraling", serif;
+  --brand-label: "Josefin Sans", sans-serif;
+  --brand-body: "Open Sans", sans-serif;
 }
 
 .font-serif {
-  font-family: "Bon Vivant Serif", "Bon Vivant", serif;
+  font-family: "Bon Vivant Serif", serif;
+  font-weight: 400;
 }
 
-.font-nav {
-  font-family: "Josefin Sans", sans-serif;
+.font-nav,
+.brand-label {
+  font-family: var(--brand-label);
+}
+
+.font-body,
+.brand-body {
+  font-family: var(--brand-body);
+}
+
+.font-display {
+  font-family: var(--brand-display);
+}
+
+.font-bon {
+  font-family: "Bon Vivant", serif;
+}
+
+.font-satisfy {
+  font-family: "Satisfy", cursive;
+}
+
+.brand-script {
+  font-family: var(--brand-script);
+  font-weight: 400;
 }
 
 .kiosk-scroll {
@@ -161,7 +250,8 @@ a {
   background: #f8f2e7;
 }
 
-.photo-frame img {
+.photo-frame img,
+.photo-cover {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -173,21 +263,67 @@ a {
   min-width: 48px;
 }
 
+.hairline {
+  border: 0;
+  border-top: 1px solid var(--brand-rule);
+}
+
+.btn-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  background: #373938;
+  color: #f8f2e7;
+  font-family: var(--brand-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid currentColor;
+  font-family: var(--brand-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: inherit;
+  background: none;
+}
+
+.eyebrow {
+  font-family: var(--brand-label);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--brand-muted);
+}
+
 .wheel-spin {
   transition: transform 4.5s cubic-bezier(0.12, 0.7, 0.12, 1);
 }
 
-@keyframes fade-up {
+@keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
 .fade-up {
-  animation: fade-up 0.35s ease both;
+  animation: fade-in 0.4s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .wheel-spin {
+    animation: none;
+    transition: none;
+  }
 }

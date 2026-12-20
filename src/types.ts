@@ -10,7 +10,7 @@ export type ScreenId =
   | 'detail'
   | 'beauty-day'
   | 'beauty-edit'
-  | 'transformations'
+  | 'instagram'
 
 export type TransformationDisplayMode = 'combined' | 'before-after-pair'
 
@@ -92,6 +92,7 @@ export interface QuizOption {
   hint: string
   photo?: string
   icon: string
+  group?: string
 }
 
 export interface QuizQuestion {

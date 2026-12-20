@@ -53,9 +53,9 @@ export function SpinWheel() {
   }
 
   return (
-    <section className="border border-nude bg-ivory p-4 md:p-6">
-      <p className="font-nav text-xs uppercase tracking-[0.2em] text-gold">Sister-brand perk</p>
-      <h2 className="mt-1 font-display text-3xl text-charcoal md:text-4xl">
+    <section className="border-t border-blush pt-8">
+      <p className="eyebrow">Sister-brand perk</p>
+      <h2 className="mt-2 font-display text-[1.7rem] text-charcoal md:text-[2rem]">
         Spin for Your Sister-Brand Perk
       </h2>
       <p className="mt-2 max-w-2xl font-body text-sm text-charcoal/80">
@@ -64,7 +64,7 @@ export function SpinWheel() {
 
       <div className="mt-5 flex flex-col items-center gap-6 lg:flex-row lg:items-start">
         <div className="relative">
-          <div className="absolute left-1/2 top-0 z-10 h-0 w-0 -translate-x-1/2 border-l-[10px] border-r-[10px] border-t-[18px] border-l-transparent border-r-transparent border-t-gold" />
+          <div className="absolute left-1/2 top-0 z-10 h-0 w-0 -translate-x-1/2 border-l-[10px] border-r-[10px] border-t-[18px] border-l-transparent border-r-transparent border-t-charcoal" />
           <svg
             width={SIZE}
             height={SIZE}
@@ -76,8 +76,8 @@ export function SpinWheel() {
               <path
                 key={perk.id}
                 d={slicePath(index, spinPerks.length)}
-                fill={perk.brand === 'mod' ? '#DDC0AF' : '#B3D9D2'}
-                stroke="#FCF8F5"
+                fill={perk.brand === 'mod' ? '#d3b5a7' : '#ecd0b9'}
+                stroke="#f8f2e7"
                 strokeWidth="2"
               />
             ))}
@@ -102,7 +102,7 @@ export function SpinWheel() {
               y={CENTER}
               textAnchor="middle"
               dominantBaseline="middle"
-              fill="#FCF8F5"
+              fill="#f8f2e7"
               fontSize="11"
               fontFamily="Josefin Sans, sans-serif"
             >
@@ -116,23 +116,17 @@ export function SpinWheel() {
             type="button"
             onClick={spin}
             disabled={hasSpun || spinning}
-            className="tap w-full border border-charcoal bg-charcoal font-nav text-sm uppercase tracking-[0.18em] text-cream disabled:opacity-50"
+            className="btn-book w-full disabled:opacity-50"
           >
             {spinning ? 'Spinning…' : hasSpun ? 'Perk unlocked' : 'Spin the wheel'}
           </button>
 
           {spunPerk && (
-            <div className="fade-up mt-4 border border-nude bg-cream p-4">
-              <span
-                className={`px-2 py-1 font-nav text-[11px] uppercase tracking-[0.16em] ${
-                  spunPerk.brand === 'mod' ? 'bg-nude' : 'bg-mint'
-                }`}
-              >
-                {brands[spunPerk.brand].shortName}
-              </span>
+            <div className="fade-up mt-4 border-t border-blush pt-4">
+              <p className="eyebrow">{brands[spunPerk.brand].shortName}</p>
               <h3 className="mt-3 font-display text-3xl text-charcoal">{spunPerk.title}</h3>
               <p className="mt-2 font-body text-charcoal">{spunPerk.detail}</p>
-              <p className="mt-3 font-nav text-xs uppercase tracking-[0.12em] text-gold">
+              <p className="mt-3 font-nav text-xs uppercase tracking-[0.12em] text-taupe">
                 {PERK_REDEMPTION}
               </p>
               <div className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -140,7 +134,7 @@ export function SpinWheel() {
                   href={brands[spunPerk.brand].bookingUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="tap flex items-center justify-center bg-charcoal font-nav text-xs uppercase tracking-[0.14em] text-cream"
+                  className="btn-book"
                 >
                   Book on Phorest
                 </a>
@@ -152,7 +146,7 @@ export function SpinWheel() {
                       brands[spunPerk.brand].bookingUrl,
                     )
                   }
-                  className="tap border border-tan font-nav text-xs uppercase tracking-[0.14em]"
+                  className="text-link"
                 >
                   Scan QR on Phone
                 </button>

@@ -1,4 +1,6 @@
-import { ADDRESS, brands } from '../data/brands'
+import { CherryFinancingBand } from '../components/CherryFinancing'
+import { StartGuideBand } from '../components/StartGuideBand'
+import { ADDRESS } from '../data/brands'
 import { bridalCrossPromo, DECEMBER_SPECIALS_THROUGH, decemberSpecials } from '../data/specials'
 import { useConcierge } from '../context/ConciergeContext'
 import { assetUrl } from '../lib/assets'
@@ -7,203 +9,191 @@ export function WelcomeScreen() {
   const { goTo, startQuiz, openBeautyDay } = useConcierge()
 
   return (
-    <div className="fade-up mx-auto max-w-[1280px] px-4 py-5 md:px-6 md:py-7">
-      <section className="border border-nude bg-ivory px-5 py-6 md:px-8 md:py-8">
-        <p className="font-bon text-lg text-teal">
-          The MOD Medspa · The Style Lounge Salon
-        </p>
-        <h1 className="mt-2 font-display text-4xl leading-tight text-charcoal md:text-6xl">
+    <div className="fade-up">
+      <section className="relative">
+        <img
+          src={assetUrl('photos/storefront.jpg')}
+          alt="Downtown storefront for The MOD Medspa and The Style Lounge Salon"
+          className="h-[58vh] w-full object-cover object-center md:h-[72vh]"
+        />
+      </section>
+
+      <section className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16">
+        <p className="eyebrow">417 North Main Street, Austin, MN</p>
+        <h1 className="mt-3 max-w-3xl font-display text-[2.15rem] leading-[1.1] text-charcoal md:text-[3.15rem]">
           Empowering Beauty
         </h1>
-        <p className="mt-3 max-w-3xl font-serif text-2xl text-charcoal md:text-3xl">
-          Your beauty. Your wellness. Your experience.
+        <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-charcoal/85 md:text-lg">
+          Two sister studios under one roof. The MOD Medspa and The Style Lounge Salon share a
+          downtown destination at {ADDRESS}.
         </p>
-        <p className="mt-3 max-w-3xl font-body text-base leading-relaxed text-charcoal/85">
-          Two sister studios under one roof at {ADDRESS}. Explore skin, injectables, laser, and
-          wellness with The MOD Medspa, and hair, color, extensions, toppers, and bridal with The
-          Style Lounge Salon.
-        </p>
-        <div className="mt-5 flex flex-wrap items-center gap-4">
+        <div className="mt-8 flex flex-wrap items-center gap-8">
           <img src={assetUrl('logos/mod-logo.svg')} alt="The MOD Medspa" className="h-8 w-auto" />
           <img
-            src={assetUrl('logos/style-lounge-logo-on-mod-site.png')}
+            src={assetUrl('logos/style-lounge-logo-dark.svg')}
             alt="The Style Lounge Salon"
-            className="h-28 w-44 object-cover object-center"
+            className="h-12 w-auto"
           />
         </div>
-        <button
-          type="button"
-          onClick={openBeautyDay}
-          className="tap mt-5 border border-charcoal bg-charcoal px-5 font-nav text-xs uppercase tracking-[0.16em] text-cream"
-        >
-          Build Your Beauty Day
-        </button>
       </section>
 
-      <section className="mt-5 grid gap-4 lg:grid-cols-3">
-        <button
-          type="button"
-          onClick={() => goTo('mod')}
-          className="group overflow-hidden border border-nude bg-white text-left"
-        >
-          <div className="photo-frame">
-            <img src={assetUrl('photos/mod-injectors.jpg')} alt="The MOD Medspa injectors Brenda and Amanda" />
+      <section className="border-y border-blush">
+        <div className="mx-auto grid max-w-[1180px] md:grid-cols-[1.15fr_0.85fr]">
+          <img
+            src={assetUrl('photos/reception.jpg')}
+            alt="Reception desk with flowers and skincare shelves"
+            className="h-[320px] w-full object-cover md:h-full md:min-h-[420px]"
+          />
+          <div className="flex flex-col justify-center px-5 py-10 md:px-10">
+            <p className="eyebrow">One destination</p>
+            <h2 className="mt-3 font-display text-[1.7rem] leading-tight md:text-[2rem]">
+              Skin, hair, and a slower kind of visit
+            </h2>
+            <p className="mt-4 font-body text-base leading-relaxed text-charcoal/85">
+              Walk in for a facial, a color appointment, or both. The reception and retail lounge
+              open onto both studios, so a beauty day can move easily from one chair to the next.
+            </p>
           </div>
-          <div className="space-y-3 p-4">
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-[1180px] md:grid-cols-2">
+        <article className="border-b border-blush md:border-b-0 md:border-r">
+          <img
+            src={assetUrl('photos/team-duo.jpg')}
+            alt="Two MOD Medspa providers together"
+            className="h-[340px] w-full object-cover object-top md:h-[460px]"
+          />
+          <div className="px-5 py-8 md:px-8">
             <img src={assetUrl('logos/mod-logo.svg')} alt="" className="h-7 w-auto" />
-            <h2 className="font-display text-3xl text-charcoal">Explore MOD Medspa</h2>
-            <p className="font-body text-sm leading-relaxed text-charcoal/85">
-              Skin, injectables, laser, brows, lashes, waxing, memberships, and wellness — curated
-              for a confident glow.
+            <h2 className="mt-4 font-display text-[1.85rem] leading-tight">The MOD Medspa</h2>
+            <p className="mt-3 font-body text-base leading-relaxed text-charcoal/85">
+              Modern aesthetics, skin health, and elevated self-care, with beginner-friendly names
+              for injectables, facials, laser, brows, and wellness.
             </p>
-            <span className="inline-flex tap items-center font-nav text-xs uppercase tracking-[0.16em] text-gold">
-              View the MOD menu
-            </span>
+            <button type="button" onClick={() => goTo('mod')} className="text-link mt-5">
+              Enter The MOD Medspa
+            </button>
           </div>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => goTo('style-lounge')}
-          className="group overflow-hidden border border-mint bg-white text-left"
-        >
-          <div className="photo-frame">
-            <img src={assetUrl('photos/sl-color.jpg')} alt="Style Lounge color service" />
-          </div>
-          <div className="space-y-3 p-4">
+        </article>
+        <article className="bg-white">
+          <img
+            src={assetUrl('assets/style-lounge-hero-team.jpg')}
+            alt="The Style Lounge Salon team in front of the arched styling stations"
+            className="mx-auto h-auto w-full max-w-[1024px]"
+          />
+          <div className="px-5 py-8 md:px-8">
             <img
-              src={assetUrl('logos/style-lounge-logo-small.svg')}
+              src={assetUrl('logos/style-lounge-logo-dark.svg')}
               alt=""
-              className="h-8 w-auto"
+              className="h-11 w-auto"
             />
-            <h2 className="font-serif text-3xl text-ink">Explore Style Lounge</h2>
-            <p className="font-body text-sm leading-relaxed text-charcoal/85">
-              Haircuts, dimensional color, extensions, toppers, treatments, and bridal styling with
-              seriously good vibes.
+            <h2 className="mt-4 font-serif text-[1.85rem] leading-tight text-slcharcoal">
+              The Style Lounge Salon
+            </h2>
+            <p className="mt-3 font-body text-base leading-relaxed text-charcoal/85">
+              Hair artistry, dimensional color, extensions, and bridal styling in a salon that
+              shares the same downtown address.
             </p>
-            <span className="inline-flex tap items-center font-nav text-xs uppercase tracking-[0.16em] text-teal">
-              View the salon menu
-            </span>
+            <button type="button" onClick={() => goTo('style-lounge')} className="text-link mt-5">
+              Enter The Style Lounge
+            </button>
           </div>
-        </button>
-
-        <button
-          type="button"
-          onClick={startQuiz}
-          className="group overflow-hidden border border-gold bg-white text-left"
-        >
-          <div className="photo-frame">
-            <img src={assetUrl('photos/mod-geneo.jpg')} alt="A relaxing glow facial" />
-          </div>
-          <div className="space-y-3 p-4">
-            <p className="font-nav text-xs uppercase tracking-[0.18em] text-gold">60–90 seconds</p>
-            <h2 className="font-display text-3xl text-charcoal">Discover Your Next Glow-Up</h2>
-            <p className="font-body text-sm leading-relaxed text-charcoal/85">
-              The Glow Finder Quiz is a playful, positive discovery experience across both sister
-              studios — never a medical assessment.
-            </p>
-            <span className="inline-flex tap items-center font-nav text-xs uppercase tracking-[0.16em] text-gold">
-              Start the Glow Finder
-            </span>
-          </div>
-        </button>
+        </article>
       </section>
 
-      <section className="mt-5 overflow-hidden border border-gold bg-white">
-        <button
-          type="button"
-          onClick={() => goTo('beauty-edit')}
-          className="grid w-full text-left md:grid-cols-[1.1fr_0.9fr]"
-        >
-          <div className="photo-frame md:aspect-auto md:min-h-[220px]">
-            <img src={assetUrl('photos/mod-skincare.jpg')} alt="Editorial skincare still life" />
-          </div>
-          <div className="flex flex-col justify-center p-5 md:p-7">
-            <p className="font-nav text-xs uppercase tracking-[0.2em] text-gold">The waiting-room magazine</p>
-            <h2 className="mt-2 font-display text-4xl text-charcoal">The Beauty Edit</h2>
-            <p className="mt-3 font-body text-sm leading-relaxed text-charcoal/85">
-              Flip through trending treatments, December notes, team spotlights, and Did You Know?
-              cards from both sister studios.
-            </p>
-            <span className="mt-4 inline-flex tap items-center font-nav text-xs uppercase tracking-[0.16em] text-gold">
-              Open The Beauty Edit
-            </span>
-          </div>
-        </button>
-      </section>
+      <StartGuideBand />
 
-      <section className="mt-5 border border-nude bg-ivory p-5">
-        <button
-          type="button"
-          onClick={() => goTo('transformations')}
-          className="flex w-full flex-col gap-2 text-left md:flex-row md:items-end md:justify-between"
-        >
-          <div>
-            <p className="font-nav text-xs uppercase tracking-[0.2em] text-gold">Guest gallery</p>
-            <h2 className="mt-1 font-display text-3xl text-charcoal">Transformation Gallery</h2>
-            <p className="mt-2 max-w-2xl font-body text-sm text-charcoal/80">
-              Browse real before-and-after moments from both sister studios. Individual results vary.
-            </p>
-          </div>
-          <span className="inline-flex tap items-center font-nav text-xs uppercase tracking-[0.16em] text-gold">
-            View transformations
-          </span>
-        </button>
-      </section>
-
-      <section className="mt-5 border border-nude bg-white p-4 md:p-5">
+      <section className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="font-nav text-xs uppercase tracking-[0.2em] text-gold">December 2026</p>
-            <h2 className="font-display text-3xl text-charcoal">Seasonal highlights</h2>
+            <p className="eyebrow">December 2026</p>
+            <h2 className="mt-2 font-display text-[1.7rem] md:text-[2rem]">Seasonal notes</h2>
           </div>
-          <p className="font-body text-sm text-charcoal/70">Through {DECEMBER_SPECIALS_THROUGH}</p>
+          <p className="font-body text-sm text-taupe">Through {DECEMBER_SPECIALS_THROUGH}</p>
         </div>
-        <div className="mt-4 grid gap-3 md:grid-cols-3">
+        <div className="mt-6">
           {decemberSpecials.map((special) => (
-            <article key={special.id} className="border border-nude bg-ivory">
-              {special.photo && (
-                <div className="photo-frame">
-                  <img src={special.photo} alt={special.title} />
-                </div>
-              )}
-              <div className="p-3">
-                <p className="font-nav text-lg text-gold">{special.price}</p>
-                <h3 className="font-nav text-sm uppercase tracking-[0.1em]">{special.title}</h3>
+            <article key={special.id} className="grid gap-2 border-t border-blush py-5 md:grid-cols-[1fr_auto] md:items-baseline">
+              <div>
+                <h3 className="font-nav text-sm uppercase tracking-[0.12em]">{special.title}</h3>
                 <p className="mt-1 font-body text-sm text-charcoal/75">{special.note}</p>
               </div>
+              <p className="font-body text-base text-charcoal">{special.price}</p>
             </article>
           ))}
-        </div>
-        <div className="mt-4 border border-mint bg-mint/30 p-4">
-          <p className="font-nav text-xs uppercase tracking-[0.16em] text-teal">
-            {bridalCrossPromo.title}
+          <p className="border-t border-blush pt-5 font-body text-sm leading-relaxed text-charcoal/80">
+            <span className="font-nav text-[11px] uppercase tracking-[0.16em] text-taupe">
+              {bridalCrossPromo.title}.{' '}
+            </span>
+            {bridalCrossPromo.detail}
           </p>
-          <p className="mt-1 font-body text-sm text-ink">{bridalCrossPromo.detail}</p>
         </div>
       </section>
 
-      <section className="mt-5 grid gap-4 md:grid-cols-2">
-        <article className="border border-nude bg-ivory p-4">
-          <img src={assetUrl('logos/mod-logo.svg')} alt="The MOD Medspa" className="h-7 w-auto" />
-          <p className="mt-3 font-body text-sm">{brands.mod.phone}</p>
-          <p className="font-body text-sm">{brands.mod.email}</p>
-          <p className="mt-2 font-body text-xs leading-relaxed text-charcoal/75">
-            {brands.mod.hours.join(' · ')}
+      <section className="bg-white">
+        <div className="mx-auto max-w-[1024px] px-5 py-12 md:px-8 md:py-16">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="eyebrow">Instagram</p>
+              <h2 className="mt-2 font-display text-[1.7rem] md:text-[2rem]">From both studios</h2>
+            </div>
+            <button type="button" onClick={() => goTo('instagram')} className="text-link">
+              See Instagram
+            </button>
+          </div>
+          <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-charcoal/85">
+            Current posts from @themodmedspa and @styleloungesalon.
           </p>
-        </article>
-        <article className="border border-mint bg-white p-4">
-          <img
-            src={assetUrl('logos/style-lounge-logo-on-mod-site.png')}
-            alt="The Style Lounge Salon"
-            className="h-28 w-44 object-cover object-center"
-          />
-          <p className="mt-3 font-body text-sm">{brands['style-lounge'].phone}</p>
-          <p className="font-body text-sm">Bridal: {brands['style-lounge'].email}</p>
-          <p className="mt-2 font-body text-xs leading-relaxed text-charcoal/75">
-            {brands['style-lounge'].hours.join(' · ')}
-          </p>
-        </article>
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
+            <button type="button" onClick={() => goTo('instagram')} className="text-left">
+              <img
+                src={assetUrl('photos/team-duo.jpg')}
+                alt="Two MOD Medspa providers together"
+                className="h-64 w-full object-cover object-top"
+              />
+              <p className="mt-3 font-nav text-[11px] uppercase tracking-[0.16em] text-taupe">
+                @themodmedspa
+              </p>
+            </button>
+            <button type="button" onClick={() => goTo('instagram')} className="text-left">
+              <img
+                src={assetUrl('assets/style-lounge-styling-stations-in-action.jpg')}
+                alt="Stylists working with clients at The Style Lounge Salon"
+                className="h-64 w-full object-cover object-center"
+              />
+              <p className="mt-3 font-nav text-[11px] uppercase tracking-[0.16em] text-taupe">
+                @styleloungesalon
+              </p>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <CherryFinancingBand />
+
+      <section className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16">
+        <p className="eyebrow">Ways to explore</p>
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
+          <button type="button" onClick={startQuiz} className="border-t border-blush pt-4 text-left">
+            <h3 className="font-display text-2xl">Not sure where to start?</h3>
+            <p className="mt-2 font-body text-sm leading-relaxed text-charcoal/80">
+              A short questionnaire in everyday words. Never a medical assessment.
+            </p>
+          </button>
+          <button type="button" onClick={openBeautyDay} className="border-t border-blush pt-4 text-left">
+            <h3 className="font-display text-2xl">Build Your Beauty Day</h3>
+            <p className="mt-2 font-body text-sm leading-relaxed text-charcoal/80">
+              Save services from both studios and book each stop from one place.
+            </p>
+          </button>
+          <button type="button" onClick={() => goTo('beauty-edit')} className="border-t border-blush pt-4 text-left">
+            <h3 className="font-display text-2xl">The Beauty Edit</h3>
+            <p className="mt-2 font-body text-sm leading-relaxed text-charcoal/80">
+              Seasonal notes, team spotlights, and treatment stories from both studios.
+            </p>
+          </button>
+        </div>
       </section>
     </div>
   )

@@ -20,11 +20,7 @@ function CtaButton({ cta }: { cta: BeautyEditCta }) {
 
   if (cta.type === 'service') {
     return (
-      <button
-        type="button"
-        onClick={() => openService(cta.serviceId)}
-        className="tap border border-charcoal bg-charcoal px-4 font-nav text-xs uppercase tracking-[0.14em] text-cream"
-      >
+      <button type="button" onClick={() => openService(cta.serviceId)} className="btn-book">
         {cta.label}
       </button>
     )
@@ -32,11 +28,7 @@ function CtaButton({ cta }: { cta: BeautyEditCta }) {
 
   if (cta.type === 'beauty-day') {
     return (
-      <button
-        type="button"
-        onClick={openBeautyDay}
-        className="tap border border-gold bg-ivory px-4 font-nav text-xs uppercase tracking-[0.14em]"
-      >
+      <button type="button" onClick={openBeautyDay} className="text-link">
         {cta.label}
       </button>
     )
@@ -44,23 +36,14 @@ function CtaButton({ cta }: { cta: BeautyEditCta }) {
 
   if (cta.type === 'quiz') {
     return (
-      <button
-        type="button"
-        onClick={startQuiz}
-        className="tap border border-tan px-4 font-nav text-xs uppercase tracking-[0.14em]"
-      >
+      <button type="button" onClick={startQuiz} className="text-link">
         {cta.label}
       </button>
     )
   }
 
   return (
-    <a
-      href={cta.href}
-      target="_blank"
-      rel="noreferrer"
-      className="tap inline-flex items-center border border-charcoal bg-charcoal px-4 font-nav text-xs uppercase tracking-[0.14em] text-cream"
-    >
+    <a href={cta.href} target="_blank" rel="noreferrer" className="btn-book">
       {cta.label}
     </a>
   )
@@ -73,23 +56,23 @@ export function BeautyEditScreen() {
   const show = (id: BeautyEditSectionId) => section === 'all' || section === id
 
   return (
-    <div className="fade-up mx-auto max-w-[1280px] px-4 py-5 md:px-6">
-      <section className="border border-nude bg-ivory px-5 py-6 md:px-8">
-        <p className="font-nav text-xs uppercase tracking-[0.22em] text-gold">{beautyEditHero.kicker}</p>
-        <h1 className="mt-2 font-display text-4xl text-charcoal md:text-6xl">{beautyEditHero.title}</h1>
-        <p className="mt-3 max-w-3xl font-serif text-2xl text-charcoal">{beautyEditHero.dek}</p>
-      </section>
+    <div className="fade-up mx-auto max-w-[1180px] px-5 py-10 md:px-8">
+      <p className="eyebrow">{beautyEditHero.kicker}</p>
+      <h1 className="mt-2 font-display text-[2.15rem] leading-[1.1] md:text-[3rem]">
+        {beautyEditHero.title}
+      </h1>
+      <p className="mt-4 max-w-3xl font-body text-lg leading-relaxed text-charcoal/85">
+        {beautyEditHero.dek}
+      </p>
 
-      <div className="sticky top-[108px] z-30 mt-4 flex gap-2 overflow-x-auto bg-cream/95 py-2">
+      <div className="sticky top-[57px] z-30 mt-8 flex gap-5 overflow-x-auto bg-ivory/95 py-3">
         {beautyEditNav.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setSection(item.id)}
-            className={`tap shrink-0 border px-4 font-nav text-xs uppercase tracking-[0.12em] ${
-              section === item.id
-                ? 'border-charcoal bg-charcoal text-cream'
-                : 'border-nude bg-white text-charcoal'
+            className={`tap shrink-0 font-nav text-[11px] uppercase tracking-[0.14em] ${
+              section === item.id ? 'border-b border-charcoal' : 'text-taupe'
             }`}
           >
             {item.label}
@@ -98,29 +81,25 @@ export function BeautyEditScreen() {
       </div>
 
       {show('trending') && (
-        <section className="mt-6">
-          <p className="font-nav text-xs uppercase tracking-[0.2em] text-gold">Guest favorites</p>
-          <h2 className="font-display text-4xl text-charcoal">Trending Treatments</h2>
-          <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <section className="mt-10">
+          <p className="eyebrow">Guest favorites</p>
+          <h2 className="mt-2 font-display text-[1.7rem] md:text-[2rem]">Trending Treatments</h2>
+          <div className="mt-6 grid gap-10 md:grid-cols-2 xl:grid-cols-3">
             {trendingTreatments.map((item) => (
-              <article key={item.id} className="overflow-hidden border border-nude bg-white">
+              <article key={item.id}>
                 <div className="photo-frame">
                   <img src={item.photo} alt={item.title} />
                 </div>
-                <div className="space-y-3 p-4">
-                  <p className="font-nav text-[11px] uppercase tracking-[0.16em] text-gold">
-                    {item.brandLabel}
-                  </p>
-                  <h3 className="font-display text-3xl text-charcoal">{item.title}</h3>
-                  <p className="font-body text-sm leading-relaxed text-charcoal/85">{item.hook}</p>
-                  <button
-                    type="button"
-                    onClick={() => openService(item.serviceId)}
-                    className="tap border border-charcoal bg-charcoal px-4 font-nav text-xs uppercase tracking-[0.14em] text-cream"
-                  >
-                    Explore Service
-                  </button>
-                </div>
+                <p className="eyebrow mt-4">{item.brandLabel}</p>
+                <h3 className="mt-2 font-display text-[1.55rem] leading-tight">{item.title}</h3>
+                <p className="mt-2 font-body text-sm leading-relaxed text-charcoal/85">{item.hook}</p>
+                <button
+                  type="button"
+                  onClick={() => openService(item.serviceId)}
+                  className="text-link mt-3"
+                >
+                  Explore Service
+                </button>
               </article>
             ))}
           </div>
@@ -128,48 +107,46 @@ export function BeautyEditScreen() {
       )}
 
       {show('seasonal') && (
-        <section className="mt-8">
-          <p className="font-nav text-xs uppercase tracking-[0.2em] text-gold">December 2026</p>
-          <h2 className="font-display text-4xl text-charcoal">Seasonal Recommendations</h2>
-          <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <section className="mt-14">
+          <p className="eyebrow">December 2026</p>
+          <h2 className="mt-2 font-display text-[1.7rem] md:text-[2rem]">Seasonal Recommendations</h2>
+          <div className="mt-6">
             {seasonalFeatures.map((item) => (
-              <article key={item.id} className="overflow-hidden border border-nude bg-white">
+              <article key={item.id} className="grid gap-5 border-t border-blush py-6 md:grid-cols-[220px_1fr]">
                 {item.photo && (
                   <div className="photo-frame">
                     <img src={item.photo} alt={item.title} />
                   </div>
                 )}
-                <div className="space-y-3 p-4">
-                  {item.price && <p className="font-nav text-lg text-gold">{item.price}</p>}
-                  <h3 className="font-display text-3xl text-charcoal">{item.title}</h3>
-                  <p className="font-body text-sm leading-relaxed text-charcoal/85">{item.note}</p>
-                  {item.serviceId && (
-                    <button
-                      type="button"
-                      onClick={() => openService(item.serviceId!)}
-                      className="tap border border-charcoal bg-charcoal px-4 font-nav text-xs uppercase tracking-[0.14em] text-cream"
-                    >
-                      Explore Service
-                    </button>
-                  )}
-                  {item.pairingServiceIds && (
-                    <div className="flex flex-wrap gap-2">
-                      {item.pairingServiceIds.map((serviceId) => {
-                        const service = getService(serviceId)
-                        if (!service) return null
-                        return (
-                          <button
-                            key={serviceId}
-                            type="button"
-                            onClick={() => openService(serviceId)}
-                            className="tap border border-tan px-3 font-nav text-xs uppercase tracking-[0.12em]"
-                          >
-                            Explore {service.name}
-                          </button>
-                        )
-                      })}
-                    </div>
-                  )}
+                <div>
+                  {item.price && <p className="font-body text-base">{item.price}</p>}
+                  <h3 className="mt-1 font-display text-[1.55rem] leading-tight">{item.title}</h3>
+                  <p className="mt-2 font-body text-sm leading-relaxed text-charcoal/85">{item.note}</p>
+                  <div className="mt-3 flex flex-wrap gap-4">
+                    {item.serviceId && (
+                      <button
+                        type="button"
+                        onClick={() => openService(item.serviceId!)}
+                        className="text-link"
+                      >
+                        Explore Service
+                      </button>
+                    )}
+                    {item.pairingServiceIds?.map((serviceId) => {
+                      const service = getService(serviceId)
+                      if (!service) return null
+                      return (
+                        <button
+                          key={serviceId}
+                          type="button"
+                          onClick={() => openService(serviceId)}
+                          className="text-link"
+                        >
+                          Explore {service.name}
+                        </button>
+                      )
+                    })}
+                  </div>
                 </div>
               </article>
             ))}
@@ -178,58 +155,52 @@ export function BeautyEditScreen() {
       )}
 
       {show('new') && (
-        <section className="mt-8">
-          <p className="font-nav text-xs uppercase tracking-[0.2em] text-gold">Just spotlighted</p>
-          <h2 className="font-display text-4xl text-charcoal">New Services</h2>
-          <div className="mt-4 grid gap-4 lg:grid-cols-2">
+        <section className="mt-14">
+          <p className="eyebrow">Just spotlighted</p>
+          <h2 className="mt-2 font-display text-[1.7rem] md:text-[2rem]">New Services</h2>
+          <div className="mt-6 grid gap-10 lg:grid-cols-2">
             {newServiceFeatures.map((item) => (
-              <article key={item.id} className="overflow-hidden border border-nude bg-white">
+              <article key={item.id}>
                 {item.photo ? (
                   <div className="photo-frame">
                     <img src={item.photo} alt={item.title} />
                   </div>
-                ) : (
-                  <div className="flex min-h-[180px] items-end bg-ivory px-5 py-6">
-                    <h3 className="font-display text-4xl text-charcoal">{item.title}</h3>
-                  </div>
-                )}
-                <div className="space-y-3 p-4">
-                  <p className="font-nav text-lg text-gold">{item.price}</p>
-                  {item.photo && <h3 className="font-display text-3xl text-charcoal">{item.title}</h3>}
-                  <p className="font-body text-sm leading-relaxed text-charcoal/85">{item.hook}</p>
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      onClick={() => openService(item.serviceId)}
-                      className="tap border border-charcoal bg-charcoal px-4 font-nav text-xs uppercase tracking-[0.14em] text-cream"
-                    >
-                      Explore Service
-                    </button>
-                    {item.extraServiceIds?.map((serviceId) => {
-                      const service = getService(serviceId)
-                      if (!service) return null
-                      return (
-                        <button
-                          key={serviceId}
-                          type="button"
-                          onClick={() => openService(serviceId)}
-                          className="tap border border-tan px-3 font-nav text-xs uppercase tracking-[0.12em]"
-                        >
-                          {service.name}
-                        </button>
-                      )
-                    })}
-                    {item.externalUrl && (
-                      <a
-                        href={item.externalUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="tap inline-flex items-center border border-sage px-3 font-nav text-xs uppercase tracking-[0.12em] text-teal"
+                ) : null}
+                <p className="mt-4 font-body text-base">{item.price}</p>
+                <h3 className="mt-1 font-display text-[1.55rem] leading-tight">{item.title}</h3>
+                <p className="mt-2 font-body text-sm leading-relaxed text-charcoal/85">{item.hook}</p>
+                <div className="mt-3 flex flex-wrap gap-4">
+                  <button
+                    type="button"
+                    onClick={() => openService(item.serviceId)}
+                    className="text-link"
+                  >
+                    Explore Service
+                  </button>
+                  {item.extraServiceIds?.map((serviceId) => {
+                    const service = getService(serviceId)
+                    if (!service) return null
+                    return (
+                      <button
+                        key={serviceId}
+                        type="button"
+                        onClick={() => openService(serviceId)}
+                        className="text-link"
                       >
-                        Visit Weight Loss Site
-                      </a>
-                    )}
-                  </div>
+                        {service.name}
+                      </button>
+                    )
+                  })}
+                  {item.externalUrl && (
+                    <a
+                      href={item.externalUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-link"
+                    >
+                      Visit Weight Loss Site
+                    </a>
+                  )}
                 </div>
               </article>
             ))}
@@ -238,29 +209,25 @@ export function BeautyEditScreen() {
       )}
 
       {show('products') && (
-        <section className="mt-8">
-          <p className="font-nav text-xs uppercase tracking-[0.2em] text-gold">Home-care notes</p>
-          <h2 className="font-display text-4xl text-charcoal">Products We Love</h2>
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
+        <section className="mt-14">
+          <p className="eyebrow">Home-care notes</p>
+          <h2 className="mt-2 font-display text-[1.7rem] md:text-[2rem]">Products We Love</h2>
+          <div className="mt-6 grid gap-10 md:grid-cols-2">
             {productShowcases.map((item) => (
-              <article key={item.id} className="overflow-hidden border border-nude bg-white">
+              <article key={item.id}>
                 <div className="photo-frame">
                   <img src={item.photo} alt={item.title} />
                 </div>
-                <div className="space-y-3 p-4">
-                  <p className="font-nav text-[11px] uppercase tracking-[0.16em] text-gold">
-                    {item.brandLabel}
-                  </p>
-                  <h3 className="font-display text-3xl text-charcoal">{item.title}</h3>
-                  <p className="font-body text-sm leading-relaxed text-charcoal/85">{item.hook}</p>
-                </div>
+                <p className="eyebrow mt-4">{item.brandLabel}</p>
+                <h3 className="mt-2 font-display text-[1.55rem] leading-tight">{item.title}</h3>
+                <p className="mt-2 font-body text-sm leading-relaxed text-charcoal/85">{item.hook}</p>
               </article>
             ))}
           </div>
           {productCardSlots.length > 0 && (
-            <div className="mt-4 grid gap-3 md:grid-cols-3">
+            <div className="mt-8">
               {productCardSlots.map((product) => (
-                <article key={product.id} className="border border-nude bg-ivory p-4">
+                <article key={product.id} className="border-t border-blush py-4">
                   <h3 className="font-nav text-sm uppercase tracking-[0.1em]">{product.name}</h3>
                   <p className="font-body text-sm text-charcoal/75">{product.brand}</p>
                 </article>
@@ -271,12 +238,12 @@ export function BeautyEditScreen() {
       )}
 
       {show('team') && (
-        <section className="mt-8">
-          <p className="font-nav text-xs uppercase tracking-[0.2em] text-gold">The people behind the glow</p>
-          <h2 className="font-display text-4xl text-charcoal">Meet the Team</h2>
-          <div className="mt-4 grid gap-4 lg:grid-cols-3">
+        <section className="mt-14">
+          <p className="eyebrow">The people behind the glow</p>
+          <h2 className="mt-2 font-display text-[1.7rem] md:text-[2rem]">Meet the Team</h2>
+          <div className="mt-6 grid gap-10 lg:grid-cols-3">
             {teamSpotlights.map((person) => (
-              <article key={person.id} className="overflow-hidden border border-nude bg-white">
+              <article key={person.id}>
                 <div className={`grid ${person.photos.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
                   {person.photos.map((photo) => (
                     <div key={photo} className="photo-frame">
@@ -284,13 +251,9 @@ export function BeautyEditScreen() {
                     </div>
                   ))}
                 </div>
-                <div className="space-y-2 p-4">
-                  <p className="font-nav text-[11px] uppercase tracking-[0.16em] text-gold">
-                    {person.role}
-                  </p>
-                  <h3 className="font-display text-3xl text-charcoal">{person.name}</h3>
-                  <p className="font-body text-sm leading-relaxed text-charcoal/85">{person.hook}</p>
-                </div>
+                <p className="eyebrow mt-4">{person.role}</p>
+                <h3 className="mt-2 font-display text-[1.55rem] leading-tight">{person.name}</h3>
+                <p className="mt-2 font-body text-sm leading-relaxed text-charcoal/85">{person.hook}</p>
               </article>
             ))}
           </div>
@@ -298,18 +261,20 @@ export function BeautyEditScreen() {
       )}
 
       {show('did-you-know') && (
-        <section className="mt-8">
-          <p className="font-nav text-xs uppercase tracking-[0.2em] text-gold">Little luxuries of knowing</p>
-          <h2 className="font-display text-4xl text-charcoal">Did You Know?</h2>
-          <div className="mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3">
+        <section className="mt-14">
+          <p className="eyebrow">Little luxuries of knowing</p>
+          <h2 className="mt-2 font-display text-[1.7rem] md:text-[2rem]">Did You Know?</h2>
+          <div className="mt-6 flex snap-x snap-mandatory gap-8 overflow-x-auto pb-3">
             {didYouKnowCards.map((card) => (
               <article
                 key={card.id}
-                className="flex min-h-[280px] w-[280px] shrink-0 snap-start flex-col border border-nude bg-white p-5 md:w-[320px]"
+                className="flex min-h-[240px] w-[280px] shrink-0 snap-start flex-col border-t border-blush pt-4 md:w-[320px]"
               >
-                <p className="font-nav text-[11px] uppercase tracking-[0.16em] text-gold">Did You Know?</p>
-                <h3 className="mt-2 font-display text-3xl text-charcoal">{card.title}</h3>
-                <p className="mt-3 flex-1 font-body text-sm leading-relaxed text-charcoal/85">{card.fact}</p>
+                <p className="eyebrow">Did You Know?</p>
+                <h3 className="mt-2 font-display text-[1.55rem] leading-tight">{card.title}</h3>
+                <p className="mt-3 flex-1 font-body text-sm leading-relaxed text-charcoal/85">
+                  {card.fact}
+                </p>
                 <div className="mt-4">
                   <CtaButton cta={card.cta} />
                 </div>

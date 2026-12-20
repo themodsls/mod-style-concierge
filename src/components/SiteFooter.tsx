@@ -1,0 +1,92 @@
+import { ADDRESS_FULL, SHARED_HOURS_LINE, brands } from '../data/brands'
+import { useConcierge } from '../context/ConciergeContext'
+import { assetUrl } from '../lib/assets'
+
+export function SiteFooter() {
+  const { openQr } = useConcierge()
+
+  return (
+    <footer className="bg-charcoal text-ivory">
+      <div className="border-b border-ivory/20">
+        <div className="mx-auto max-w-[1180px] px-5 py-8 md:px-8">
+          <p className="font-nav text-[11px] uppercase tracking-[0.18em] text-blush">Visit</p>
+          <p className="mt-3 font-body text-base">{ADDRESS_FULL}</p>
+          <p className="mt-2 max-w-3xl font-body text-sm leading-relaxed text-ivory/80">
+            {SHARED_HOURS_LINE}
+          </p>
+        </div>
+      </div>
+      <div className="mx-auto grid max-w-[1180px] gap-10 px-5 py-12 md:grid-cols-2 md:px-8 md:py-16">
+        <div>
+          <img src={assetUrl('logos/mod-logo-footer.svg')} alt="The MOD Medspa" className="h-8 w-auto" />
+          <p className="mt-4 font-body text-sm">{brands.mod.phone}</p>
+          <p className="font-body text-sm">{brands.mod.email}</p>
+          <div className="mt-5 flex flex-wrap gap-4">
+            <a
+              href={brands.mod.bookingUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-book bg-ivory text-charcoal"
+            >
+              Book MOD Medspa
+            </a>
+            <button
+              type="button"
+              onClick={() => openQr('Book The MOD Medspa', brands.mod.bookingUrl)}
+              className="text-link text-ivory"
+            >
+              Scan QR
+            </button>
+          </div>
+          <a
+            href={brands.mod.instagram}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-3 inline-flex min-h-11 items-center font-nav text-[11px] uppercase tracking-[0.16em] text-blush"
+          >
+            Instagram
+          </a>
+        </div>
+        <div>
+          <img
+            src={assetUrl('logos/style-lounge-logo-full.svg')}
+            alt="The Style Lounge Salon"
+            className="h-12 w-auto"
+          />
+          <p className="mt-4 font-body text-sm">{brands['style-lounge'].phone}</p>
+          <p className="font-body text-sm">Bridal: {brands['style-lounge'].email}</p>
+          <div className="mt-5 flex flex-wrap gap-4">
+            <a
+              href={brands['style-lounge'].bookingUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-book bg-ivory text-charcoal"
+            >
+              Book Style Lounge
+            </a>
+            <button
+              type="button"
+              onClick={() =>
+                openQr('Book The Style Lounge Salon', brands['style-lounge'].bookingUrl)
+              }
+              className="text-link text-ivory"
+            >
+              Scan QR
+            </button>
+          </div>
+          <a
+            href={brands['style-lounge'].instagram}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-3 inline-flex min-h-11 items-center font-nav text-[11px] uppercase tracking-[0.16em] text-blush"
+          >
+            Instagram
+          </a>
+        </div>
+      </div>
+      <div className="border-t border-ivory/20 px-5 py-5 text-center font-nav text-[11px] uppercase tracking-[0.16em] text-blush md:px-8">
+        Empowering Beauty
+      </div>
+    </footer>
+  )
+}

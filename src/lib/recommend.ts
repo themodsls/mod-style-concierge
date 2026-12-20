@@ -1,130 +1,278 @@
 import { getService } from '../data/services'
 import type { QuizAnswers, Service } from '../types'
 
-const FALLBACK_IDS = [
-  'mod-dermaplane',
-  'sl-blowout',
-  'mod-geneo',
-  'sl-signature-cut',
-]
+export interface GuidedMatch {
+  service: Service
+  plainName: string
+  why: string
+}
 
-function add(scores: Record<string, number>, ids: string[], points: number) {
-  for (const id of ids) {
-    scores[id] = (scores[id] ?? 0) + points
+interface MatchSeed {
+  id: string
+  plainName: string
+  why: string
+}
+
+const CONCERN_MATCHES: Record<string, MatchSeed[]> = {
+  pigmentation: [
+    {
+      id: 'mod-bbl-young',
+      plainName: 'Forever Young BBL',
+      why: 'This light treatment is listed for the look of age spots, freckles, and other visible signs of aging, including sun-related spots.',
+    },
+    {
+      id: 'mod-vipeel',
+      plainName: 'VI Peel',
+      why: 'A medical-grade peel described for smoother, brighter, more even-looking skin.',
+    },
+    {
+      id: 'mod-consult',
+      plainName: 'Skincare Consultation',
+      why: 'A one-on-one visit to talk through dark spots, uneven tone, or sun damage and leave with a personalized plan.',
+    },
+  ],
+  'fine-lines': [
+    {
+      id: 'mod-tox',
+      plainName: 'Neurotoxin (wrinkle relaxer)',
+      why: 'Listed to soften the look of expression lines such as forehead lines, frown lines, and crow’s feet.',
+    },
+    {
+      id: 'mod-skinpen',
+      plainName: 'SkinPen Microneedling',
+      why: 'Described as supporting smoother texture and a refreshed look.',
+    },
+    {
+      id: 'mod-consult',
+      plainName: 'Skincare Consultation',
+      why: 'A calm first step if you want someone to explain wrinkle-relaxer and skin options in person.',
+    },
+  ],
+  'puffy-eyes': [
+    {
+      id: 'mod-consult',
+      plainName: 'Skincare Consultation',
+      why: 'The current menu does not list a dedicated treatment for puffy or tired-looking eyes. A consultation is the place to talk through what may fit.',
+    },
+  ],
+  'facial-hair': [
+    {
+      id: 'mod-waxing',
+      plainName: 'Face & Body Waxing',
+      why: 'The waxing menu includes facial areas such as lip, chin, cheeks, and full face.',
+    },
+    {
+      id: 'mod-dermaplane',
+      plainName: 'Dermaplaning Facial',
+      why: 'This facial removes peach fuzz along with dead skin cells. It is a skin-smoothing service, not a wax.',
+    },
+    {
+      id: 'sl-lip-wax',
+      plainName: 'Lip Wax',
+      why: 'A Style Lounge facial wax for the lip area.',
+    },
+  ],
+  'thinning-lips': [
+    {
+      id: 'mod-filler',
+      plainName: 'Lip filler',
+      why: 'Dermal filler is listed for lips and is described as tailored for natural-looking results.',
+    },
+    {
+      id: 'mod-consult',
+      plainName: 'Skincare Consultation',
+      why: 'A good first conversation if you want to ask whether lip filler fits what you have in mind.',
+    },
+  ],
+  'weight-gain': [
+    {
+      id: 'mod-weight-loss',
+      plainName: 'Medical Weight Loss Program',
+      why: 'The wellness menu includes this physician-backed program, which begins with a consultation. This is not a promise of individual results.',
+    },
+  ],
+  'cheek-volume': [
+    {
+      id: 'mod-filler',
+      plainName: 'Cheek filler',
+      why: 'Dermal filler is listed for cheeks and is described as restoring volume for natural-looking results.',
+    },
+    {
+      id: 'mod-consult',
+      plainName: 'Skincare Consultation',
+      why: 'A first visit if you want to talk through cheek filler before booking the service itself.',
+    },
+  ],
+  'body-waxing': [
+    {
+      id: 'mod-waxing',
+      plainName: 'Face & Body Waxing',
+      why: 'Body areas on the menu include underarms, arms, legs, bikini, back, and more.',
+    },
+  ],
+  'gray-color': [
+    {
+      id: 'sl-root-refresh',
+      plainName: 'Root Refresh Color',
+      why: 'Listed to blend regrowth and cover grays between color appointments.',
+    },
+    {
+      id: 'sl-global-color',
+      plainName: 'Global Color',
+      why: 'All-over, single-shade color from roots to ends when you want a fuller refresh.',
+    },
+  ],
+  'length-fullness': [
+    {
+      id: 'sl-handtied',
+      plainName: 'Hand-Tied Extensions',
+      why: 'Listed for fullness and movement. Pricing is shared during a consultation.',
+    },
+    {
+      id: 'sl-toppers',
+      plainName: 'Hair Toppers Consultation',
+      why: 'A consultation to ask the Style Lounge team about hair toppers. Details and pricing are shared then.',
+    },
+    {
+      id: 'sl-tapein',
+      plainName: 'Tape-In Extensions',
+      why: 'Another extension option on the Style Lounge menu for added length or fullness.',
+    },
+  ],
+  'dry-hair': [
+    {
+      id: 'sl-premiere',
+      plainName: 'Kérastase Première Treatment',
+      why: 'Described as clarifying and strengthening care for healthy, shiny, smooth, strong hair.',
+    },
+    {
+      id: 'sl-luxe-cut',
+      plainName: 'Luxe Haircut',
+      why: 'A haircut that includes a Kérastase Fusio Treatment for deeply nourished hair.',
+    },
+    {
+      id: 'sl-k18',
+      plainName: 'K18 Color Treatment',
+      why: 'Added to color or lightener services to repair and strengthen bonds.',
+    },
+  ],
+  'haircut-styling': [
+    {
+      id: 'sl-signature-cut',
+      plainName: 'Signature Haircut',
+      why: 'A tailored cut with consultation, shampoo massage, and styling.',
+    },
+    {
+      id: 'sl-blowout',
+      plainName: 'Blowout',
+      why: 'A shampoo and custom style when you want polished hair without a cut.',
+    },
+  ],
+  'bridal-event': [
+    {
+      id: 'sl-bridal-event',
+      plainName: 'Bridal Event Style',
+      why: 'The bridal menu includes hair styling for the wedding day.',
+    },
+    {
+      id: 'sl-event-style',
+      plainName: 'Event Style',
+      why: 'Hair styling for photos, parties, and other celebrations.',
+    },
+  ],
+  'brows-lashes': [
+    {
+      id: 'mod-brow-lam-tint',
+      plainName: 'Brow Lamination, Wax & Tint',
+      why: 'Defined brows with a finished, wake-up-ready look.',
+    },
+    {
+      id: 'mod-lash-lift',
+      plainName: 'Lash Lift',
+      why: 'Curls and lifts natural lashes for a more open look with less daily makeup.',
+    },
+    {
+      id: 'sl-brow-arching',
+      plainName: 'Brow Arching',
+      why: 'A Style Lounge brow-shaping service.',
+    },
+  ],
+}
+
+const QUICK_IDS = new Set([
+  'mod-waxing',
+  'mod-dermaplane',
+  'sl-lip-wax',
+  'sl-express-root',
+  'sl-blowout',
+  'sl-premiere',
+  'mod-peel-light',
+  'sl-brow-arching',
+])
+
+function resolve(seed: MatchSeed): GuidedMatch | null {
+  const service = getService(seed.id)
+  if (!service) return null
+  return { service, plainName: seed.plainName, why: seed.why }
+}
+
+export function recommendGuide(answers: QuizAnswers): GuidedMatch[] {
+  const seeds = [...(CONCERN_MATCHES[answers.concern] ?? CONCERN_MATCHES.pigmentation)]
+
+  if (answers.timing === 'quick' && answers.concern === 'gray-color') {
+    seeds.unshift({
+      id: 'sl-express-root',
+      plainName: 'Express Root Refresh',
+      why: 'A quicker touch-up along the part line and hairline.',
+    })
   }
+
+  if (answers.timing === 'quick' && answers.concern === 'pigmentation') {
+    seeds.unshift({
+      id: 'mod-peel-light',
+      plainName: 'Light Chemical Peel',
+      why: 'The gentlest peel on the menu, described as a quick refresh with no downtime.',
+    })
+  }
+
+  if (answers.timing === 'talk-first') {
+    const salonConcern = [
+      'gray-color',
+      'length-fullness',
+      'dry-hair',
+      'haircut-styling',
+      'bridal-event',
+    ].includes(answers.concern)
+    if (!salonConcern && answers.concern !== 'puffy-eyes' && answers.concern !== 'weight-gain') {
+      seeds.unshift({
+        id: 'mod-consult',
+        plainName: 'Skincare Consultation',
+        why: 'You asked to talk with someone first. This one-on-one visit is the menu’s starting conversation for skin and aesthetic goals.',
+      })
+    }
+  }
+
+  const matches: GuidedMatch[] = []
+  const seen = new Set<string>()
+  for (const seed of seeds) {
+    if (seen.has(seed.id)) continue
+    const match = resolve(seed)
+    if (!match) continue
+    seen.add(seed.id)
+    matches.push(match)
+  }
+
+  if (answers.timing === 'quick') {
+    matches.sort((a, b) => Number(QUICK_IDS.has(b.service.id)) - Number(QUICK_IDS.has(a.service.id)))
+  }
+
+  if (answers.timing === 'talk-first') {
+    matches.sort((a, b) => Number(b.service.id === 'mod-consult' || b.service.id === 'sl-toppers') - Number(a.service.id === 'mod-consult' || a.service.id === 'sl-toppers'))
+  }
+
+  return matches.slice(0, 3)
 }
 
 export function recommendServices(answers: QuizAnswers): Service[] {
-  const scores: Record<string, number> = {}
-
-  switch (answers.moment) {
-    case 'instant-glow':
-      add(scores, ['mod-dermaplane', 'mod-geneo-express', 'mod-peel-light', 'sl-blowout'], 5)
-      break
-    case 'hair-refresh':
-      add(scores, ['sl-signature-cut', 'sl-blowout', 'sl-partial-dimensional', 'mod-dermaplane'], 5)
-      break
-    case 'self-care':
-      add(scores, ['mod-geneo', 'sl-luxe-cut', 'sl-scalp', 'mod-glam'], 5)
-      break
-    case 'event-prep':
-      add(scores, ['sl-bridal-event', 'mod-dermaplane', 'sl-airbrush', 'sl-event-style'], 5)
-      break
-  }
-
-  switch (answers.skin) {
-    case 'glass-skin':
-      add(scores, ['mod-geneo', 'mod-dermaplane', 'mod-vipeel', 'mod-peel-light'], 4)
-      break
-    case 'smooth-expression':
-      add(scores, ['mod-tox', 'mod-glowtox', 'mod-skinpen', 'mod-filler'], 4)
-      break
-    case 'even-tone':
-      add(scores, ['mod-vipeel', 'mod-bbl-young', 'mod-peel-light', 'sl-blonding'], 4)
-      break
-    case 'calm-hydrated':
-      add(scores, ['mod-geneo', 'mod-consult', 'sl-scalp', 'mod-glam'], 4)
-      break
-  }
-
-  switch (answers.hair) {
-    case 'dimensional-color':
-      add(scores, ['sl-full-dimensional', 'sl-blonding', 'sl-transformational', 'sl-k18'], 5)
-      break
-    case 'fuller-longer':
-      add(scores, ['sl-handtied', 'sl-tapein', 'sl-ktip', 'sl-toppers'], 5)
-      break
-    case 'cut-blowout':
-      add(scores, ['sl-signature-cut', 'sl-blowout', 'sl-luxe-cut'], 5)
-      break
-    case 'bridal-styling':
-      add(scores, ['sl-bridal-event', 'sl-airbrush', 'mod-dermaplane', 'sl-event-style'], 5)
-      break
-  }
-
-  switch (answers.wellness) {
-    case 'energized-wellness':
-      add(scores, ['mod-weight-loss', 'mod-consult', 'sl-scalp'], 6)
-      break
-    case 'brows-lashes':
-      add(scores, ['mod-brow-lam-tint', 'mod-lash-lift', 'sl-brow-arching'], 6)
-      break
-    case 'monthly-glow':
-      add(scores, ['mod-glam', 'mod-luxe', 'sl-premiere'], 6)
-      break
-    case 'browsing':
-      add(scores, ['mod-consult', 'sl-blowout', 'mod-geneo'], 3)
-      break
-  }
-
-  switch (answers.time) {
-    case 'quick':
-      add(scores, ['mod-dermaplane-express', 'sl-blowout', 'mod-peel-light', 'sl-express-cut'], 3)
-      break
-    case 'sixty':
-      add(scores, ['mod-geneo', 'sl-signature-cut', 'sl-scalp'], 3)
-      break
-    case 'high-impact':
-      add(scores, ['mod-skinpen', 'mod-vipeel', 'sl-transformational', 'sl-handtied'], 3)
-      break
-    case 'expert-chat':
-      add(scores, ['mod-consult', 'sl-toppers', 'mod-weight-loss'], 3)
-      break
-  }
-
-  switch (answers.perk) {
-    case 'mod-treat':
-      add(scores, ['mod-dermaplane', 'mod-tox', 'mod-geneo', 'mod-consult'], 2)
-      break
-    case 'sl-treat':
-      add(scores, ['sl-blowout', 'sl-full-dimensional', 'sl-brow-arching'], 2)
-      break
-    case 'surprise':
-      add(scores, ['mod-geneo', 'sl-luxe-cut', 'mod-lash-lift', 'sl-bridal-event'], 2)
-      break
-  }
-
-  const ranked = Object.entries(scores)
-    .sort((a, b) => b[1] - a[1])
-    .map(([id]) => getService(id))
-    .filter((service): service is Service => Boolean(service))
-
-  const picked: Service[] = []
-  const seen = new Set<string>()
-
-  const take = (service: Service | undefined) => {
-    if (!service || seen.has(service.id) || picked.length >= 4) return
-    seen.add(service.id)
-    picked.push(service)
-  }
-
-  const firstMod = ranked.find((service) => service.brand === 'mod')
-  const firstSl = ranked.find((service) => service.brand === 'style-lounge')
-  take(firstMod)
-  take(firstSl)
-
-  for (const service of ranked) take(service)
-  for (const id of FALLBACK_IDS) take(getService(id))
-
-  return picked.slice(0, 4)
+  return recommendGuide(answers).map((match) => match.service)
 }

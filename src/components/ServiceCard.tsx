@@ -3,13 +3,7 @@ import { bookingActionLabel, bookingActionUrl } from '../data/serviceDetails'
 import { useConcierge } from '../context/ConciergeContext'
 import type { Service } from '../types'
 
-export function ServiceCard({
-  service,
-  showLearnMore = false,
-}: {
-  service: Service
-  showLearnMore?: boolean
-}) {
+export function ServiceCard({ service }: { service: Service; showLearnMore?: boolean }) {
   const { toggleWishlist, wishlistIds, openService, openQr } = useConcierge()
   const saved = wishlistIds.includes(service.id)
   const brand = brands[service.brand]
@@ -17,74 +11,53 @@ export function ServiceCard({
   const actionUrl = bookingActionUrl(service)
 
   return (
-    <article className="flex h-full flex-col border border-nude/80 bg-white">
-      <button type="button" onClick={() => openService(service.id)} className="text-left">
-        {service.photo ? (
+    <article
+      className={`grid gap-4 border-t border-blush py-6 md:gap-6 ${
+        service.photo ? 'md:grid-cols-[180px_1fr]' : ''
+      }`}
+    >
+      {service.photo && (
+        <button type="button" onClick={() => openService(service.id)} className="text-left">
           <div className="photo-frame">
             <img src={service.photo} alt={service.name} />
           </div>
-        ) : (
-          <div className="flex min-h-[140px] items-end bg-ivory px-4 py-5">
-            <p className="font-serif text-2xl leading-tight text-charcoal">{service.name}</p>
-          </div>
-        )}
-      </button>
-      <div className="flex flex-1 flex-col gap-3 p-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <span
-            className={`px-2 py-1 font-nav text-[10px] uppercase tracking-[0.16em] ${
-              service.brand === 'mod' ? 'bg-nude text-charcoal' : 'bg-mint text-ink'
-            }`}
-          >
-            {brand.shortName}
-          </span>
-          {service.specialPrice && (
-            <span className="bg-gold px-2 py-1 font-nav text-[10px] uppercase tracking-[0.16em] text-cream">
-              Dec Special
-            </span>
-          )}
-        </div>
-        <button type="button" onClick={() => openService(service.id)} className="text-left">
-          <h3 className="font-nav text-lg uppercase tracking-[0.08em] text-charcoal">{service.name}</h3>
         </button>
-        <p className="font-nav text-base text-gold">
+      )}
+      <div>
+        <p className="eyebrow">{brand.shortName}</p>
+        <button type="button" onClick={() => openService(service.id)} className="mt-1 text-left">
+          <h3 className="brand-display text-[1.55rem] leading-tight">{service.name}</h3>
+        </button>
+        <p className="mt-2 font-body text-base">
           {price}
           {service.specialPrice && (
             <span className="ml-2 text-sm text-charcoal/50 line-through">{service.price}</span>
           )}
-        </p>
-        <p className="flex-1 font-body text-sm leading-relaxed text-charcoal/85">{service.description}</p>
-        <div className="grid gap-2">
-          {showLearnMore && (
-            <button
-              type="button"
-              onClick={() => openService(service.id)}
-              className="tap border border-tan font-nav text-xs uppercase tracking-[0.14em]"
-            >
-              Learn More
-            </button>
+          {service.specialPrice && (
+            <span className="ml-2 font-nav text-[11px] uppercase tracking-[0.14em] text-taupe">
+              December special
+            </span>
           )}
-          <button
-            type="button"
-            onClick={() => toggleWishlist(service.id)}
-            className="tap border border-charcoal font-nav text-xs uppercase tracking-[0.14em]"
-          >
-            {saved ? 'Saved to Beauty Day' : 'Add to My Beauty Day'}
-          </button>
-          <a
-            href={actionUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="tap flex items-center justify-center bg-charcoal font-nav text-xs uppercase tracking-[0.14em] text-cream"
-          >
+        </p>
+        <p className="mt-2 max-w-2xl font-body text-sm leading-relaxed text-charcoal/85">
+          {service.description}
+        </p>
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <a href={actionUrl} target="_blank" rel="noreferrer" className="btn-book">
             {bookingActionLabel(service)}
           </a>
+          <button type="button" onClick={() => openService(service.id)} className="text-link">
+            View service
+          </button>
+          <button type="button" onClick={() => toggleWishlist(service.id)} className="text-link">
+            {saved ? 'Saved to Beauty Day' : 'Add to Beauty Day'}
+          </button>
           <button
             type="button"
             onClick={() => openQr(bookingActionLabel(service), actionUrl)}
-            className="tap border border-sage font-nav text-xs uppercase tracking-[0.14em] text-teal"
+            className="text-link"
           >
-            Scan QR on Phone
+            Scan QR
           </button>
         </div>
       </div>

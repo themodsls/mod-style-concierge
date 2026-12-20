@@ -1,5 +1,7 @@
+import { useState } from 'react'
+import { brands } from '../data/brands'
 import { useConcierge } from '../context/ConciergeContext'
-import { assetUrl } from '../lib/assets'
+import { isKioskMode } from '../lib/kiosk'
 
 export function ConciergeBar() {
   const {
@@ -14,90 +16,163 @@ export function ConciergeBar() {
     openBeautyDay,
     goTo,
   } = useConcierge()
-
+  const kiosk = isKioskMode()
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [bookOpen, setBookOpen] = useState(false)
   const canGoBack = screen !== 'welcome' && (history.length > 0 || (screen === 'quiz' && quizStep > 0))
 
+  const closePanels = () => {
+    setMenuOpen(false)
+    setBookOpen(false)
+  }
+
+  const navigate = (action: () => void) => {
+    action()
+    closePanels()
+  }
+
   return (
-    <header className="sticky top-0 z-40 border-b border-nude/70 bg-cream/95 backdrop-blur">
-      <div className="mx-auto max-w-[1280px] px-3 py-2 md:px-5">
-        <div className="flex items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={goHome}
-            className="tap flex min-w-0 items-center gap-2 text-left"
-            aria-label="Empowering Beauty home"
-          >
-            <span className="font-display text-xl leading-none text-charcoal md:text-2xl">
-              Empowering Beauty
-            </span>
-          </button>
-          <div className="flex items-center gap-3">
-            <img src={assetUrl('logos/mod-logo.svg')} alt="The MOD Medspa" className="h-5 w-auto md:h-6" />
-            <img
-              src={assetUrl('logos/style-lounge-logo-small.svg')}
-              alt="The Style Lounge Salon"
-              className="h-6 w-auto md:h-7"
-            />
-          </div>
-        </div>
-        <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
-          <button
-            type="button"
-            onClick={goHome}
-            className="tap border border-charcoal bg-charcoal px-3 font-nav text-[11px] uppercase tracking-[0.12em] text-cream"
-          >
-            Home
+    <header className="sticky top-0 z-40 border-b border-blush bg-ivory/95 text-charcoal backdrop-blur">
+      <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-4 px-4 py-3 md:px-8">
+        <button
+          type="button"
+          onClick={() => navigate(goHome)}
+          className="tap text-left font-display text-[1.35rem] leading-none md:text-[1.55rem]"
+          aria-label="Empowering Beauty home"
+        >
+          Empowering Beauty
+        </button>
+
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
+          <button type="button" onClick={() => navigate(() => goTo('mod'))} className="font-nav text-[11px] uppercase tracking-[0.16em]">
+            MOD Medspa
           </button>
           <button
             type="button"
-            onClick={goBack}
-            disabled={!canGoBack}
-            className="tap border border-tan px-3 font-nav text-[11px] uppercase tracking-[0.12em] text-charcoal disabled:opacity-40"
+            onClick={() => navigate(() => goTo('style-lounge'))}
+            className="font-nav text-[11px] uppercase tracking-[0.16em]"
           >
-            Back
+            Style Lounge
           </button>
           <button
             type="button"
-            onClick={startQuiz}
-            className="tap border border-gold bg-ivory px-3 font-nav text-[11px] uppercase tracking-[0.12em] text-charcoal"
+            onClick={() => navigate(() => goTo('instagram'))}
+            className="font-nav text-[11px] uppercase tracking-[0.16em]"
           >
-            Glow Finder
+            Instagram
           </button>
           <button
             type="button"
-            onClick={() => goTo('beauty-edit')}
-            className="tap border border-nude bg-white px-3 font-nav text-[11px] uppercase tracking-[0.12em] text-charcoal"
+            onClick={() => {
+              setBookOpen((open) => !open)
+              setMenuOpen(false)
+            }}
+            className="border-b border-charcoal pb-0.5 font-nav text-[11px] uppercase tracking-[0.16em]"
           >
-            The Beauty Edit
+            Book
           </button>
           <button
             type="button"
-            onClick={() => goTo('transformations')}
-            className="tap border border-nude bg-white px-3 font-nav text-[11px] uppercase tracking-[0.12em] text-charcoal"
+            onClick={() => {
+              setMenuOpen((open) => !open)
+              setBookOpen(false)
+            }}
+            className="font-nav text-[11px] uppercase tracking-[0.16em]"
+            aria-expanded={menuOpen}
           >
-            Results
+            Menu
+          </button>
+        </nav>
+
+        <div className="flex items-center gap-4 lg:hidden">
+          <button
+            type="button"
+            onClick={() => {
+              setBookOpen((open) => !open)
+              setMenuOpen(false)
+            }}
+            className="border-b border-charcoal pb-0.5 font-nav text-[11px] uppercase tracking-[0.16em]"
+          >
+            Book
           </button>
           <button
             type="button"
-            onClick={openBeautyDay}
-            className="tap relative border border-sage bg-mint/40 px-3 font-nav text-[11px] uppercase tracking-[0.12em] text-ink"
+            onClick={() => {
+              setMenuOpen((open) => !open)
+              setBookOpen(false)
+            }}
+            className="tap flex flex-col items-center justify-center gap-1.5"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
           >
-            My Beauty Day
-            {wishlistIds.length > 0 && (
-              <span className="absolute -right-1 -top-2 flex h-6 min-w-6 items-center justify-center bg-teal px-1 font-nav text-[11px] text-white">
-                {wishlistIds.length}
-              </span>
-            )}
-          </button>
-          <button
-            type="button"
-            onClick={resetGuest}
-            className="tap border border-peach bg-peach/30 px-3 font-nav text-[11px] uppercase tracking-[0.12em] text-ink"
-          >
-            Reset for Next Guest
+            <span className="block h-px w-5 bg-charcoal" />
+            <span className="block h-px w-5 bg-charcoal" />
           </button>
         </div>
       </div>
+
+      {bookOpen && (
+        <div className="border-t border-blush bg-ivory px-4 py-4 md:px-8">
+          <div className="mx-auto flex max-w-[1180px] flex-col gap-3 sm:flex-row">
+            <a
+              href={brands.mod.bookingUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-book"
+              onClick={closePanels}
+            >
+              Book The MOD Medspa
+            </a>
+            <a
+              href={brands['style-lounge'].bookingUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-book"
+              onClick={closePanels}
+            >
+              Book The Style Lounge
+            </a>
+          </div>
+        </div>
+      )}
+
+      {menuOpen && (
+        <div className="border-t border-blush bg-ivory px-4 py-5 md:px-8">
+          <div className="mx-auto grid max-w-[1180px] gap-1">
+            {canGoBack && (
+              <button type="button" onClick={() => navigate(goBack)} className="tap text-left font-nav text-sm uppercase tracking-[0.14em]">
+                Back
+              </button>
+            )}
+            <button type="button" onClick={() => navigate(() => goTo('mod'))} className="tap text-left font-nav text-sm uppercase tracking-[0.14em] lg:hidden">
+              MOD Medspa
+            </button>
+            <button type="button" onClick={() => navigate(() => goTo('style-lounge'))} className="tap text-left font-nav text-sm uppercase tracking-[0.14em] lg:hidden">
+              Style Lounge
+            </button>
+            <button type="button" onClick={() => navigate(() => goTo('instagram'))} className="tap text-left font-nav text-sm uppercase tracking-[0.14em] lg:hidden">
+              Instagram
+            </button>
+            <button type="button" onClick={() => navigate(startQuiz)} className="tap text-left font-nav text-sm uppercase tracking-[0.14em]">
+              Not sure where to start?
+            </button>
+            <button type="button" onClick={() => navigate(openBeautyDay)} className="tap text-left font-nav text-sm uppercase tracking-[0.14em]">
+              My Beauty Day{wishlistIds.length > 0 ? ` (${wishlistIds.length})` : ''}
+            </button>
+            <button type="button" onClick={() => navigate(() => goTo('beauty-edit'))} className="tap text-left font-nav text-sm uppercase tracking-[0.14em]">
+              The Beauty Edit
+            </button>
+            <button type="button" onClick={() => navigate(() => goTo('all'))} className="tap text-left font-nav text-sm uppercase tracking-[0.14em]">
+              All services
+            </button>
+            {kiosk && (
+              <button type="button" onClick={() => navigate(resetGuest)} className="tap text-left font-nav text-sm uppercase tracking-[0.14em]">
+                Reset for Next Guest
+              </button>
+            )}
+          </div>
+        </div>
+      )}
     </header>
   )
 }

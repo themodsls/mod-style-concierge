@@ -1,57 +1,219 @@
 import { useMemo, useState } from 'react'
-import { ServiceCard } from '../components/ServiceCard'
-import { brands } from '../data/brands'
-import { getService, services } from '../data/services'
+import { bookingActionLabel, bookingActionUrl } from '../data/serviceDetails'
+import {
+  brands,
+  modCategories,
+  serviceMatchesCategory,
+  styleLoungeCategories,
+} from '../data/brands'
+import { isListedOnline, services } from '../data/services'
 import { useConcierge } from '../context/ConciergeContext'
 import { FULL_SERVICE_MENU_TITLE } from '../lib/routes'
 import type { BrandId, Service } from '../types'
 
-const nextDoorSuggestions: Record<BrandId, string[]> = {
-  mod: ['sl-blowout', 'sl-signature-cut', 'sl-brow-arching'],
-  'style-lounge': ['mod-dermaplane', 'mod-geneo', 'mod-lash-lift'],
+const LOCATION_FILTERS: { id: BrandId | 'all'; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'mod', label: 'The MOD Medspa' },
+  { id: 'style-lounge', label: 'The Style Lounge Salon' },
+]
+
+const BRAND_ORDER: BrandId[] = ['mod', 'style-lounge']
+
+function categoriesFor(brand: BrandId) {
+  return (brand === 'mod' ? modCategories : styleLoungeCategories).filter(
+    (category) => category.id !== 'all',
+  )
 }
 
-function BrandActions({ brand }: { brand: BrandId }) {
-  const { openQr } = useConcierge()
-  const url = brands[brand].bookingUrl
-  const bookLabel =
-    brand === 'mod' ? 'Book at The MOD Medspa' : 'Book at The Style Lounge Salon'
+function listedServices(brand: BrandId) {
+  return services.filter((service) => service.brand === brand && isListedOnline(service))
+}
+
+function MenuServiceCard({ service }: { service: Service }) {
+  const { openService } = useConcierge()
+  const price = service.specialPrice ?? service.price
+  const actionUrl = bookingActionUrl(service)
+  const bookClass = service.brand === 'mod' ? 'btn-book' : 'btn-book-teal'
 
   return (
-    <div className="mt-4 flex flex-wrap items-center gap-4">
-      <a href={url} target="_blank" rel="noreferrer" className="btn-book">
-        {bookLabel}
-      </a>
-      <button type="button" onClick={() => openQr(bookLabel, url)} className="text-link">
-        Scan QR
+    <article className="flex h-full flex-col border border-blush bg-ivory px-4 py-4">
+      <button type="button" onClick={() => openService(service.id)} className="text-left">
+        <h4 className="font-display text-[1.15rem] font-bold leading-snug md:text-[1.25rem]">
+          {service.name}
+        </h4>
       </button>
+      <p className="mt-2 font-body text-base">
+        {price}
+        {service.specialPrice && (
+          <span className="ml-2 text-sm text-charcoal/50 line-through">{service.price}</span>
+        )}
+      </p>
+      {service.specialNote && (
+        <p className="mt-1 font-body text-sm text-charcoal/70">{service.specialNote}</p>
+      )}
+      <p className="mt-2 flex-1 font-body text-sm leading-relaxed text-charcoal/85">
+        {service.description}
+      </p>
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <a href={actionUrl} target="_blank" rel="noreferrer" className={bookClass}>
+          {bookingActionLabel(service)}
+        </a>
+        <button type="button" onClick={() => openService(service.id)} className="text-link">
+          Details
+        </button>
+      </div>
+    </article>
+  )
+}
+
+function CategoryJumpPills({
+  brand,
+  activeId,
+  onJump,
+}: {
+  brand: BrandId
+  activeId: string
+  onJump: (categoryId: string) => void
+}) {
+  const chips = categoriesFor(brand).filter((category) =>
+    listedServices(brand).some((service) => serviceMatchesCategory(service.category, category.id)),
+  )
+
+  return (
+    <div
+      className="mt-4 flex flex-wrap gap-2"
+      aria-label={`${brands[brand].name} service types`}
+    >
+      {chips.map((chip) => {
+        const selected = activeId === chip.id
+        return (
+          <button
+            key={chip.id}
+            type="button"
+            onClick={() => onJump(chip.id)}
+            className={`tap border px-3 py-2 font-nav text-[11px] uppercase tracking-[0.12em] ${
+              selected
+                ? 'border-charcoal bg-charcoal text-ivory'
+                : 'border-blush bg-ivory text-charcoal'
+            }`}
+          >
+            {chip.label}
+          </button>
+        )
+      })}
     </div>
   )
 }
 
+function BrandMenu({
+  brand,
+  activeType,
+  onTypeChange,
+}: {
+  brand: BrandId
+  activeType: string
+  onTypeChange: (categoryId: string) => void
+}) {
+  const grouped = useMemo(() => {
+    const brandServices = listedServices(brand)
+    return categoriesFor(brand)
+      .map((category) => ({
+        ...category,
+        items: brandServices.filter((service) =>
+          serviceMatchesCategory(service.category, category.id),
+        ),
+      }))
+      .filter((category) => category.items.length > 0)
+  }, [brand])
+
+  const visibleGroups =
+    activeType === 'all'
+      ? grouped
+      : grouped.filter((category) => category.id === activeType)
+
+  const bookLabel =
+    brand === 'mod' ? 'Book at The MOD Medspa' : 'Book at The Style Lounge Salon'
+  const bookClass = brand === 'mod' ? 'btn-book' : 'btn-book-teal'
+  const headingTone = brand === 'mod' ? 'border-brick bg-linen' : 'border-walnut bg-terrazzo'
+
+  const jumpTo = (categoryId: string) => {
+    onTypeChange(categoryId)
+    window.requestAnimationFrame(() => {
+      document.getElementById(`menu-${brand}-${categoryId}`)?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      })
+    })
+  }
+
+  return (
+    <section className="mt-10 first:mt-0">
+      <div className={`border-l-4 px-4 py-5 md:px-6 ${headingTone}`}>
+        <p className="eyebrow">
+          {brand === 'mod' ? 'Skin, laser, and wellness' : 'Hair, color, and texture'}
+        </p>
+        <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
+          <h2 className="font-display text-[1.7rem] font-bold leading-tight md:text-[2rem]">
+            {brands[brand].name}
+          </h2>
+          <a
+            href={brands[brand].bookingUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={bookClass}
+          >
+            {bookLabel}
+          </a>
+        </div>
+        <CategoryJumpPills brand={brand} activeId={activeType} onJump={jumpTo} />
+        {activeType !== 'all' && (
+          <button
+            type="button"
+            onClick={() => onTypeChange('all')}
+            className="text-link mt-3"
+          >
+            Show all {brands[brand].shortName} types
+          </button>
+        )}
+      </div>
+
+      <div className="mt-6 space-y-6">
+        {visibleGroups.map((category) => (
+          <section
+            key={category.id}
+            id={`menu-${brand}-${category.id}`}
+            className="scroll-mt-28 border border-blush bg-plaster px-4 py-5 md:px-6 md:py-6"
+          >
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <h3 className="font-display text-[1.45rem] font-bold leading-tight md:text-[1.7rem]">
+                {category.label}
+              </h3>
+              <p className="font-nav text-[11px] uppercase tracking-[0.14em] text-taupe">
+                {category.items.length} {category.items.length === 1 ? 'service' : 'services'}
+              </p>
+            </div>
+            <div className="mt-5 grid gap-4 md:grid-cols-2">
+              {category.items.map((service) => (
+                <MenuServiceCard key={service.id} service={service} />
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </section>
+  )
+}
+
 export function FullServiceMenuScreen() {
-  const { wishlistIds, toggleWishlist, openService, clearWishlist, goTo } = useConcierge()
+  const { goTo } = useConcierge()
   const [brandFilter, setBrandFilter] = useState<BrandId | 'all'>('all')
+  const [typeFilters, setTypeFilters] = useState<Record<BrandId, string>>({
+    mod: 'all',
+    'style-lounge': 'all',
+  })
 
-  const selected = wishlistIds
-    .map((id) => getService(id))
-    .filter((service): service is Service => Boolean(service))
-
-  const selectedBrands = new Set(selected.map((service) => service.brand))
-  const onlyBrand =
-    selectedBrands.size === 1 ? ([...selectedBrands][0] as BrandId) : null
-
-  const suggestions = useMemo(() => {
-    if (!onlyBrand) return []
-    const otherBrand: BrandId = onlyBrand === 'mod' ? 'style-lounge' : 'mod'
-    return nextDoorSuggestions[onlyBrand]
-      .map((id) => getService(id))
-      .filter((service): service is Service => Boolean(service) && service.brand === otherBrand)
-      .filter((service) => !wishlistIds.includes(service.id))
-  }, [onlyBrand, wishlistIds])
-
-  const browse = services.filter((service) =>
-    brandFilter === 'all' ? true : service.brand === brandFilter,
+  const visibleBrands = BRAND_ORDER.filter((brand) =>
+    brandFilter === 'all' ? true : brand === brandFilter,
   )
 
   return (
@@ -68,8 +230,8 @@ export function FullServiceMenuScreen() {
             Every chair, one list. No scavenger hunt required.
           </p>
           <p className="mt-4 max-w-3xl font-body leading-relaxed text-ivory/90">
-            Filter The MOD Medspa and The Style Lounge Salon, save the services that catch your eye,
-            then book each stop from one place. Hair, skin, or both — downtown Austin can hold the
+            Browse every service across The MOD Medspa and The Style Lounge Salon by service type,
+            then book straight from the menu. Hair, skin, or both — downtown Austin can hold the
             whole plot.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-4">
@@ -92,141 +254,48 @@ export function FullServiceMenuScreen() {
       </section>
 
       <div className="mx-auto max-w-[1180px] px-5 py-10 md:px-8">
-        <section>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-display text-[1.7rem] font-bold">Your saved services</h2>
-            {selected.length > 0 && (
-              <button type="button" onClick={clearWishlist} className="text-link">
-                Clear
-              </button>
-            )}
-          </div>
-
-          {selected.length === 0 ? (
-            <p className="mt-4 font-body text-charcoal/80">
-              Nothing saved yet. Browse both studios, tap Save, and we will keep the list tidy.
-            </p>
-          ) : (
-            <div className="mt-6 space-y-8">
-              {(['mod', 'style-lounge'] as BrandId[]).map((brand) => {
-                const list = selected.filter((service) => service.brand === brand)
-                if (list.length === 0) return null
-                return (
-                  <div key={brand}>
-                    <h3 className="font-nav text-sm uppercase tracking-[0.16em]">
-                      {brands[brand].name}
-                    </h3>
-                    <ul className="mt-3">
-                      {list.map((service) => (
-                        <li key={service.id} className="flex gap-3 border-t border-blush py-3">
-                          <button type="button" onClick={() => openService(service.id)}>
-                            {service.photo ? (
-                              <img
-                                src={service.photo}
-                                alt=""
-                                className="h-16 w-20 object-cover"
-                              />
-                            ) : (
-                              <div className="flex h-16 w-20 items-center justify-center bg-white font-serif">
-                                {service.name.slice(0, 1)}
-                              </div>
-                            )}
-                          </button>
-                          <div className="min-w-0 flex-1">
-                            <p className="eyebrow">{brands[brand].shortName}</p>
-                            <button
-                              type="button"
-                              onClick={() => openService(service.id)}
-                              className="mt-1 block text-left"
-                            >
-                              <p className="font-nav text-sm uppercase tracking-[0.08em]">
-                                {service.name}
-                              </p>
-                              <p className="font-body text-sm">
-                                {service.specialPrice ?? service.price}
-                              </p>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => toggleWishlist(service.id)}
-                              className="mt-1 font-nav text-[11px] uppercase tracking-[0.12em] text-taupe"
-                            >
-                              Remove
-                            </button>
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                    <BrandActions brand={brand} />
-                  </div>
-                )
-              })}
-            </div>
-          )}
-
-          {suggestions.length > 0 && (
-            <div className="mt-8 border-t border-blush pt-6">
-              <p className="eyebrow">Complete Your Experience Next Door</p>
-              <p className="mt-2 font-body text-sm">
-                You have services from one studio. Add a complementary visit next door.
-              </p>
-              <div className="mt-4">
-                {suggestions.map((service) => (
-                  <div
-                    key={service.id}
-                    className="flex items-center justify-between gap-3 border-t border-blush py-3"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => openService(service.id)}
-                      className="text-left"
-                    >
-                      <p className="font-nav text-sm uppercase tracking-[0.08em]">{service.name}</p>
-                      <p className="font-body text-xs">{service.specialPrice ?? service.price}</p>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => toggleWishlist(service.id)}
-                      className="text-link"
-                    >
-                      Save
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </section>
-
-        <section className="mt-12">
-          <h2 className="font-display text-[1.7rem] font-bold">Browse both studios</h2>
-          <p className="mt-2 max-w-2xl font-body text-sm leading-relaxed text-charcoal/80">
-            Filter by studio, open a service, or book straight from the menu.
-          </p>
-          <div className="mt-4 flex gap-5 overflow-x-auto pb-2">
-            {[
-              { id: 'all', label: 'All' },
-              { id: 'mod', label: 'MOD Medspa' },
-              { id: 'style-lounge', label: 'Style Lounge' },
-            ].map((pill) => (
+        <div
+          className="flex flex-wrap gap-x-5 gap-y-1 border-b border-blush pb-3"
+          role="tablist"
+          aria-label="Filter services by location"
+        >
+          {LOCATION_FILTERS.map((tab) => {
+            const selected = brandFilter === tab.id
+            return (
               <button
-                key={pill.id}
+                key={tab.id}
                 type="button"
-                onClick={() => setBrandFilter(pill.id as BrandId | 'all')}
+                role="tab"
+                aria-selected={selected}
+                onClick={() => {
+                  setBrandFilter(tab.id)
+                  setTypeFilters({ mod: 'all', 'style-lounge': 'all' })
+                }}
                 className={`tap shrink-0 font-nav text-[11px] uppercase tracking-[0.14em] ${
-                  brandFilter === pill.id ? 'border-b border-charcoal' : 'text-taupe'
+                  selected ? 'border-b-2 border-charcoal text-charcoal' : 'text-taupe'
                 }`}
               >
-                {pill.label}
+                {tab.label}
               </button>
-            ))}
-          </div>
-          <div className="mt-2">
-            {browse.map((service) => (
-              <ServiceCard key={service.id} service={service} />
-            ))}
-          </div>
-        </section>
+            )
+          })}
+        </div>
+
+        <div className="mt-8">
+          {visibleBrands.map((brand) => (
+            <BrandMenu
+              key={brand}
+              brand={brand}
+              activeType={typeFilters[brand]}
+              onTypeChange={(categoryId) =>
+                setTypeFilters((current) => ({
+                  ...current,
+                  [brand]: current[brand] === categoryId ? 'all' : categoryId,
+                }))
+              }
+            />
+          ))}
+        </div>
       </div>
     </div>
   )

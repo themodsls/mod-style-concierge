@@ -1,4 +1,5 @@
 import { assetUrl } from '../lib/assets'
+import { PHOREST_GENERAL } from './phorestLinks'
 import type { BrandId } from '../types'
 
 export const ADDRESS = '417 North Main Street, Austin, MN'
@@ -21,7 +22,7 @@ export const brands = {
     phone: '(507) 509-9065',
     email: 'hello@themodmedspa.com',
     website: 'https://themodmedspa.com/',
-    bookingUrl: 'https://phorest.com/book/salons/themodmedspa',
+    bookingUrl: PHOREST_GENERAL.mod,
     giftCardUrl: 'https://gift-cards.phorest.com/salons/themodmedspa',
     instagram: 'https://www.instagram.com/themodmedspa/',
     hours: SHARED_HOURS,
@@ -35,7 +36,7 @@ export const brands = {
     phone: '(507) 437-9333',
     email: 'stylelounge.bridal@gmail.com',
     website: 'https://thestyleloungesalon.com/',
-    bookingUrl: 'https://www.phorest.com/salon/thestyleloungesalon1',
+    bookingUrl: PHOREST_GENERAL['style-lounge'],
     giftCardUrl: 'https://gift-cards.phorest.com/salons/thestyleloungesalon1',
     instagram: 'https://www.instagram.com/styleloungesalon/',
     hours: SHARED_HOURS,
@@ -64,20 +65,32 @@ export function bookingUrlFor(brand: BrandId) {
 export const modCategories: { id: string; label: string }[] = [
   { id: 'all', label: 'All MOD' },
   { id: 'injectables', label: 'Injectables' },
-  { id: 'facials', label: 'Facials & Skin Renewal' },
-  { id: 'laser', label: 'Laser & Light' },
-  { id: 'brows-lashes', label: 'Brows & Lashes' },
-  { id: 'waxing', label: 'Waxing' },
-  { id: 'wellness', label: 'Wellness' },
+  { id: 'facials', label: 'Facials & Peels' },
+  { id: 'microneedling', label: 'Microneedling' },
+  { id: 'laser', label: 'BBL Laser' },
+  { id: 'brows-waxing', label: 'Brows & Waxing' },
+  { id: 'consultations', label: 'Weight Loss & Consultations' },
   { id: 'memberships', label: 'Memberships & Specials' },
 ]
 
 export const styleLoungeCategories: { id: string; label: string }[] = [
   { id: 'all', label: 'All Style Lounge' },
   { id: 'haircuts', label: 'Haircuts & Styling' },
-  { id: 'color', label: 'Color & Blonding' },
+  { id: 'color', label: 'Color & Dimensional Color' },
   { id: 'extensions', label: 'Extensions & Toppers' },
   { id: 'treatments', label: 'Treatments' },
-  { id: 'bridal', label: 'Bridal & Events' },
-  { id: 'brows-waxing', label: 'Brows & Waxing' },
+  { id: 'texture', label: 'Texture' },
+  { id: 'brows-waxing', label: 'Waxing' },
+  { id: 'consultations', label: 'Consultations' },
 ]
+
+export function serviceMatchesCategory(serviceCategory: string, filterId: string) {
+  if (filterId === 'all') return true
+  if (filterId === 'brows-waxing') {
+    return serviceCategory === 'brows-waxing' || serviceCategory === 'brows-lashes' || serviceCategory === 'waxing'
+  }
+  if (filterId === 'consultations') {
+    return serviceCategory === 'consultations' || serviceCategory === 'wellness'
+  }
+  return serviceCategory === filterId
+}

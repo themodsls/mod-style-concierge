@@ -1,3 +1,5 @@
+import { PHOREST_SERVICE } from './phorestLinks'
+
 export interface TreatmentPlan {
   id: string
   badge: string
@@ -8,6 +10,7 @@ export interface TreatmentPlan {
   includes: string[]
   badgeClass: string
   headerClass: string
+  bookingUrl: string
 }
 
 export const TREATMENT_PLANS_TITLE = "I'm ready for a total transformation"
@@ -27,6 +30,7 @@ export const treatmentPlans: TreatmentPlan[] = [
     ],
     badgeClass: 'bg-walnut text-ivory',
     headerClass: 'bg-stone text-charcoal',
+    bookingUrl: PHOREST_SERVICE.modConsult,
   },
   {
     id: 'mod-renew',
@@ -43,6 +47,7 @@ export const treatmentPlans: TreatmentPlan[] = [
     ],
     badgeClass: 'bg-ivory text-sagedeep',
     headerClass: 'bg-sagedeep text-white',
+    bookingUrl: PHOREST_SERVICE.modInjectableConsult,
   },
   {
     id: 'mod-transform',
@@ -59,5 +64,6 @@ export const treatmentPlans: TreatmentPlan[] = [
     ],
     badgeClass: 'bg-brass text-walnut',
     headerClass: 'bg-walnut text-white',
+    bookingUrl: PHOREST_SERVICE.modInjectableConsult,
   },
 ]

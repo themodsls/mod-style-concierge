@@ -42,8 +42,8 @@ export const medspaProductLines: ProductLine[] = [
     focus: 'Medical-grade clinical skincare',
     description:
       'SkinBetter Science is medical-grade clinical skincare for guests who want a regimen with a professional point of view. Your provider can help you choose a routine that fits your skin, your schedule, and the treatments you already love.',
-    photo: assetUrl('photos/mod-skincare.jpg'),
-    photoAlt: 'Clinical skincare at The MOD Medspa',
+    photo: assetUrl('photos/reception.jpg'),
+    photoAlt: 'Reception and skincare display at The MOD Medspa',
   },
   {
     id: 'face-reality',
@@ -62,7 +62,7 @@ export const medspaProductLines: ProductLine[] = [
     focus: 'Results-driven medical-grade skincare',
     description:
       'Jan Marini is results-driven medical-grade skincare, also featured in our MOD Treatment Plans. Ask a provider how it can sit beside in-office care without turning your bathroom into a chemistry lab.',
-    photo: assetUrl('photos/reception.jpg'),
-    photoAlt: 'Reception shelves with professional skincare',
+    photo: assetUrl('photos/mod-skincare.jpg'),
+    photoAlt: 'Jan Marini C-ESTA Face Serum and Skin Zyme bottles',
   },
 ]

@@ -46,6 +46,14 @@ export const brands = {
   },
 }
 
+export const CHERRY_FINANCING = {
+  mod: 'https://pay.withcherry.com/glowmedspaaustin?utm_source=finder-revamp&m=3091',
+  'style-lounge': 'https://pay.withcherry.com/thestyleloungesalon?utm_source=finder-revamp&m=3820',
+} as const
+
+export const CHERRY_COMPLIANCE =
+  'Payment options through Cherry Technologies, Inc. are subject to eligibility and approval.'
+
 export const WEIGHT_LOSS_URL = 'https://weightloss.themodmedspa.com/'
 export const MATCHMAKING_URL = 'https://app.joinmya.com/styleloungesalon'
 

@@ -1,3 +1,4 @@
+import { CherryFinancingBand } from '../components/CherryFinancing'
 import { StartGuideBand } from '../components/StartGuideBand'
 import { ADDRESS } from '../data/brands'
 import { bridalCrossPromo, DECEMBER_SPECIALS_THROUGH, decemberSpecials } from '../data/specials'
@@ -168,6 +169,8 @@ export function WelcomeScreen() {
           </div>
         </div>
       </section>
+
+      <CherryFinancingBand />
 
       <section className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16">
         <p className="eyebrow">Ways to explore</p>

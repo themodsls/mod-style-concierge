@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { ServiceCard } from '../components/ServiceCard'
+import { CherryFinancingNote } from '../components/CherryFinancing'
 import { StartGuideBand } from '../components/StartGuideBand'
 import { useConcierge } from '../context/ConciergeContext'
 import { brands, modCategories, styleLoungeCategories } from '../data/brands'
@@ -185,6 +186,8 @@ export function DirectoryScreen({
       )}
 
       {(isMod || isSalon) && <StartGuideBand tone={isSalon ? 'salon' : 'mod'} />}
+      {isMod && <CherryFinancingNote brand="mod" />}
+      {isSalon && <CherryFinancingNote brand="style-lounge" />}
 
       {brand === 'all' && (
         <section className="mx-auto max-w-[1180px] px-5 py-10 md:px-8">

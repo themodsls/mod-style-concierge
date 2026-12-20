@@ -1,0 +1,200 @@
+import type { QuizQuestion } from '../types'
+
+export const quizQuestions: QuizQuestion[] = [
+  {
+    id: 'moment',
+    prompt: 'What kind of moment are you in the mood for today?',
+    options: [
+      {
+        id: 'instant-glow',
+        label: 'Instant Glow',
+        hint: 'Fresh, luminous, event-ready skin',
+        photo: '/photos/mod-dermaplane.jpg',
+        icon: '✦',
+      },
+      {
+        id: 'hair-refresh',
+        label: 'Hair Refresh',
+        hint: 'A cut, color, or polished finish',
+        photo: '/photos/sl-cut.jpg',
+        icon: '✂',
+      },
+      {
+        id: 'self-care',
+        label: 'Full Self-Care Day',
+        hint: 'Skin, hair, and a slower pace',
+        photo: '/photos/mod-geneo.jpg',
+        icon: '❀',
+      },
+      {
+        id: 'event-prep',
+        label: 'Big Event Prep',
+        hint: 'Bridal, photos, or a celebration',
+        photo: '/photos/sl-bridal.jpg',
+        icon: '♡',
+      },
+    ],
+  },
+  {
+    id: 'skin',
+    prompt: 'Which skin vibe excites you most?',
+    options: [
+      {
+        id: 'glass-skin',
+        label: 'Glass-Skin Radiance',
+        hint: 'Smooth, lit-from-within glow',
+        photo: '/photos/mod-geneo.jpg',
+        icon: '✧',
+      },
+      {
+        id: 'smooth-expression',
+        label: 'Smooth & Refreshed Expression',
+        hint: 'Soft, rested-looking features',
+        photo: '/photos/mod-tox-vials.jpg',
+        icon: '◇',
+      },
+      {
+        id: 'even-tone',
+        label: 'Even Tone & Brightening',
+        hint: 'Clearer, more even-looking skin',
+        photo: '/photos/mod-vipeel.jpg',
+        icon: '☀',
+      },
+      {
+        id: 'calm-hydrated',
+        label: 'Calm & Hydrated',
+        hint: 'Comfortable, nourished skin',
+        photo: '/photos/mod-skincare.jpg',
+        icon: '☁',
+      },
+    ],
+  },
+  {
+    id: 'hair',
+    prompt: "What's your dream hair goal right now?",
+    options: [
+      {
+        id: 'dimensional-color',
+        label: 'Dimensional Color & Shine',
+        hint: 'Highlights, blonding, or rich tone',
+        photo: '/photos/sl-color.jpg',
+        icon: '◈',
+      },
+      {
+        id: 'fuller-longer',
+        label: 'Fuller, Longer Hair or Seamless Coverage',
+        hint: 'Length, volume, or natural-looking coverage',
+        photo: '/photos/sl-extensions-result.jpg',
+        icon: '❋',
+      },
+      {
+        id: 'cut-blowout',
+        label: 'Effortless Cut & Blowout',
+        hint: 'Shape, movement, and polish',
+        photo: '/photos/sl-blowout.jpg',
+        icon: '✺',
+      },
+      {
+        id: 'bridal-styling',
+        label: 'Bridal or Event Styling',
+        hint: 'Hair and makeup for the big day',
+        photo: '/photos/sl-bridal.jpg',
+        icon: '♕',
+      },
+    ],
+  },
+  {
+    id: 'wellness',
+    prompt: 'Are you curious about wellness or low-maintenance daily beauty?',
+    options: [
+      {
+        id: 'energized-wellness',
+        label: 'Energized Wellness Support',
+        hint: 'Explore MOD Medical Weight Loss',
+        icon: '◎',
+      },
+      {
+        id: 'brows-lashes',
+        label: 'Wake-Up-Ready Brows & Lashes',
+        hint: 'Soft definition with less daily makeup',
+        photo: '/photos/mod-lashlift.jpg',
+        icon: '◉',
+      },
+      {
+        id: 'monthly-glow',
+        label: 'Monthly Glow Routine',
+        hint: 'A membership rhythm for ongoing care',
+        photo: '/photos/mod-skincare.jpg',
+        icon: '☾',
+      },
+      {
+        id: 'browsing',
+        label: 'Just Browsing for Fun',
+        hint: 'A relaxed look around both studios',
+        photo: '/photos/sl-style.jpg',
+        icon: '☺',
+      },
+    ],
+  },
+  {
+    id: 'time',
+    prompt: 'How much time or downtime fits your schedule?',
+    options: [
+      {
+        id: 'quick',
+        label: 'Quick Refresh, Zero Downtime',
+        hint: 'In, glowing, and on with your day',
+        photo: '/photos/mod-dermaplane.jpg',
+        icon: '⚡',
+      },
+      {
+        id: 'sixty',
+        label: 'Relaxing 60-Min Escape',
+        hint: 'A full appointment to unwind',
+        photo: '/photos/sl-shampoo.jpg',
+        icon: '⌛',
+      },
+      {
+        id: 'high-impact',
+        label: 'High-Impact Renewal',
+        hint: 'A more transformative visit',
+        photo: '/photos/mod-skinpen.jpg',
+        icon: '★',
+      },
+      {
+        id: 'expert-chat',
+        label: 'Just Want an Expert Chat First',
+        hint: 'Start with a consultation',
+        photo: '/photos/mod-injectors.jpg',
+        icon: '✎',
+      },
+    ],
+  },
+  {
+    id: 'perk',
+    prompt: 'Which sister-brand perk sounds most fun to unlock?',
+    options: [
+      {
+        id: 'mod-treat',
+        label: 'MOD Medspa Treat',
+        hint: 'Skin, glow, or injectable-inspired perks',
+        photo: '/photos/mod-injectors.jpg',
+        icon: 'M',
+      },
+      {
+        id: 'sl-treat',
+        label: 'Style Lounge Treat',
+        hint: 'Hair, brows, or salon finishing perks',
+        photo: '/photos/sl-color.jpg',
+        icon: 'S',
+      },
+      {
+        id: 'surprise',
+        label: 'Surprise Me!',
+        hint: 'A little of both studios',
+        photo: '/photos/sl-style.jpg',
+        icon: '✦',
+      },
+    ],
+  },
+]

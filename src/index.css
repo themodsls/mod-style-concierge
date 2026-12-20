@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Hiraling";
+  src: url("/fonts/Hiraling.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bon Vivant";
+  src: url("/fonts/BonVivant.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bon Vivant Serif";
+  src: url("/fonts/BonVivantSerif.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Josefin Sans";
+  src: url("/fonts/JosefinSans-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Josefin Sans Light";
+  src: url("/fonts/JosefinSans-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Josefin Sans";
+  src: url("/fonts/JosefinSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Josefin Sans";
+  src: url("/fonts/JosefinSans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Josefin Sans SemiBold";
+  src: url("/fonts/JosefinSans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Josefin Sans";
+  src: url("/fonts/JosefinSans-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("/fonts/OpenSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("/fonts/OpenSans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Open Sans SemiBold";
+  src: url("/fonts/OpenSans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --color-cream: #fcf8f5;
+  --color-ivory: #f8f2e7;
+  --color-nude: #ddc0af;
+  --color-charcoal: #373938;
+  --color-tan: #cea48b;
+  --color-gold: #bc8c44;
+  --color-blush: #f0ddce;
+  --color-mint: #b3d9d2;
+  --color-sage: #83b7ad;
+  --color-teal: #00737a;
+  --color-peach: #fca37d;
+  --color-ink: #1d1d1d;
+  --font-display: "Hiraling", "Bon Vivant Serif", serif;
+  --font-serif: "Bon Vivant Serif", "Bon Vivant", serif;
+  --font-sans: "Josefin Sans", "Open Sans", sans-serif;
+  --font-body: "Open Sans", sans-serif;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #fcf8f5;
+  color: #373938;
+  font-family: "Open Sans", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.font-bon {
+  font-family: "Bon Vivant", "Bon Vivant Serif", serif;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+.font-display {
+  font-family: "Hiraling", "Bon Vivant Serif", serif;
+}
+
+.font-serif {
+  font-family: "Bon Vivant Serif", "Bon Vivant", serif;
+}
+
+.font-nav {
+  font-family: "Josefin Sans", sans-serif;
+}
+
+.kiosk-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+.photo-frame {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #f8f2e7;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.tap {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+.wheel-spin {
+  transition: transform 4.5s cubic-bezier(0.12, 0.7, 0.12, 1);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.35s ease both;
+}

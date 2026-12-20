@@ -1,0 +1,77 @@
+import type { BrandId } from '../types'
+
+export const ADDRESS = '417 North Main Street, Austin, MN'
+export const ADDRESS_FULL = '417 North Main Street, Austin, MN 55912'
+
+export const brands = {
+  mod: {
+    id: 'mod' as const,
+    name: 'The MOD Medspa',
+    shortName: 'MOD Medspa',
+    phone: '(507) 509-9065',
+    email: 'hello@themodmedspa.com',
+    website: 'https://themodmedspa.com/',
+    bookingUrl: 'https://phorest.com/book/salons/themodmedspa',
+    giftCardUrl: 'https://gift-cards.phorest.com/salons/themodmedspa',
+    instagram: 'https://www.instagram.com/themodmedspa/',
+    hours: [
+      'Mon 9AM–7PM',
+      'Tue 9AM–7PM',
+      'Wed By Appointment Only',
+      'Thu 9AM–7PM',
+      'Fri 9AM–7PM',
+      'Sat By Appointment Only',
+      'Sun Closed',
+    ],
+    logo: '/logos/mod-logo.svg',
+    logoFooter: '/logos/mod-logo-footer.svg',
+  },
+  'style-lounge': {
+    id: 'style-lounge' as const,
+    name: 'The Style Lounge Salon',
+    shortName: 'Style Lounge',
+    phone: '(507) 437-9333',
+    email: 'stylelounge.bridal@gmail.com',
+    website: 'https://thestyleloungesalon.com/',
+    bookingUrl: 'https://www.phorest.com/salon/thestyleloungesalon1',
+    giftCardUrl: 'https://gift-cards.phorest.com/salons/thestyleloungesalon1',
+    instagram: 'https://www.instagram.com/styleloungesalon/',
+    hours: [
+      'Mon–Thu 9:00 AM–9:00 PM',
+      'Fri 9:00 AM–7:00 PM',
+      'Sat 8:00 AM–2:00 PM',
+      'Sun Closed',
+    ],
+    logoFull: '/logos/style-lounge-logo-full.svg',
+    logoSmall: '/logos/style-lounge-logo-small.svg',
+    logoOnLight: '/logos/style-lounge-logo-on-mod-site.png',
+  },
+}
+
+export const WEIGHT_LOSS_URL = 'https://weightloss.themodmedspa.com/'
+export const MATCHMAKING_URL = 'https://app.joinmya.com/styleloungesalon'
+
+export function bookingUrlFor(brand: BrandId) {
+  return brands[brand].bookingUrl
+}
+
+export const modCategories: { id: string; label: string }[] = [
+  { id: 'all', label: 'All MOD' },
+  { id: 'injectables', label: 'Injectables' },
+  { id: 'facials', label: 'Facials & Skin Renewal' },
+  { id: 'laser', label: 'Laser & Light' },
+  { id: 'brows-lashes', label: 'Brows & Lashes' },
+  { id: 'waxing', label: 'Waxing' },
+  { id: 'wellness', label: 'Wellness' },
+  { id: 'memberships', label: 'Memberships & Specials' },
+]
+
+export const styleLoungeCategories: { id: string; label: string }[] = [
+  { id: 'all', label: 'All Style Lounge' },
+  { id: 'haircuts', label: 'Haircuts & Styling' },
+  { id: 'color', label: 'Color & Blonding' },
+  { id: 'extensions', label: 'Extensions & Toppers' },
+  { id: 'treatments', label: 'Treatments' },
+  { id: 'bridal', label: 'Bridal & Events' },
+  { id: 'brows-waxing', label: 'Brows & Waxing' },
+]

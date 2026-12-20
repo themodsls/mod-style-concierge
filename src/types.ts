@@ -1,0 +1,76 @@
+export type BrandId = 'mod' | 'style-lounge'
+
+export type ScreenId =
+  | 'welcome'
+  | 'mod'
+  | 'style-lounge'
+  | 'all'
+  | 'quiz'
+  | 'results'
+
+export type ModCategory =
+  | 'injectables'
+  | 'facials'
+  | 'laser'
+  | 'brows-lashes'
+  | 'waxing'
+  | 'wellness'
+  | 'memberships'
+
+export type StyleLoungeCategory =
+  | 'haircuts'
+  | 'color'
+  | 'extensions'
+  | 'treatments'
+  | 'bridal'
+  | 'brows-waxing'
+
+export type ServiceCategory = ModCategory | StyleLoungeCategory
+
+export interface Service {
+  id: string
+  brand: BrandId
+  category: ServiceCategory
+  name: string
+  price: string
+  description: string
+  details?: string
+  photo?: string
+  bookingUrl: string
+  infoUrl?: string
+  specialPrice?: string
+  specialNote?: string
+  tags: string[]
+}
+
+export interface QuizOption {
+  id: string
+  label: string
+  hint: string
+  photo?: string
+  icon: string
+}
+
+export interface QuizQuestion {
+  id: string
+  prompt: string
+  options: QuizOption[]
+}
+
+export type QuizAnswers = Record<string, string>
+
+export interface SpinPerk {
+  id: string
+  brand: BrandId
+  title: string
+  detail: string
+}
+
+export interface SpecialOffer {
+  id: string
+  brand: BrandId
+  title: string
+  price: string
+  note: string
+  photo?: string
+}

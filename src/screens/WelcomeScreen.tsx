@@ -18,24 +18,20 @@ export function WelcomeScreen() {
       </section>
 
       <section className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
-          <div className="max-w-3xl">
-            <p className="eyebrow">417 North Main Street, Austin, MN</p>
-            <h1 className="mt-3 font-display text-[1.85rem] leading-[1.15] text-charcoal sm:text-[2.2rem] md:text-[2.65rem] lg:text-[2.9rem]">
-              Welcome to The Style Lounge Salon and The MOD Medspa.
-            </h1>
-            <p className="mt-4 font-display text-[1.35rem] leading-snug text-charcoal md:text-[1.7rem]">
-              Together, we are Empowering Beauty.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-8 lg:shrink-0 lg:pb-1">
-            <img src={assetUrl('logos/mod-logo.svg')} alt="The MOD Medspa" className="h-8 w-auto" />
-            <img
-              src={assetUrl('logos/style-lounge-logo-dark.svg')}
-              alt="The Style Lounge Salon"
-              className="h-12 w-auto"
-            />
-          </div>
+        <p className="eyebrow">417 North Main Street, Austin, MN</p>
+        <h1 className="mt-3 max-w-4xl text-balance font-display text-[1.9rem] leading-[1.12] text-charcoal sm:text-[2.25rem] md:text-[2.85rem] lg:text-[3.15rem]">
+          Welcome to The Style Lounge Salon and The MOD Medspa.
+        </h1>
+        <p className="mt-4 max-w-3xl font-display text-[1.4rem] leading-snug text-charcoal md:text-[1.85rem]">
+          Together, we are Empowering Beauty.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-8">
+          <img src={assetUrl('logos/mod-logo.svg')} alt="The MOD Medspa" className="h-8 w-auto" />
+          <img
+            src={assetUrl('logos/style-lounge-logo-dark.svg')}
+            alt="The Style Lounge Salon"
+            className="h-12 w-auto"
+          />
         </div>
 
         <div className="mt-12 grid gap-10 border-t border-blush pt-10 md:mt-14 md:grid-cols-2 md:gap-14 md:pt-12">

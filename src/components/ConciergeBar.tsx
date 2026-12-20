@@ -154,7 +154,7 @@ export function ConciergeBar() {
               Results
             </button>
             <button type="button" onClick={() => navigate(startQuiz)} className="tap text-left font-nav text-sm uppercase tracking-[0.14em]">
-              Glow Finder
+              Not sure where to start?
             </button>
             <button type="button" onClick={() => navigate(openBeautyDay)} className="tap text-left font-nav text-sm uppercase tracking-[0.14em]">
               My Beauty Day{wishlistIds.length > 0 ? ` (${wishlistIds.length})` : ''}

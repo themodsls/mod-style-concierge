@@ -5,7 +5,7 @@ export function QuizScreen() {
   const { quizStep, quizAnswers, setQuizAnswer, setQuizStep, goTo, goBack } = useConcierge()
   const question = quizQuestions[quizStep]
   const selected = quizAnswers[question.id]
-  const progress = ((quizStep + 1) / quizQuestions.length) * 100
+  const groups = [...new Set(question.options.map((option) => option.group).filter(Boolean))]
 
   const choose = (optionId: string) => {
     setQuizAnswer(question.id, optionId)
@@ -15,51 +15,58 @@ export function QuizScreen() {
       } else {
         setQuizStep(quizStep + 1)
       }
-    }, 180)
+    }, 160)
   }
 
+  const renderOption = (option: (typeof question.options)[number]) => (
+    <button
+      key={option.id}
+      type="button"
+      onClick={() => choose(option.id)}
+      className={`flex w-full items-start justify-between gap-4 border-t px-0 py-4 text-left ${
+        selected === option.id ? 'border-charcoal' : 'border-blush'
+      }`}
+    >
+      <span>
+        <span className="block font-display text-[1.35rem] leading-snug">{option.label}</span>
+        <span className="mt-1 block font-body text-sm leading-relaxed text-charcoal/75">
+          {option.hint}
+        </span>
+      </span>
+      <span className="mt-1 font-nav text-[11px] uppercase tracking-[0.16em] text-taupe">Choose</span>
+    </button>
+  )
+
   return (
-    <div className="fade-up mx-auto max-w-[980px] px-5 py-10 md:px-8">
+    <div className="fade-up mx-auto max-w-[820px] px-5 py-10 md:px-8 md:py-14">
       <button type="button" onClick={goBack} className="text-link">
         Back
       </button>
-      <p className="eyebrow mt-6">The Glow Finder Quiz</p>
-      <h1 className="mt-2 font-display text-[2.15rem] leading-[1.1] md:text-[3rem]">
-        A little discovery, one question at a time
+      <p className="eyebrow mt-8">Glow Finder · Not sure where to start?</p>
+      <h1 className="mt-3 font-display text-[2.15rem] leading-[1.1] md:text-[3rem]">
+        {question.prompt}
       </h1>
-      <div className="mt-6 h-px w-full bg-blush">
-        <div className="h-px bg-charcoal transition-all" style={{ width: `${progress}%` }} />
-      </div>
-      <p className="mt-3 font-nav text-[11px] uppercase tracking-[0.16em] text-taupe">
-        Question {quizStep + 1} of {quizQuestions.length}
+      <p className="mt-4 font-body text-base leading-relaxed text-charcoal/80">
+        {quizStep === 0
+          ? 'Pick the everyday concern that sounds most like you. You do not need to know the treatment name.'
+          : 'This step is optional. It only changes the order of the suggestions.'}
+      </p>
+      <p className="mt-6 font-nav text-[11px] uppercase tracking-[0.16em] text-taupe">
+        Step {quizStep + 1} of {quizQuestions.length}
       </p>
 
-      <h2 className="mt-8 font-display text-[1.7rem] leading-snug md:text-[2rem]">{question.prompt}</h2>
-
-      <div className="mt-6 grid gap-6 sm:grid-cols-2">
-        {question.options.map((option) => (
-          <button
-            key={option.id}
-            type="button"
-            onClick={() => choose(option.id)}
-            className={`border-t pt-4 text-left ${
-              selected === option.id ? 'border-charcoal' : 'border-blush'
-            }`}
-          >
-            {option.photo ? (
-              <div className="photo-frame">
-                <img src={option.photo} alt="" />
-              </div>
-            ) : (
-              <div className="flex min-h-[120px] items-center bg-white px-1 font-display text-4xl text-clay">
-                {option.icon}
-              </div>
-            )}
-            <p className="mt-3 font-nav text-sm uppercase tracking-[0.1em]">{option.label}</p>
-            <p className="mt-1 font-body text-sm text-charcoal/75">{option.hint}</p>
-          </button>
-        ))}
-      </div>
+      {groups.length > 0 ? (
+        groups.map((group) => (
+          <section key={group} className="mt-8">
+            <h2 className="font-nav text-[11px] uppercase tracking-[0.18em] text-taupe">{group}</h2>
+            <div className="mt-2 border-b border-blush">
+              {question.options.filter((option) => option.group === group).map(renderOption)}
+            </div>
+          </section>
+        ))
+      ) : (
+        <div className="mt-8 border-b border-blush">{question.options.map(renderOption)}</div>
+      )}
     </div>
   )
 }

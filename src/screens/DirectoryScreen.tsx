@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { ServiceCard } from '../components/ServiceCard'
+import { StartGuideBand } from '../components/StartGuideBand'
 import { useConcierge } from '../context/ConciergeContext'
 import { brands, modCategories, styleLoungeCategories } from '../data/brands'
 import { services } from '../data/services'
@@ -49,7 +50,7 @@ export function DirectoryScreen({
             </h1>
             <p className="mt-4 max-w-xl font-body text-base leading-relaxed text-charcoal/85">
               Skin health, injectables, laser, and elevated self-care, explained in plain language.
-              Brenda and Amanda see injectable guests together.
+              Our injectors, Brenda and Amanda, specialize in natural-looking results.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <a
@@ -127,6 +128,8 @@ export function DirectoryScreen({
         </section>
       )}
 
+      {(isMod || isSalon) && <StartGuideBand tone={isSalon ? 'salon' : 'mod'} />}
+
       {brand === 'all' && (
         <section className="mx-auto max-w-[1180px] px-5 py-10 md:px-8">
           <p className="eyebrow">Both studios</p>
@@ -179,7 +182,7 @@ export function DirectoryScreen({
             </button>
           )}
           <button type="button" onClick={startQuiz} className="text-link">
-            Take the Glow Finder
+            Not sure where to start?
           </button>
           <button type="button" onClick={() => goTo('all')} className="text-link">
             View all services

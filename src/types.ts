@@ -92,6 +92,7 @@ export interface QuizOption {
   hint: string
   photo?: string
   icon: string
+  group?: string
 }
 
 export interface QuizQuestion {

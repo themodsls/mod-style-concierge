@@ -1,3 +1,4 @@
+import { StartGuideBand } from '../components/StartGuideBand'
 import { ADDRESS, brands } from '../data/brands'
 import { bridalCrossPromo, DECEMBER_SPECIALS_THROUGH, decemberSpecials } from '../data/specials'
 import { transformations } from '../data/transformations'
@@ -102,6 +103,8 @@ export function WelcomeScreen() {
         </article>
       </section>
 
+      <StartGuideBand />
+
       <section className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -168,9 +171,9 @@ export function WelcomeScreen() {
         <p className="eyebrow">Ways to explore</p>
         <div className="mt-6 grid gap-6 md:grid-cols-3">
           <button type="button" onClick={startQuiz} className="border-t border-blush pt-4 text-left">
-            <h3 className="font-display text-2xl">Glow Finder</h3>
+            <h3 className="font-display text-2xl">Not sure where to start?</h3>
             <p className="mt-2 font-body text-sm leading-relaxed text-charcoal/80">
-              A short discovery quiz across both studios. Never a medical assessment.
+              A short questionnaire in everyday words. Never a medical assessment.
             </p>
           </button>
           <button type="button" onClick={openBeautyDay} className="border-t border-blush pt-4 text-left">

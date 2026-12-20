@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source "../staff-qr.html";
+@source "./staff-qr";
 
 @font-face {
   font-family: "Hiraling";

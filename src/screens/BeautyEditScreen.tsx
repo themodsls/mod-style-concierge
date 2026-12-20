@@ -12,6 +12,7 @@ import {
   type BeautyEditCta,
   type BeautyEditSectionId,
 } from '../data/beautyEdit'
+import { ReferralReminder } from '../components/ReferralReminder'
 import { getService } from '../data/services'
 import { useConcierge } from '../context/ConciergeContext'
 
@@ -65,6 +66,7 @@ export function BeautyEditScreen() {
       <p className="mt-4 max-w-3xl font-body text-lg leading-relaxed text-charcoal/85">
         {beautyEditHero.dek}
       </p>
+      <ReferralReminder />
 
       <div className="sticky top-[57px] z-30 mt-8 flex gap-5 overflow-x-auto bg-ivory/95 py-3">
         {beautyEditNav.map((item) => (
@@ -131,6 +133,7 @@ export function BeautyEditScreen() {
                           target="_blank"
                           rel="noreferrer"
                           className="btn-book"
+                          data-track-detail={item.title}
                         >
                           Book on Phorest
                         </a>
@@ -186,6 +189,7 @@ export function BeautyEditScreen() {
                     target="_blank"
                     rel="noreferrer"
                     className="btn-book"
+                    data-track-detail={item.title}
                   >
                     Book on Phorest
                   </a>

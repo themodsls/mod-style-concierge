@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { brands } from '../data/brands'
 import { PERK_REDEMPTION, spinPerks } from '../data/perks'
+import { ReferralReminder } from './ReferralReminder'
 import { useConcierge } from '../context/ConciergeContext'
 
 const SIZE = 320
@@ -135,6 +136,7 @@ export function SpinWheel() {
                   target="_blank"
                   rel="noreferrer"
                   className="btn-book"
+                  data-track-detail={spunPerk.title}
                 >
                   Book on Phorest
                 </a>
@@ -151,6 +153,7 @@ export function SpinWheel() {
                   Scan QR on Phone
                 </button>
               </div>
+              <ReferralReminder />
             </div>
           )}
         </div>

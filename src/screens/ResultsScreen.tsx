@@ -1,15 +1,26 @@
+import { useEffect } from 'react'
 import { QuizNav } from '../components/QuizNav'
+import { ReferralReminder } from '../components/ReferralReminder'
 import { SpinWheel } from '../components/SpinWheel'
 import { brands } from '../data/brands'
 import { QUIZ_TITLE } from '../data/quiz'
 import { useConcierge } from '../context/ConciergeContext'
 import { recommendGuide } from '../lib/recommend'
+import { trackQuizComplete } from '../lib/tracker'
 
 export function ResultsScreen() {
   const { quizAnswers, goTo, startQuiz, openFullServiceMenu, openService, openQr } = useConcierge()
   const matches = recommendGuide(quizAnswers)
   const pathLabel = quizAnswers.path === 'hair' ? 'Hair' : 'Skin'
   const isHair = quizAnswers.path === 'hair'
+
+  useEffect(() => {
+    const summary = recommendGuide(quizAnswers)
+      .map((match) => match.plainName)
+      .join('; ')
+    const path = quizAnswers.path === 'hair' ? 'Hair' : 'Skin'
+    trackQuizComplete(summary || `${path} recommendations`)
+  }, [quizAnswers])
 
   return (
     <div className={`fade-up ${isHair ? 'bg-terrazzo' : 'bg-linen'}`}>
@@ -26,6 +37,7 @@ export function ResultsScreen() {
         assessment. A consultation is the best next step when you want advice for your own skin,
         hair, or goals.
       </p>
+      <ReferralReminder />
 
       <div className="mt-10">
         {matches.map((match) => {
@@ -46,6 +58,7 @@ export function ResultsScreen() {
                   target="_blank"
                   rel="noreferrer"
                   className={bookClass}
+                  data-track-detail={match.plainName}
                 >
                   {bookLabel}
                 </a>

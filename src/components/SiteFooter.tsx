@@ -1,4 +1,5 @@
 import { ADDRESS_FULL, SHARED_HOURS_LINE, brands } from '../data/brands'
+import { ReferralReminder } from './ReferralReminder'
 import { useConcierge } from '../context/ConciergeContext'
 import { assetUrl } from '../lib/assets'
 import { FULL_SERVICE_MENU_TITLE, PRODUCTS_TITLE } from '../lib/routes'
@@ -43,6 +44,7 @@ export function SiteFooter() {
               target="_blank"
               rel="noreferrer"
               className="btn-book"
+              data-track-detail="Book MOD Medspa"
             >
               Book MOD Medspa
             </a>
@@ -77,6 +79,7 @@ export function SiteFooter() {
               target="_blank"
               rel="noreferrer"
               className="btn-book-teal"
+              data-track-detail="Book Style Lounge"
             >
               Book Style Lounge
             </a>
@@ -99,6 +102,9 @@ export function SiteFooter() {
             Instagram
           </a>
         </div>
+      </div>
+      <div className="border-t border-ivory/20 px-5 py-4 text-center md:px-8">
+        <ReferralReminder className="mx-auto text-ivory/80" />
       </div>
       <div className="border-t border-ivory/20 bg-brick px-5 py-5 text-center font-nav text-[11px] uppercase tracking-[0.16em] text-ivory md:px-8">
         Empowering Beauty

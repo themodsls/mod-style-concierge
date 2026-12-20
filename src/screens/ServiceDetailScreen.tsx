@@ -6,6 +6,7 @@ import {
   getServiceDetail,
 } from '../data/serviceDetails'
 import { getService } from '../data/services'
+import { ReferralReminder } from '../components/ReferralReminder'
 import { useConcierge } from '../context/ConciergeContext'
 
 export function ServiceDetailScreen() {
@@ -67,7 +68,13 @@ export function ServiceDetailScreen() {
         <p className="mt-5 max-w-3xl font-body text-base leading-relaxed">{service.description}</p>
 
         <div className="mt-6 flex flex-wrap items-center gap-4">
-          <a href={actionUrl} target="_blank" rel="noreferrer" className="btn-book">
+          <a
+            href={actionUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-book"
+            data-track-detail={service.name}
+          >
             {bookingActionLabel(service)}
           </a>
           <button
@@ -78,6 +85,7 @@ export function ServiceDetailScreen() {
             Scan QR
           </button>
         </div>
+        <ReferralReminder />
 
         <section className="mt-12 border-t border-blush pt-8">
           <h2 className="brand-display text-[1.7rem]">What to Expect</h2>

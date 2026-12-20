@@ -31,3 +31,7 @@ GitHub Pages is published from `main` to `https://themodsls.github.io/mod-style-
 - Inactivity reset for shared-kiosk use
 
 Service menus live in `src/data/services.ts`. Beauty Edit stories live in `src/data/beautyEdit.ts`. Transformation photos and copy live in `src/data/transformations.ts` so future before-and-afters can be added without changing UI code.
+
+## Staff QR codes and referral tracking
+
+The hidden staff page is `/staff-qr.html`. It is not linked from client navigation. Paste the Google Apps Script Web App URL into `TRACKER_ENDPOINT_URL` in `src/lib/tracker-config.ts`, or save a test URL on the staff page. Referral visits use `?ref=<slug>` such as `?ref=frontdesk` or `?ref=brenda`.

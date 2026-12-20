@@ -1,0 +1,100 @@
+.staff-card img {
+  image-rendering: pixelated;
+}
+
+.print-frontdesk-sign {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 0.5in;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  .no-print,
+  header.no-print {
+    display: none !important;
+  }
+
+  body.print-cards .print-section {
+    break-inside: avoid;
+  }
+
+  body.print-cards .staff-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 1px dashed #4a2e1f !important;
+    margin-bottom: 0.35in;
+    padding-bottom: 0.2in;
+  }
+
+  body.print-cards .staff-card img {
+    display: block;
+    margin: 0.12in auto 0.16in;
+  }
+
+  body.print-cards .referral-url {
+    display: block;
+    margin-top: 0.12in;
+    text-align: center;
+  }
+
+  body.print-cards .staff-card .no-print {
+    display: none !important;
+  }
+
+  body.print-frontdesk main,
+  body.print-frontdesk header {
+    display: none !important;
+  }
+
+  body.print-frontdesk .print-frontdesk-sign,
+  .print-frontdesk-sign.is-printing {
+    display: flex !important;
+    min-height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: #faf8f5;
+    color: #2b2825;
+    padding: 0.6in;
+  }
+
+  .print-kicker {
+    font-family: "Josefin Sans", sans-serif;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: #a3492f;
+  }
+
+  .print-frontdesk-sign h1 {
+    margin-top: 16px;
+    font-family: "Playfair Display", serif;
+    font-size: 42px;
+  }
+
+  .print-name {
+    margin-top: 12px;
+    font-family: "Playfair Display", serif;
+    font-size: 32px;
+  }
+
+  .print-qr {
+    margin-top: 24px;
+    width: 360px;
+    height: 360px;
+  }
+
+  .print-url,
+  .print-note {
+    margin-top: 16px;
+    font-family: "Open Sans", sans-serif;
+    font-size: 16px;
+  }
+}

@@ -46,7 +46,13 @@ export function ServiceCard({ service }: { service: Service; showLearnMore?: boo
           {service.description}
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-          <a href={actionUrl} target="_blank" rel="noreferrer" className={service.brand === 'mod' ? 'btn-book' : 'btn-book-teal'}>
+          <a
+            href={actionUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={service.brand === 'mod' ? 'btn-book' : 'btn-book-teal'}
+            data-track-detail={service.name}
+          >
             {bookingActionLabel(service)}
           </a>
           <button type="button" onClick={() => openService(service.id)} className="text-link">

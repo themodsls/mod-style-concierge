@@ -1,4 +1,5 @@
 import { treatmentPlans } from '../data/treatmentPlans'
+import { ReferralReminder } from '../components/ReferralReminder'
 import { useConcierge } from '../context/ConciergeContext'
 
 export function TreatmentPlansScreen() {
@@ -27,8 +28,9 @@ export function TreatmentPlansScreen() {
           </p>
           <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-ivory/85">
             Three MOD treatment plans for guests who want a fuller skin journey. Each plan is a
-            starting point. A consultation is the place to confirm what fits.
+            starting point.             A consultation is the place to confirm what fits.
           </p>
+          <ReferralReminder className="text-ivory/80" />
         </div>
       </section>
 
@@ -67,6 +69,7 @@ export function TreatmentPlansScreen() {
                   target="_blank"
                   rel="noreferrer"
                   className="btn-book mt-6"
+                  data-track-detail={plan.name}
                 >
                   Book a Consultation
                 </a>

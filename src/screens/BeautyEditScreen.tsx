@@ -36,7 +36,7 @@ function CtaButton({ cta }: { cta: BeautyEditCta }) {
 
   if (cta.type === 'quiz') {
     return (
-      <button type="button" onClick={startQuiz} className="text-link">
+      <button type="button" onClick={() => startQuiz()} className="text-link">
         {cta.label}
       </button>
     )
@@ -56,7 +56,8 @@ export function BeautyEditScreen() {
   const show = (id: BeautyEditSectionId) => section === 'all' || section === id
 
   return (
-    <div className="fade-up mx-auto max-w-[1180px] px-5 py-10 md:px-8">
+    <div className="fade-up bg-plaster">
+    <div className="mx-auto max-w-[1180px] px-5 py-10 md:px-8">
       <p className="eyebrow">{beautyEditHero.kicker}</p>
       <h1 className="mt-2 font-display text-[2.15rem] leading-[1.1] md:text-[3rem]">
         {beautyEditHero.title}
@@ -283,6 +284,7 @@ export function BeautyEditScreen() {
           </div>
         </section>
       )}
+    </div>
     </div>
   )
 }

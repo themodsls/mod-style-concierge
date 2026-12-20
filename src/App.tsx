@@ -2,6 +2,7 @@ import { ConciergeBar } from './components/ConciergeBar'
 import { InactivityReset } from './components/InactivityReset'
 import { QrModal } from './components/QrModal'
 import { SiteFooter } from './components/SiteFooter'
+import { useEffect } from 'react'
 import { ConciergeProvider, useConcierge } from './context/ConciergeContext'
 import { getService } from './data/services'
 import { BeautyDayScreen } from './screens/BeautyDayScreen'
@@ -11,6 +12,7 @@ import { QuizScreen } from './screens/QuizScreen'
 import { ResultsScreen } from './screens/ResultsScreen'
 import { ServiceDetailScreen } from './screens/ServiceDetailScreen'
 import { InstagramScreen } from './screens/InstagramScreen'
+import { TreatmentPlansScreen } from './screens/TreatmentPlansScreen'
 import { WelcomeScreen } from './screens/WelcomeScreen'
 
 function brandForScreen(screen: string, serviceId: string | null) {
@@ -26,6 +28,10 @@ function ConciergeApp() {
   const { screen, serviceId } = useConcierge()
   const brand = brandForScreen(screen, serviceId)
 
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [screen, serviceId])
+
   return (
     <div className="brand-shell min-h-svh" data-brand={brand}>
       <ConciergeBar />
@@ -36,6 +42,7 @@ function ConciergeApp() {
         {screen === 'all' && <DirectoryScreen key="all" brand="all" />}
         {screen === 'quiz' && <QuizScreen />}
         {screen === 'results' && <ResultsScreen />}
+        {screen === 'treatment-plans' && <TreatmentPlansScreen />}
         {screen === 'detail' && <ServiceDetailScreen key={serviceId ?? 'detail'} />}
         {screen === 'beauty-day' && <BeautyDayScreen />}
         {screen === 'beauty-edit' && <BeautyEditScreen />}

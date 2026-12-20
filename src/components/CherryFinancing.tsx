@@ -3,7 +3,7 @@ import type { BrandId } from '../types'
 
 export function CherryFinancingBand() {
   return (
-    <section className="border-y border-blush bg-ivory">
+    <section className="border-y-4 border-cognac bg-stone">
       <div className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16">
         <p className="eyebrow">Payment flexibility</p>
         <h2 className="mt-3 max-w-3xl font-display text-[1.9rem] leading-tight md:text-[2.35rem]">
@@ -27,7 +27,7 @@ export function CherryFinancingBand() {
             href={CHERRY_FINANCING['style-lounge']}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-book"
+            className="btn-book-teal"
           >
             Apply for The Style Lounge
           </a>
@@ -45,7 +45,7 @@ export function CherryFinancingNote({ brand }: { brand: BrandId }) {
     brand === 'mod' ? 'Apply for The MOD Medspa' : 'Apply for The Style Lounge'
 
   return (
-    <section className="border-y border-blush">
+    <section className={`border-y-4 ${brand === 'mod' ? 'border-brick bg-linen' : 'border-walnut bg-terrazzo'}`}>
       <div className="mx-auto flex max-w-[1180px] flex-col gap-3 px-5 py-8 md:flex-row md:items-end md:justify-between md:px-8">
         <div className="max-w-2xl">
           <p className="eyebrow">Payment flexibility</p>

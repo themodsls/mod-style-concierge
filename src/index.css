@@ -113,59 +113,72 @@
 }
 
 @theme {
-  --color-ivory: #f8f2e7;
+  --color-ivory: #faf8f5;
   --color-white: #ffffff;
-  --color-blush: #d3b5a7;
-  --color-taupe: #a3948b;
-  --color-charcoal: #373938;
-  --color-clay: #cb957e;
-  --color-terracotta: #b15536;
+  --color-blush: #efe9e0;
+  --color-taupe: #6f7e78;
+  --color-charcoal: #2b2825;
+  --color-clay: #b88450;
+  --color-terracotta: #a3492f;
   --color-ochre: #bc8c44;
-  --color-slate: #717c84;
-  --color-butter: #edeac0;
-  --color-amber: #d28f56;
-  --color-paleblue: #c7d9dd;
-  --color-teal: #4e7880;
-  --color-slcharcoal: #373933;
-  --color-peach: #ecd0b9;
-  --color-palemint: #eef5f4;
-  --color-sage: #e5e5c2;
-  --font-display: "Hiraling", serif;
-  --font-serif: "Bon Vivant Serif", serif;
+  --color-slate: #6f7e78;
+  --color-butter: #e5ddd2;
+  --color-amber: #c48f5a;
+  --color-paleblue: #e8ecea;
+  --color-teal: #6f7e78;
+  --color-slcharcoal: #2b2825;
+  --color-peach: #f2ede6;
+  --color-palemint: #e8ecea;
+  --color-sage: #e8ecea;
+  --color-walnut: #4a2e1f;
+  --color-walnutmid: #5c3a28;
+  --color-espresso: #1e1d1b;
+  --color-iron: #2b2825;
+  --color-brick: #a3492f;
+  --color-cognac: #b88450;
+  --color-camel: #c48f5a;
+  --color-brass: #e5c287;
+  --color-linen: #efe9e0;
+  --color-stone: #e5ddd2;
+  --color-plaster: #f2ede6;
+  --color-terrazzo: #e8ecea;
+  --color-sagedeep: #4e5d57;
+  --font-display: "Playfair Display", serif;
+  --font-serif: "Playfair Display", serif;
   --font-sans: "Josefin Sans", sans-serif;
   --font-body: "Open Sans", sans-serif;
 }
 
 :root {
-  --brand-bg: #f8f2e7;
-  --brand-ink: #373938;
-  --brand-display: "Hiraling", serif;
+  --brand-bg: #faf8f5;
+  --brand-ink: #2b2825;
+  --brand-display: "Playfair Display", serif;
   --brand-label: "Josefin Sans", sans-serif;
   --brand-body: "Open Sans", sans-serif;
   --brand-script: "Satisfy", cursive;
-  --brand-rule: #d3b5a7;
+  --brand-rule: #e5ddd2;
   --brand-muted: #a3948b;
 }
 
 [data-brand="mod"] {
-  --brand-bg: #f8f2e7;
-  --brand-ink: #373938;
-  --brand-display: "Hiraling", serif;
+  --brand-bg: #faf8f5;
+  --brand-ink: #2b2825;
+  --brand-display: "Playfair Display", serif;
   --brand-label: "Josefin Sans", sans-serif;
   --brand-body: "Open Sans", sans-serif;
   --brand-script: "Satisfy", cursive;
-  --brand-rule: #d3b5a7;
+  --brand-rule: #e5ddd2;
   --brand-muted: #a3948b;
 }
 
 [data-brand="style-lounge"] {
-  --brand-bg: #ffffff;
-  --brand-ink: #373933;
-  --brand-display: "Bon Vivant Serif", serif;
+  --brand-bg: #faf8f5;
+  --brand-ink: #2b2825;
+  --brand-display: "Playfair Display", serif;
   --brand-label: "Montserrat", sans-serif;
   --brand-body: "Arimo", sans-serif;
   --brand-script: "Bon Vivant", cursive;
-  --brand-rule: #ecd0b9;
+  --brand-rule: #e5ddd2;
   --brand-muted: #a3948b;
 }
 
@@ -177,8 +190,8 @@ body,
 
 body {
   margin: 0;
-  background: #f8f2e7;
-  color: #373938;
+  background: #faf8f5;
+  color: #2b2825;
   font-family: "Open Sans", sans-serif;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
@@ -197,20 +210,20 @@ a {
 
 .font-display,
 .brand-display {
-  font-family: var(--brand-display);
-  font-weight: 400;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
 }
 
 header,
 footer {
-  --brand-display: "Hiraling", serif;
+  --brand-display: "Playfair Display", serif;
   --brand-label: "Josefin Sans", sans-serif;
   --brand-body: "Open Sans", sans-serif;
 }
 
 .font-serif {
-  font-family: "Bon Vivant Serif", serif;
-  font-weight: 400;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
 }
 
 .font-nav,
@@ -224,7 +237,21 @@ footer {
 }
 
 .font-display {
-  font-family: var(--brand-display);
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+}
+
+h1,
+h2,
+.font-display,
+.font-serif,
+.brand-display {
+  font-family: "Playfair Display", serif;
+}
+
+h1,
+h2 {
+  font-weight: 700;
 }
 
 .font-bon {
@@ -247,7 +274,7 @@ footer {
 .photo-frame {
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: #f8f2e7;
+  background: #faf8f5;
 }
 
 .photo-frame img,
@@ -274,12 +301,31 @@ footer {
   justify-content: center;
   min-height: 48px;
   padding: 0 1.25rem;
-  background: #373938;
-  color: #f8f2e7;
+  background: #a3492f;
+  color: #faf8f5;
   font-family: var(--brand-label);
   font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+
+.btn-book-teal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  background: #4a2e1f;
+  color: #faf8f5;
+  font-family: var(--brand-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+[data-brand='style-lounge'] .btn-book {
+  background: #4a2e1f;
+  color: #faf8f5;
 }
 
 .text-link {
@@ -300,7 +346,11 @@ footer {
   font-size: 0.7rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--brand-muted);
+  color: #a3492f;
+}
+
+[data-brand='style-lounge'] .eyebrow {
+  color: #4e5d57;
 }
 
 .wheel-spin {

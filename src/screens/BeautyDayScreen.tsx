@@ -85,7 +85,8 @@ export function BeautyDayScreen() {
   )
 
   return (
-    <div className="fade-up mx-auto max-w-[1180px] px-5 py-10 md:px-8">
+    <div className="fade-up bg-stone">
+    <div className="mx-auto max-w-[1180px] px-5 py-10 md:px-8">
       <p className="eyebrow">Itinerary planner</p>
       <h1 className="mt-2 font-display text-[2.15rem] leading-[1.1] md:text-[3rem]">
         Build Your Beauty Day
@@ -229,6 +230,7 @@ export function BeautyDayScreen() {
           </div>
         </section>
       </div>
+    </div>
     </div>
   )
 }

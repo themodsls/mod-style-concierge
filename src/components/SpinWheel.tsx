@@ -76,8 +76,8 @@ export function SpinWheel() {
               <path
                 key={perk.id}
                 d={slicePath(index, spinPerks.length)}
-                fill={perk.brand === 'mod' ? '#d3b5a7' : '#ecd0b9'}
-                stroke="#f8f2e7"
+                fill={perk.brand === 'mod' ? '#a3492f' : '#4a2e1f'}
+                stroke="#faf8f5"
                 strokeWidth="2"
               />
             ))}
@@ -88,7 +88,7 @@ export function SpinWheel() {
                 y={point.y}
                 textAnchor="middle"
                 dominantBaseline="middle"
-                fill="#373938"
+                fill="#faf8f5"
                 fontSize="11"
                 fontFamily="Josefin Sans, sans-serif"
                 transform={`rotate(${angle} ${point.x} ${point.y})`}
@@ -96,13 +96,13 @@ export function SpinWheel() {
                 {perk.brand === 'mod' ? 'MOD' : 'SL'}
               </text>
             ))}
-            <circle cx={CENTER} cy={CENTER} r="28" fill="#373938" />
+            <circle cx={CENTER} cy={CENTER} r="28" fill="#1e1d1b" />
             <text
               x={CENTER}
               y={CENTER}
               textAnchor="middle"
               dominantBaseline="middle"
-              fill="#f8f2e7"
+              fill="#faf8f5"
               fontSize="11"
               fontFamily="Josefin Sans, sans-serif"
             >

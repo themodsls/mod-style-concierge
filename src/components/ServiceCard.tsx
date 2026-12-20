@@ -12,9 +12,9 @@ export function ServiceCard({ service }: { service: Service; showLearnMore?: boo
 
   return (
     <article
-      className={`grid gap-4 border-t border-blush py-6 md:gap-6 ${
-        service.photo ? 'md:grid-cols-[180px_1fr]' : ''
-      }`}
+      className={`grid gap-4 border-l-4 py-6 pl-4 md:gap-6 ${
+        service.brand === 'mod' ? 'border-brick bg-linen' : 'border-walnut bg-terrazzo'
+      } ${service.photo ? 'md:grid-cols-[180px_1fr]' : ''}`}
     >
       {service.photo && (
         <button type="button" onClick={() => openService(service.id)} className="text-left">
@@ -43,7 +43,7 @@ export function ServiceCard({ service }: { service: Service; showLearnMore?: boo
           {service.description}
         </p>
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-          <a href={actionUrl} target="_blank" rel="noreferrer" className="btn-book">
+          <a href={actionUrl} target="_blank" rel="noreferrer" className={service.brand === 'mod' ? 'btn-book' : 'btn-book-teal'}>
             {bookingActionLabel(service)}
           </a>
           <button type="button" onClick={() => openService(service.id)} className="text-link">

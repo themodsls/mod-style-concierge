@@ -6,7 +6,7 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import type { NavFrame, QuizAnswers, ScreenId, SpinPerk } from '../types'
+import type { NavFrame, QuizAnswers, QuizPath, ScreenId, SpinPerk } from '../types'
 
 interface ConciergeState {
   screen: ScreenId
@@ -24,7 +24,7 @@ interface ConciergeContextValue extends ConciergeState {
   goTo: (screen: ScreenId) => void
   openService: (serviceId: string) => void
   openBeautyDay: () => void
-  startQuiz: () => void
+  startQuiz: (path?: QuizPath) => void
   goHome: () => void
   goBack: () => void
   resetGuest: () => void
@@ -95,14 +95,16 @@ export function ConciergeProvider({ children }: { children: ReactNode }) {
     }))
   }, [])
 
-  const startQuiz = useCallback(() => {
+  const startQuiz = useCallback((path?: QuizPath) => {
+    const selectedPath = path === 'skin' || path === 'hair' ? path : undefined
+    const quizAnswers: QuizAnswers = selectedPath ? { path: selectedPath } : {}
     setState((prev) => ({
       ...prev,
       history: prev.screen === 'quiz' ? prev.history : [...prev.history, currentFrame(prev)],
       screen: 'quiz',
       serviceId: null,
-      quizAnswers: {},
-      quizStep: 0,
+      quizAnswers,
+      quizStep: selectedPath ? 1 : 0,
       qrTarget: null,
     }))
   }, [])

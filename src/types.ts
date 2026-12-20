@@ -7,6 +7,7 @@ export type ScreenId =
   | 'all'
   | 'quiz'
   | 'results'
+  | 'treatment-plans'
   | 'detail'
   | 'beauty-day'
   | 'beauty-edit'
@@ -85,6 +86,8 @@ export interface Service {
   specialNote?: string
   tags: string[]
 }
+
+export type QuizPath = 'skin' | 'hair'
 
 export interface QuizOption {
   id: string

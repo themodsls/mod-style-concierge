@@ -31,11 +31,11 @@ export function WelcomeScreen() {
             {QUIZ_TITLE}
           </h2>
           <p className="mt-2 max-w-2xl font-body text-sm leading-relaxed text-charcoal/85 sm:hidden">
-            Skin or Hair today? Guessing in the parking lot is optional.
+            Skin or Hair today? (Picking both is also welcome!)
           </p>
           <p className="mt-2 hidden max-w-2xl font-body text-base leading-relaxed text-charcoal/85 sm:block">
             Are you looking for Skin or Hair today? Choose a path and we will guide you to real
-            services from the menu, in everyday words. Guessing in the parking lot is optional.
+            services from the menu, in everyday words. (Picking both is also welcome!)
           </p>
           <div className="mt-4">
             <SkinHairQualifier onChoose={(path) => startQuiz(path)} />

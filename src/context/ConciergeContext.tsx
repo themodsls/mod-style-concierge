@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from 'react'
 import { hashForRoute, parseHash, titleForRoute } from '../lib/routes'
-import type { BrandId, NavFrame, QuizAnswers, QuizPath, ScreenId, SpinPerk } from '../types'
+import type { NavFrame, QuizAnswers, QuizPath, ScreenId, SpinPerk } from '../types'
 
 interface ConciergeState {
   screen: ScreenId
@@ -17,7 +17,8 @@ interface ConciergeState {
   history: NavFrame[]
   quizAnswers: QuizAnswers
   quizStep: number
-  spunPerks: Partial<Record<BrandId, SpinPerk>>
+  spunPerk: SpinPerk | null
+  hasSpun: boolean
   qrTarget: { title: string; url: string } | null
 }
 
@@ -42,7 +43,8 @@ const blankState: ConciergeState = {
   history: [],
   quizAnswers: {},
   quizStep: 0,
-  spunPerks: {},
+  spunPerk: null,
+  hasSpun: false,
   qrTarget: null,
 }
 
@@ -216,10 +218,7 @@ export function ConciergeProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const setSpunPerk = useCallback((perk: SpinPerk) => {
-    setState((prev) => ({
-      ...prev,
-      spunPerks: { ...prev.spunPerks, [perk.brand]: perk },
-    }))
+    setState((prev) => ({ ...prev, spunPerk: perk, hasSpun: true }))
   }, [])
 
   const openQr = useCallback((title: string, url: string) => {

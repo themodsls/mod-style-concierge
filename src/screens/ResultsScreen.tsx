@@ -82,9 +82,8 @@ export function ResultsScreen() {
         })}
       </div>
 
-      <div className="mt-10 space-y-10">
-        <SpinWheel brand="style-lounge" />
-        <SpinWheel brand="mod" />
+      <div className="mt-10">
+        <SpinWheel />
       </div>
 
       <div className="mt-8 flex flex-wrap gap-5">

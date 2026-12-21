@@ -236,7 +236,7 @@ export const productShowcases: ProductShowcase[] = [
   {
     id: 'products-mod',
     title: 'MOD medical-grade skincare guidance',
-    hook: 'Ask your provider for a personalized regimen + remember the 10% Off Retail perk on the MOD prize wheel.',
+    hook: 'Ask your provider for a personalized regimen + remember the 10% Off Retail perk on the prize wheel.',
     photo: assetUrl('photos/mod-skincare.jpg'),
     brandLabel: 'MOD Medspa',
   },
@@ -306,7 +306,7 @@ export const didYouKnowCards: DidYouKnowCard[] = [
   {
     id: 'dyk-glow-finder',
     title: 'Not sure where to start?',
-    fact: 'Find Your Perfect Service is a short discovery experience. Choose Skin or Hair, answer a few questions, then finish with the Style Lounge and MOD prize wheels — one spin per wheel, per guest.',
+    fact: 'Find Your Perfect Service is a short discovery experience. Choose Skin or Hair, answer a few questions, then finish with the prize wheel — one spin per guest.',
     cta: { type: 'quiz', label: 'Find Your Perfect Service' },
   },
   {

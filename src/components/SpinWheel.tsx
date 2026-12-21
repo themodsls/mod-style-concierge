@@ -59,13 +59,21 @@ export function SpinWheel({ brand }: { brand: BrandId }) {
   const slice = 360 / perks.length
   const colors = SLICE_COLORS[brand]
   const locationName = brands[brand].name
+  const shortName = brands[brand].shortName
 
   const labels = useMemo(
     () =>
       perks.map((perk, index) => {
         const angle = index * slice + slice / 2
         const point = polar(angle, perks.length === 4 ? 92 : 96)
-        return { perk, angle, point, lines: wrapWheelLabel(perk.wheelLabel) }
+        const flip = angle > 90 && angle < 270
+        return {
+          perk,
+          angle,
+          point,
+          textAngle: flip ? angle + 180 : angle,
+          lines: wrapWheelLabel(perk.wheelLabel),
+        }
       }),
     [perks, slice],
   )
@@ -87,10 +95,10 @@ export function SpinWheel({ brand }: { brand: BrandId }) {
     <section className="border-t border-blush pt-8">
       <p className="eyebrow">{locationName} perk</p>
       <h2 className="mt-2 font-display text-[1.7rem] text-charcoal md:text-[2rem]">
-        Spin the {locationName} Wheel
+        Spin the {shortName} Wheel
       </h2>
       <p className="mt-2 max-w-2xl font-body text-sm text-charcoal/80">
-        One spin per wheel, per guest. This wheel has {perks.length} {locationName} prizes.
+        One spin per wheel, per guest. This {shortName} wheel has {perks.length} prizes.
       </p>
 
       <div className="mt-5 flex flex-col items-center gap-6 lg:flex-row lg:items-start">
@@ -114,7 +122,7 @@ export function SpinWheel({ brand }: { brand: BrandId }) {
                 strokeWidth="2"
               />
             ))}
-            {labels.map(({ perk, angle, point, lines }) => (
+            {labels.map(({ perk, point, textAngle, lines }) => (
               <text
                 key={`${perk.id}-label`}
                 x={point.x}
@@ -122,9 +130,9 @@ export function SpinWheel({ brand }: { brand: BrandId }) {
                 textAnchor="middle"
                 dominantBaseline="middle"
                 fill="#faf8f5"
-                fontSize={perks.length === 4 ? '12' : '11'}
+                fontSize={perks.length === 4 ? '13' : '12'}
                 fontFamily="Josefin Sans, sans-serif"
-                transform={`rotate(${angle} ${point.x} ${point.y})`}
+                transform={`rotate(${textAngle} ${point.x} ${point.y})`}
               >
                 {lines.map((line, lineIndex) => (
                   <tspan
@@ -162,7 +170,7 @@ export function SpinWheel({ brand }: { brand: BrandId }) {
             type="button"
             onClick={spin}
             disabled={hasSpun || spinning}
-            className="btn-book w-full disabled:opacity-50"
+            className={`${brand === 'mod' ? 'btn-book' : 'btn-book-teal'} w-full disabled:opacity-50`}
           >
             {spinning ? 'Spinning…' : hasSpun ? 'Perk unlocked' : 'Spin the wheel'}
           </button>
@@ -180,7 +188,7 @@ export function SpinWheel({ brand }: { brand: BrandId }) {
                   href={brands[spunPerk.brand].bookingUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-book"
+                  className={spunPerk.brand === 'mod' ? 'btn-book' : 'btn-book-teal'}
                   data-track-detail={spunPerk.title}
                 >
                   Book on Phorest

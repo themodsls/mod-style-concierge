@@ -2,6 +2,7 @@ import { ADDRESS_FULL, SHARED_HOURS_LINE, brands } from '../data/brands'
 import { ReferralReminder } from './ReferralReminder'
 import { useConcierge } from '../context/ConciergeContext'
 import { assetUrl } from '../lib/assets'
+import { BEFORE_AFTER_TITLE } from '../data/beforeAfter'
 import { FULL_SERVICE_MENU_TITLE, PRODUCTS_TITLE } from '../lib/routes'
 
 export function SiteFooter() {
@@ -26,6 +27,9 @@ export function SiteFooter() {
             </button>
             <button type="button" onClick={() => startQuiz()} className="text-link text-ivory">
               Find Your Perfect Service
+            </button>
+            <button type="button" onClick={() => goTo('before-after')} className="text-link text-ivory">
+              {BEFORE_AFTER_TITLE}
             </button>
             <button type="button" onClick={() => goTo('treatment-plans')} className="text-link text-ivory">
               Treatment Plans

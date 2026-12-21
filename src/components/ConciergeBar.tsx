@@ -3,6 +3,7 @@ import { brands, CHERRY_COMPLIANCE, CHERRY_FINANCING } from '../data/brands'
 import { ReferralReminder } from './ReferralReminder'
 import { useConcierge } from '../context/ConciergeContext'
 import { isKioskMode } from '../lib/kiosk'
+import { BEFORE_AFTER_TITLE } from '../data/beforeAfter'
 import { FULL_SERVICE_MENU_TITLE, PRODUCTS_TITLE } from '../lib/routes'
 
 export function ConciergeBar() {
@@ -237,6 +238,13 @@ export function ConciergeBar() {
                 Back
               </button>
             )}
+            <button
+              type="button"
+              onClick={() => navigate(() => goTo('before-after'))}
+              className="tap text-left font-nav text-sm uppercase tracking-[0.14em] text-brick"
+            >
+              {BEFORE_AFTER_TITLE}
+            </button>
             <button type="button" onClick={() => navigate(() => goTo('mod'))} className="tap text-left font-nav text-sm uppercase tracking-[0.14em] xl:hidden">
               MOD Medspa
             </button>

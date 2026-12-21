@@ -26,11 +26,11 @@ GitHub Pages is published from `main` to `https://themodsls.github.io/mod-style-
 - Our Full Service Menu with both locations, category groupings, Phorest booking, and SVG QR codes
 - Our Products page for professional-grade salon and medical-grade lines
 - The Beauty Edit editorial magazine hub
-- Transformation Gallery with combined MOD results and Style Lounge before/after sliders
+- Before & After gallery with Skin and Hair tabs, treatment filters, and a lightbox
 - Combined prize wheel with four Style Lounge perks and four MOD Medspa perks
 - Inactivity reset for shared-kiosk use
 
-Service menus live in `src/data/services.ts`. Beauty Edit stories live in `src/data/beautyEdit.ts`. Transformation photos and copy live in `src/data/transformations.ts` so future before-and-afters can be added without changing UI code.
+Service menus live in `src/data/services.ts`. Beauty Edit stories live in `src/data/beautyEdit.ts`. Before & After photos live in `src/data/beforeAfter.ts` and `public/photos/ba-*.jpg`. Add a square JPEG and an entry there to include another Skin or Hair result.
 
 ## Staff QR codes and referral tracking
 

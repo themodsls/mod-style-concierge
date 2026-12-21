@@ -21,6 +21,8 @@ const HASH_ALIASES: Record<string, ScreenId> = {
   'our-products': 'products',
   'beauty-edit': 'beauty-edit',
   instagram: 'instagram',
+  'before-after': 'before-after',
+  'before-and-after': 'before-after',
 }
 
 export interface ParsedRoute {
@@ -65,6 +67,8 @@ export function titleForRoute(screen: ScreenId): string {
       return 'Instagram · Empowering Beauty'
     case 'beauty-edit':
       return 'The Beauty Edit · Empowering Beauty'
+    case 'before-after':
+      return 'Before & After · Empowering Beauty'
     case 'all':
       return `${FULL_SERVICE_MENU_TITLE} · Empowering Beauty`
     default:

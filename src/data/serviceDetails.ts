@@ -96,7 +96,7 @@ const categoryExpect: Record<string, string> = {
   color:
     'Your color appointment begins with a consultation about tone, maintenance, and the look you want. Your stylist will then apply color, process, and finish with a polished style.',
   extensions:
-    'The Style Lounge team will talk through length, fullness, and the method that fits your hair. Consultations cover care, timing, and next steps. Call (507) 437-9333 for a free extension consultation.',
+    'Guests can book Extension Consultation and Hair Tinsel online. Full extension installs start with a consultation, where the Style Lounge team talks through length, fullness, method, care, and timing. Call (507) 437-9333 for a free extension consultation.',
   treatments:
     'These services are designed as focused add-ons or standalone hair-care moments. Your stylist will explain the treatment, apply it with care, and finish with a healthy-looking shine.',
   texture:
@@ -119,7 +119,9 @@ function faqsFor(service: Service): ServiceFaq[] {
       answer:
         service.id === 'mod-weight-loss'
           ? 'Visit the Medical Weight Loss site or schedule a MOD appointment and select “GLP1 Weightloss Program.” You can also scan the QR code on this page.'
-          : `Use Book on Phorest or Scan QR on Phone to reserve with ${service.brand === 'mod' ? 'The MOD Medspa' : 'The Style Lounge Salon'}.`,
+          : isConsultFirstExtension(service)
+            ? 'Full extension installs start with a consultation. Book Extension Consultation or Hair Tinsel on Phorest, or scan the QR code on this page.'
+            : `Use Book on Phorest or Scan QR on Phone to reserve with ${service.brand === 'mod' ? 'The MOD Medspa' : 'The Style Lounge Salon'}.`,
     },
   ]
 
@@ -259,6 +261,13 @@ export function bookingActionUrl(service: Service) {
   return service.bookingUrl
 }
 
-export function bookingActionLabel(_service: Service) {
+const CONSULT_FIRST_EXTENSION_IDS = new Set(['sl-handtied', 'sl-tapein', 'sl-ktip'])
+
+export function isConsultFirstExtension(service: Service) {
+  return CONSULT_FIRST_EXTENSION_IDS.has(service.id)
+}
+
+export function bookingActionLabel(service: Service) {
+  if (isConsultFirstExtension(service)) return 'Book Extension Consultation'
   return 'Book on Phorest'
 }

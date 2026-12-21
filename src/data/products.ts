@@ -35,6 +35,28 @@ export const salonProductLines: ProductLine[] = [
     photoAlt: "Stylist at the Style Lounge color bar holding L'ANZA color",
     photoPosition: 'center 28%',
   },
+  {
+    id: 'jane-iredale',
+    brand: 'style-lounge',
+    name: 'Jane Iredale',
+    focus: 'Mineral makeup with skincare benefits',
+    description:
+      'Jane Iredale is the mineral makeup line on the Style Lounge beauty bar. Think complexion, glow, and everyday polish that can sit beside a fresh cut or event look — beauty that performs, without turning your morning into a chemistry experiment.',
+    photo: assetUrl('photos/sl-makeup.jpg'),
+    photoAlt: 'Jane Iredale mineral makeup display with powders, lip colors, and complexion products at The Style Lounge Salon',
+    photoPosition: 'center 42%',
+  },
+  {
+    id: 'easihair-pro',
+    brand: 'style-lounge',
+    name: 'easihair pro Extensions',
+    focus: 'Hand-tied, tape-in, and extension hair',
+    description:
+      'easihair pro Extensions are the professional extension line behind Style Lounge installs. Full extension services start with a consultation, so a certified stylist can match length, color, and method before any hair is ordered or placed.',
+    photo: assetUrl('photos/sl-extensions-install.jpg'),
+    photoAlt: 'Style Lounge stylist preparing hair for an easihair pro extension appointment',
+    photoPosition: 'center 28%',
+  },
 ]
 
 export const medspaProductLines: ProductLine[] = [

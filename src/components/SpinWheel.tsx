@@ -4,8 +4,8 @@ import { PERK_REDEMPTION, spinPerks } from '../data/perks'
 import { ReferralReminder } from './ReferralReminder'
 import { useConcierge } from '../context/ConciergeContext'
 
-const SIZE = 320
-const RADIUS = 150
+const SIZE = 360
+const RADIUS = 168
 const CENTER = SIZE / 2
 
 function polar(angle: number, radius: number) {
@@ -24,6 +24,24 @@ function slicePath(index: number, total: number) {
   return `M ${CENTER} ${CENTER} L ${a.x} ${a.y} A ${RADIUS} ${RADIUS} 0 0 1 ${b.x} ${b.y} Z`
 }
 
+function wrapWheelLabel(label: string) {
+  const words = label.split(' ')
+  if (label.length <= 12 || words.length === 1) return [label]
+  const lines: string[] = []
+  let current = ''
+  for (const word of words) {
+    const next = current ? `${current} ${word}` : word
+    if (current && next.length > 12) {
+      lines.push(current)
+      current = word
+    } else {
+      current = next
+    }
+  }
+  if (current) lines.push(current)
+  return lines
+}
+
 export function SpinWheel() {
   const { hasSpun, spunPerk, setSpunPerk, openQr } = useConcierge()
   const [rotation, setRotation] = useState(0)
@@ -34,8 +52,14 @@ export function SpinWheel() {
     () =>
       spinPerks.map((perk, index) => {
         const angle = index * slice + slice / 2
-        const point = polar(angle, 92)
-        return { perk, angle, point }
+        const point = polar(angle, 104)
+        const flip = angle > 90 && angle < 270
+        return {
+          perk,
+          point,
+          textAngle: flip ? angle + 180 : angle,
+          lines: wrapWheelLabel(perk.wheelLabel),
+        }
       }),
     [slice],
   )
@@ -55,12 +79,13 @@ export function SpinWheel() {
 
   return (
     <section className="border-t border-blush pt-8">
-      <p className="eyebrow">Sister-brand perk</p>
+      <p className="eyebrow">Guest perk</p>
       <h2 className="mt-2 font-display text-[1.7rem] text-charcoal md:text-[2rem]">
-        Spin for Your Sister-Brand Perk
+        Spin for Your Perk
       </h2>
       <p className="mt-2 max-w-2xl font-body text-sm text-charcoal/80">
-        One spin per guest. Slices alternate The MOD Medspa and The Style Lounge Salon.
+        One spin per guest. Four prizes from The Style Lounge Salon and four from The MOD Medspa.
+        Walnut slices are Style Lounge. Brick slices are MOD.
       </p>
 
       <div className="mt-5 flex flex-col items-center gap-6 lg:flex-row lg:items-start">
@@ -72,6 +97,8 @@ export function SpinWheel() {
             viewBox={`0 0 ${SIZE} ${SIZE}`}
             className="wheel-spin max-w-full"
             style={{ transform: `rotate(${rotation}deg)` }}
+            role="img"
+            aria-label="Prize wheel with four Style Lounge prizes and four MOD Medspa prizes"
           >
             {spinPerks.map((perk, index) => (
               <path
@@ -82,7 +109,7 @@ export function SpinWheel() {
                 strokeWidth="2"
               />
             ))}
-            {labels.map(({ perk, angle, point }) => (
+            {labels.map(({ perk, point, textAngle, lines }) => (
               <text
                 key={`${perk.id}-label`}
                 x={point.x}
@@ -92,12 +119,23 @@ export function SpinWheel() {
                 fill="#faf8f5"
                 fontSize="11"
                 fontFamily="Josefin Sans, sans-serif"
-                transform={`rotate(${angle} ${point.x} ${point.y})`}
+                transform={`rotate(${textAngle} ${point.x} ${point.y})`}
               >
-                {perk.brand === 'mod' ? 'MOD' : 'SL'}
+                {lines.map((line, lineIndex) => (
+                  <tspan
+                    key={`${perk.id}-${line}`}
+                    x={point.x}
+                    dy={lineIndex === 0 ? `${-((lines.length - 1) * 0.5)}em` : '1.1em'}
+                  >
+                    {line}
+                  </tspan>
+                ))}
+                <tspan x={point.x} dy="1.2em" fontSize="9">
+                  {perk.brand === 'mod' ? 'MOD' : 'SL'}
+                </tspan>
               </text>
             ))}
-            <circle cx={CENTER} cy={CENTER} r="28" fill="#1e1d1b" />
+            <circle cx={CENTER} cy={CENTER} r="30" fill="#1e1d1b" />
             <text
               x={CENTER}
               y={CENTER}
@@ -113,6 +151,14 @@ export function SpinWheel() {
         </div>
 
         <div className="w-full max-w-md">
+          <ul className="mb-4 space-y-1 font-body text-sm text-charcoal/80">
+            {spinPerks.map((perk) => (
+              <li key={`${perk.id}-list`}>
+                {perk.title}
+                <span className="text-charcoal/55"> · {brands[perk.brand].name}</span>
+              </li>
+            ))}
+          </ul>
           <button
             type="button"
             onClick={spin}
@@ -124,9 +170,11 @@ export function SpinWheel() {
 
           {spunPerk && (
             <div className="fade-up mt-4 border-t border-blush pt-4">
-              <p className="eyebrow">{brands[spunPerk.brand].shortName}</p>
+              <p className="eyebrow">{brands[spunPerk.brand].name}</p>
               <h3 className="mt-3 font-display text-3xl text-charcoal">{spunPerk.title}</h3>
-              <p className="mt-2 font-body text-charcoal">{spunPerk.detail}</p>
+              <p className="mt-2 font-body text-charcoal">
+                Redeem this perk at {brands[spunPerk.brand].name}.
+              </p>
               <p className="mt-3 font-nav text-xs uppercase tracking-[0.12em] text-taupe">
                 {PERK_REDEMPTION}
               </p>
@@ -135,7 +183,7 @@ export function SpinWheel() {
                   href={brands[spunPerk.brand].bookingUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-book"
+                  className={spunPerk.brand === 'mod' ? 'btn-book' : 'btn-book-teal'}
                   data-track-detail={spunPerk.title}
                 >
                   Book on Phorest
@@ -144,7 +192,7 @@ export function SpinWheel() {
                   type="button"
                   onClick={() =>
                     openQr(
-                      `Book ${brands[spunPerk.brand].shortName}`,
+                      `Book ${brands[spunPerk.brand].name}`,
                       brands[spunPerk.brand].bookingUrl,
                     )
                   }

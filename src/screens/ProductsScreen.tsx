@@ -69,14 +69,14 @@ export function ProductsScreen() {
             alt="The Style Lounge Salon"
             className="h-12 w-auto"
           />
-          <p className="eyebrow mt-6">The brands our stylists trust</p>
+          <p className="eyebrow mt-6">Brands We Carry</p>
           <h2 className="mt-2 font-display text-[1.85rem] font-bold leading-tight text-slcharcoal md:text-[2.35rem]">
             The Style Lounge Salon
           </h2>
           <p className="mt-4 max-w-3xl font-body text-base leading-relaxed text-charcoal/85">
             Salon haircare should feel like the appointment followed you home. Our stylists work
-            with professional lines they trust for scalp health, strength, shine, and color that
-            still looks intentional on day four.
+            with professional lines they trust for scalp health, strength, shine, color, mineral
+            makeup, and easihair pro extensions that still look intentional on day four.
           </p>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {salonProductLines.map((line) => (

@@ -919,7 +919,8 @@ export const services: Service[] = [
     price: '$45',
     description:
       'Clarifying and strengthening care for healthy, shiny, smooth, strong hair.',
-    photo: assetUrl('photos/sl-shampoo.jpg'),
+    photo: assetUrl('photos/sl-kerastase.jpg'),
+    photoPosition: 'center center',
     bookingUrl: bookingUrlForService('sl-premiere'),
     tags: ['self-care', 'hair-refresh', 'sixty'],
   },
@@ -931,7 +932,8 @@ export const services: Service[] = [
     price: '$30',
     description:
       'A custom add-on to any haircut or color for a nourishing boost.',
-    photo: assetUrl('photos/sl-shampoo.jpg'),
+    photo: assetUrl('photos/sl-kerastase.jpg'),
+    photoPosition: 'center center',
     bookingUrl: bookingUrlForService('sl-fusio'),
     tags: ['self-care', 'hair-refresh', 'quick'],
   },
@@ -944,6 +946,7 @@ export const services: Service[] = [
     description:
       'A quick, targeted treatment designed to rescue damaged or distressed hair in one session, repairing and strengthening for a healthier-looking finish.',
     photo: assetUrl('photos/sl-lanza.jpg'),
+    photoPosition: 'center center',
     bookingUrl: bookingUrlForService('sl-lanza-emergency'),
     tags: ['self-care', 'hair-refresh'],
   },
@@ -956,6 +959,7 @@ export const services: Service[] = [
     description:
       'A nourishing salon treatment that helps repair damage, strengthen strands, and restore shine.',
     photo: assetUrl('photos/sl-lanza.jpg'),
+    photoPosition: 'center center',
     bookingUrl: bookingUrlForService('sl-lanza-ultimate'),
     tags: ['self-care', 'hair-refresh', 'sixty'],
   },

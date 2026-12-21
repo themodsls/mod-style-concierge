@@ -20,9 +20,10 @@ export const salonProductLines: ProductLine[] = [
     focus: 'Luxury salon haircare rituals',
     description:
       'Kérastase is the luxury salon line our stylists reach for when hair wants a ritual, not a guess. Think scalp health, moisture, repair, and shine — the kind of care that makes a blowout feel finished, then keeps the conversation going at home.',
-    photo: assetUrl('photos/sl-shampoo.jpg'),
-    photoAlt: 'Guest relaxing during a shampoo and scalp massage at The Style Lounge Salon',
-    photoPosition: 'center 40%',
+    photo: assetUrl('photos/sl-kerastase.jpg'),
+    photoAlt:
+      'Kérastase Genesis Homme strength and thickness spray and texturizing clay, with a Genesis fortifying serum box',
+    photoPosition: 'center center',
   },
   {
     id: 'lanza',
@@ -31,9 +32,10 @@ export const salonProductLines: ProductLine[] = [
     focus: 'Professional healing haircare',
     description:
       "L'ANZA is professional healing haircare focused on strength, radiance, and color longevity. If your color is the main character, this is the supporting cast that helps it stay camera-ready between visits.",
-    photo: assetUrl('photos/sl-lanza-bar.jpg'),
-    photoAlt: "Stylist at the Style Lounge color bar holding L'ANZA color",
-    photoPosition: 'center 28%',
+    photo: assetUrl('photos/sl-lanza.jpg'),
+    photoAlt:
+      "L'ANZA Healing Moisture and Healing Volume shampoo, conditioner, and styling products on the salon shelf",
+    photoPosition: 'center center',
   },
   {
     id: 'jane-iredale',

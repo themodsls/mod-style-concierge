@@ -27,14 +27,14 @@ export const spinPerks: SpinPerk[] = [
     brand: 'mod',
     title: 'Dermaplaning Add-On',
     detail: 'Redeem at The MOD Medspa.',
-    wheelLabel: 'Dermaplaning',
+    wheelLabel: 'Dermaplaning Add-On',
   },
   {
     id: 'sl-perk-retail',
     brand: 'style-lounge',
     title: '10% Off Retail Purchase',
     detail: 'Redeem at The Style Lounge Salon.',
-    wheelLabel: '10% Off Retail',
+    wheelLabel: 'Retail Purchase',
   },
   {
     id: 'mod-perk-neck-skinpen',

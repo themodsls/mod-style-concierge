@@ -26,12 +26,12 @@ function slicePath(index: number, total: number) {
 
 function wrapWheelLabel(label: string) {
   const words = label.split(' ')
-  if (label.length <= 11 || words.length === 1) return [label]
+  if (label.length <= 12 || words.length === 1) return [label]
   const lines: string[] = []
   let current = ''
   for (const word of words) {
     const next = current ? `${current} ${word}` : word
-    if (current && next.length > 11) {
+    if (current && next.length > 12) {
       lines.push(current)
       current = word
     } else {
@@ -173,7 +173,7 @@ export function SpinWheel() {
               <p className="eyebrow">{brands[spunPerk.brand].name}</p>
               <h3 className="mt-3 font-display text-3xl text-charcoal">{spunPerk.title}</h3>
               <p className="mt-2 font-body text-charcoal">
-                This perk is for {brands[spunPerk.brand].name}. {spunPerk.detail}
+                Redeem this perk at {brands[spunPerk.brand].name}.
               </p>
               <p className="mt-3 font-nav text-xs uppercase tracking-[0.12em] text-taupe">
                 {PERK_REDEMPTION}

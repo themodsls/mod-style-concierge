@@ -48,7 +48,7 @@ export const brands = {
 }
 
 export const CHERRY_FINANCING = {
-  mod: 'https://pay.withcherry.com/glowmedspaaustin?utm_source=finder-revamp&m=3091',
+  mod: 'https://pay.withcherry.com/themodmedspa?utm_source=finder-revamp&m=3091',
   'style-lounge': 'https://pay.withcherry.com/thestyleloungesalon?utm_source=finder-revamp&m=3820',
 } as const
 

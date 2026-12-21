@@ -215,19 +215,19 @@ const HAIR_GOAL_MATCHES: Record<string, MatchSeed[]> = {
   ],
   extensions: [
     {
+      id: 'sl-extension-consult',
+      plainName: 'Extension Consultation',
+      why: 'Full extension installs start with a consultation. Guests can book Extension Consultation online.',
+    },
+    {
+      id: 'sl-tinsel',
+      plainName: 'Hair Tinsel',
+      why: 'Hair Tinsel can be booked online when you want a little sparkle without a full extension install.',
+    },
+    {
       id: 'sl-handtied',
       plainName: 'Hand-Tied Extensions',
-      why: 'Listed for fullness and movement. Pricing is shared during a consultation.',
-    },
-    {
-      id: 'sl-tapein',
-      plainName: 'Tape-In Extensions',
-      why: 'Another extension option on the Style Lounge menu for added length or fullness.',
-    },
-    {
-      id: 'sl-ktip',
-      plainName: 'K-Tip Extensions',
-      why: 'Keratin-bonded individual extensions for natural-looking volume and length.',
+      why: 'Listed for fullness and movement. Pricing is shared during a consultation, and installs start there.',
     },
   ],
   treatment: [
@@ -458,9 +458,9 @@ function recommendHair(answers: QuizAnswers): GuidedMatch[] {
   if (answers['hair-start'] === 'consult' || answers['hair-goal'] === 'extensions') {
     if (answers['hair-goal'] === 'extensions') {
       seeds.unshift({
-        id: 'sl-handtied',
-        plainName: 'Hand-Tied Extensions',
-        why: 'Listed for fullness and movement. Pricing is shared during a consultation. Call (507) 437-9333 for a free extension consultation.',
+        id: 'sl-extension-consult',
+        plainName: 'Extension Consultation',
+        why: 'Full extension installs start with a consultation. Book Extension Consultation online, or call (507) 437-9333.',
       })
     }
   }

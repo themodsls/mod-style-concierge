@@ -200,6 +200,12 @@ function BrandMenu({
                 {category.items.length} {category.items.length === 1 ? 'service' : 'services'}
               </p>
             </div>
+            {brand === 'style-lounge' && category.id === 'extensions' && (
+              <p className="mt-3 max-w-3xl font-body text-sm leading-relaxed text-charcoal/80">
+                Book Extension Consultation or Hair Tinsel online. Full extension installs start with
+                a consultation.
+              </p>
+            )}
             <div className="mt-5 grid gap-4 md:grid-cols-2">
               {category.items.map((service) => (
                 <MenuServiceCard key={service.id} service={service} />

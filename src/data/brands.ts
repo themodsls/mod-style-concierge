@@ -77,7 +77,7 @@ export const styleLoungeCategories: { id: string; label: string }[] = [
   { id: 'all', label: 'All Style Lounge' },
   { id: 'haircuts', label: 'Haircuts & Styling' },
   { id: 'color', label: 'Color & Dimensional Color' },
-  { id: 'extensions', label: 'Extensions & Toppers' },
+  { id: 'extensions', label: 'Extension Consultation & Hair Tinsel' },
   { id: 'treatments', label: 'Treatments' },
   { id: 'texture', label: 'Texture' },
   { id: 'brows-waxing', label: 'Waxing' },

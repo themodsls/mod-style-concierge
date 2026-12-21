@@ -1,55 +1,77 @@
-import type { SpinPerk } from '../types'
+import type { BrandId, SpinPerk } from '../types'
 
-export const spinPerks: SpinPerk[] = [
+export const salonSpinPerks: SpinPerk[] = [
   {
-    id: 'perk-1',
-    brand: 'mod',
-    title: '$25 Off Your First MOD Service',
-    detail: '$25 Off Your First MOD Service',
-  },
-  {
-    id: 'perk-2',
+    id: 'sl-perk-lanza-ultimate',
     brand: 'style-lounge',
-    title: 'Free Deep Conditioning or Shine Gloss Add-On',
-    detail: 'Free Deep Conditioning or Shine Gloss Add-On (with your next hair appointment)',
+    title: "L'ANZA Ultimate Treatment",
+    detail: "L'ANZA Ultimate Treatment",
+    wheelLabel: "L'ANZA Ultimate",
   },
   {
-    id: 'perk-3',
-    brand: 'mod',
-    title: 'Free Dermaplaning Add-On',
-    detail: 'Free Dermaplaning Add-On (with any facial)',
-  },
-  {
-    id: 'perk-4',
+    id: 'sl-perk-fusio-dose',
     brand: 'style-lounge',
-    title: '$20 Off Color, Cut, or Extension/Topper',
-    detail: '$20 Off Your Next Color, Cut, or Extension/Topper Service',
+    title: 'Fusio-Dose Treatment',
+    detail: 'Fusio-Dose Treatment',
+    wheelLabel: 'Fusio-Dose',
   },
   {
-    id: 'perk-5',
-    brand: 'mod',
-    title: '10% Off Medical-Grade Skincare',
-    detail: '10% Off Medical-Grade Skincare',
-  },
-  {
-    id: 'perk-6',
+    id: 'sl-perk-retail',
     brand: 'style-lounge',
-    title: 'Complimentary Brow Shaping',
-    detail: 'Complimentary Brow Shaping (with any booked service)',
+    title: '10% Off Retail Purchase',
+    detail: '10% Off Retail Purchase',
+    wheelLabel: '10% Off Retail',
   },
   {
-    id: 'perk-7',
-    brand: 'mod',
-    title: 'Complimentary Consultation + Glow Plan',
-    detail: 'Complimentary Skin or Injectable Consultation + Personalized Glow Plan',
-  },
-  {
-    id: 'perk-8',
+    id: 'sl-perk-brow-arching',
     brand: 'style-lounge',
-    title: 'Free Travel-Size Hair Product',
-    detail: 'Free Travel-Size Hair Product (at checkout)',
+    title: 'Brow Arching',
+    detail: 'Brow Arching',
+    wheelLabel: 'Brow Arching',
+  },
+  {
+    id: 'sl-perk-brow-tint',
+    brand: 'style-lounge',
+    title: 'Brow Tint',
+    detail: 'Brow Tint',
+    wheelLabel: 'Brow Tint',
   },
 ]
+
+export const spaSpinPerks: SpinPerk[] = [
+  {
+    id: 'mod-perk-retail',
+    brand: 'mod',
+    title: '10% Off Retail',
+    detail: '10% Off Retail',
+    wheelLabel: '10% Off Retail',
+  },
+  {
+    id: 'mod-perk-dermaplane',
+    brand: 'mod',
+    title: 'Dermaplaning Add-On',
+    detail: 'Dermaplaning Add-On',
+    wheelLabel: 'Dermaplaning Add-On',
+  },
+  {
+    id: 'mod-perk-neck-skinpen',
+    brand: 'mod',
+    title: 'Free Neck with SkinPen',
+    detail: 'Free Neck with SkinPen',
+    wheelLabel: 'Free Neck + SkinPen',
+  },
+  {
+    id: 'mod-perk-25-off',
+    brand: 'mod',
+    title: '$25 Off Any Service Over $100',
+    detail: '$25 Off Any Service Over $100',
+    wheelLabel: '$25 Off $100+',
+  },
+]
+
+export function spinPerksFor(brand: BrandId): SpinPerk[] {
+  return brand === 'mod' ? spaSpinPerks : salonSpinPerks
+}
 
 export const PERK_REDEMPTION =
   'Show this screen at the front desk to redeem · One perk per guest'

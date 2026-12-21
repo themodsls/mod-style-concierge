@@ -219,12 +219,12 @@ export const newServiceFeatures: NewServiceFeature[] = [
   },
   {
     id: 'new-extensions-toppers',
-    title: 'Style Lounge Extensions & Hair Toppers',
+    title: 'Extension Consultation & Hair Tinsel',
     price: 'Consultation',
-    hook: 'Hand-Tied, Tape-In, and K-Tip extensions, plus a Hair Toppers Consultation. Details and pricing are shared with the Style Lounge team.',
+    hook: 'Book Extension Consultation or Hair Tinsel online. Full extension installs start with a consultation, where details and pricing are shared with the Style Lounge team.',
     photo: assetUrl('photos/sl-extensions-result.jpg'),
-    serviceId: 'sl-handtied',
-    extraServiceIds: ['sl-tapein', 'sl-ktip', 'sl-toppers'],
+    serviceId: 'sl-extension-consult',
+    extraServiceIds: ['sl-tinsel', 'sl-handtied', 'sl-tapein', 'sl-ktip'],
   },
 ]
 
@@ -236,7 +236,7 @@ export const productShowcases: ProductShowcase[] = [
   {
     id: 'products-mod',
     title: 'MOD medical-grade skincare guidance',
-    hook: 'Ask your provider for a personalized regimen + remember 10% off skincare perk on the Find Your Perfect Service wheel.',
+    hook: 'Ask your provider for a personalized regimen + remember the 10% Off Retail perk on the MOD prize wheel.',
     photo: assetUrl('photos/mod-skincare.jpg'),
     brandLabel: 'MOD Medspa',
   },
@@ -306,14 +306,14 @@ export const didYouKnowCards: DidYouKnowCard[] = [
   {
     id: 'dyk-glow-finder',
     title: 'Not sure where to start?',
-    fact: 'Find Your Perfect Service is a short discovery experience. Choose Skin or Hair, answer a few questions, then finish with the Sister-Brand Perk Wheel — one spin per guest.',
+    fact: 'Find Your Perfect Service is a short discovery experience. Choose Skin or Hair, answer a few questions, then finish with the Style Lounge and MOD prize wheels — one spin per wheel, per guest.',
     cta: { type: 'quiz', label: 'Find Your Perfect Service' },
   },
   {
     id: 'dyk-extensions',
     title: 'Extensions start with a conversation',
-    fact: 'Hand-Tied, Tape-In, and K-Tip extensions are priced upon consultation. The Style Lounge is an Easihair Pro Certified Salon, and a free extension consultation is available at (507) 437-9333.',
-    cta: { type: 'service', serviceId: 'sl-handtied', label: 'Explore Service' },
+    fact: 'Guests can book Extension Consultation and Hair Tinsel online. Full extension installs start with a consultation. The Style Lounge is an easihair pro Certified Salon, and a free extension consultation is available at (507) 437-9333.',
+    cta: { type: 'service', serviceId: 'sl-extension-consult', label: 'Explore Consultation' },
   },
   {
     id: 'dyk-weight-loss',

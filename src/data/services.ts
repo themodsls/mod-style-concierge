@@ -825,8 +825,8 @@ export const services: Service[] = [
     name: 'Extension Consultation',
     price: '$0',
     description:
-      'A complimentary consultation with a Certified Easihair Pro extension stylist. Extension pricing is shared during the consultation.',
-    details: 'Call (507) 437-9333 or book the consultation on Phorest.',
+      'Book this complimentary consultation online. Full extension installs start with a consultation with a Certified easihair pro extension stylist. Extension pricing is shared during the consultation.',
+    details: 'Guests can book Extension Consultation and Hair Tinsel online. Call (507) 437-9333 or book the consultation on Phorest.',
     photo: assetUrl('photos/sl-extensions-install.jpg'),
     photoPosition: 'center 30%',
     bookingUrl: bookingUrlForService('sl-extension-consult'),
@@ -839,7 +839,7 @@ export const services: Service[] = [
     name: 'REVIVE Extension Consult',
     price: '$0',
     description:
-      'A REVIVE extension consultation. Pricing for the extension service is shared during the consult.',
+      'A REVIVE extension consultation. Full extension installs start with a consultation, and pricing is shared during the consult.',
     bookingUrl: bookingUrlForService('sl-revive-consult'),
     tags: ['fuller-longer', 'expert-chat'],
   },
@@ -850,9 +850,9 @@ export const services: Service[] = [
     name: 'Hand-Tied Extensions',
     price: 'Pricing by consultation',
     description:
-      'Fullness and movement without added tension, sewn into a beaded foundation. Easihair Pro Certified Salon.',
+      'Fullness and movement without added tension, sewn into a beaded foundation. Full extension installs start with a consultation. easihair pro Certified Salon.',
     details:
-      'Free extension consultation by calling (507) 437-9333. Custom trim by a stylist is required. Reapplication recommended every 6–10 weeks. 50% deposit to reserve.',
+      'Book Extension Consultation online first. Custom trim by a stylist is required. Reapplication recommended every 6–10 weeks. 50% deposit to reserve. Call (507) 437-9333.',
     photo: assetUrl('photos/sl-extensions-install.jpg'),
     photoPosition: 'center 30%',
     bookingUrl: bookingUrlForService('sl-handtied'),
@@ -865,9 +865,9 @@ export const services: Service[] = [
     name: 'Tape-In Extensions',
     price: 'Pricing by consultation',
     description:
-      'Quick, versatile length and volume with ultra-thin wefts that lay flat. Tape-ins are 100% cuticle intact Remy human hair.',
+      'Quick, versatile length and volume with ultra-thin wefts that lay flat. Tape-ins are 100% cuticle intact Remy human hair. Full extension installs start with a consultation.',
     details:
-      'A full length transformation can be done in under 60 minutes. Free consultation: (507) 437-9333.',
+      'Book Extension Consultation online first. A full length transformation can be done in under 60 minutes after the consult. Call (507) 437-9333.',
     photo: assetUrl('photos/sl-extensions-result.jpg'),
     photoPosition: 'center 32%',
     bookingUrl: bookingUrlForService('sl-tapein'),
@@ -880,7 +880,8 @@ export const services: Service[] = [
     name: 'K-Tip Extensions',
     price: 'Pricing by consultation',
     description:
-      'Keratin-bonded individual extensions for long-lasting, natural-looking volume and length.',
+      'Keratin-bonded individual extensions for long-lasting, natural-looking volume and length. Full extension installs start with a consultation.',
+    details: 'Book Extension Consultation online first. Call (507) 437-9333.',
     photo: assetUrl('photos/sl-extensions-result.jpg'),
     photoPosition: 'center 32%',
     bookingUrl: bookingUrlForService('sl-ktip'),
@@ -893,7 +894,7 @@ export const services: Service[] = [
     name: 'Hair Toppers Consultation',
     price: '$0',
     description:
-      'Ask the Style Lounge team about hair toppers. Details and pricing are shared during a consultation; call (507) 437-9333.',
+      'Ask the Style Lounge team about hair toppers. Full topper services start with a consultation. Details and pricing are shared during the consult; call (507) 437-9333.',
     bookingUrl: bookingUrlForService('sl-toppers'),
     tags: ['fuller-longer', 'expert-chat'],
   },
@@ -901,10 +902,10 @@ export const services: Service[] = [
     id: 'sl-tinsel',
     brand: 'style-lounge',
     category: 'extensions',
-    name: 'Tinsel – 2 Bead Placement',
+    name: 'Hair Tinsel',
     price: '$15',
     description:
-      'Two bead placements of glitter tinsel for a little fun in the hair, available in a variety of colors.',
+      'Two bead placements of glitter tinsel for a little fun in the hair, available in a variety of colors. Hair Tinsel can be booked online.',
     photo: assetUrl('photos/sl-style.jpg'),
     photoPosition: 'center 36%',
     bookingUrl: bookingUrlForService('sl-tinsel'),

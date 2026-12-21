@@ -27,7 +27,7 @@ GitHub Pages is published from `main` to `https://themodsls.github.io/mod-style-
 - Our Products page for professional-grade salon and medical-grade lines
 - The Beauty Edit editorial magazine hub
 - Transformation Gallery with combined MOD results and Style Lounge before/after sliders
-- Perk spin wheel with the eight approved perks
+- Style Lounge prize wheel with five salon perks and MOD prize wheel with four spa perks
 - Inactivity reset for shared-kiosk use
 
 Service menus live in `src/data/services.ts`. Beauty Edit stories live in `src/data/beautyEdit.ts`. Transformation photos and copy live in `src/data/transformations.ts` so future before-and-afters can be added without changing UI code.

@@ -236,6 +236,13 @@ export function DirectoryScreen({
           ))}
         </div>
 
+        {isSalon && (category === 'all' || category === 'extensions') && (
+          <p className="mt-4 max-w-3xl font-body text-sm leading-relaxed text-slcharcoal/80">
+            Extension Consultation & Hair Tinsel can be booked online. Full extension installs start
+            with a consultation.
+          </p>
+        )}
+
         <div className="mt-2">
           {visible.map((service) => (
             <ServiceCard key={service.id} service={service} />

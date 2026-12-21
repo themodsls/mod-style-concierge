@@ -119,6 +119,7 @@ export interface SpinPerk {
   brand: BrandId
   title: string
   detail: string
+  wheelLabel: string
 }
 
 export interface SpecialOffer {

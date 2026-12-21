@@ -14,6 +14,7 @@ import { ServiceDetailScreen } from './screens/ServiceDetailScreen'
 import { InstagramScreen } from './screens/InstagramScreen'
 import { ProductsScreen } from './screens/ProductsScreen'
 import { TreatmentPlansScreen } from './screens/TreatmentPlansScreen'
+import { BeforeAfterScreen } from './screens/BeforeAfterScreen'
 import { WelcomeScreen } from './screens/WelcomeScreen'
 
 function brandForScreen(screen: string, serviceId: string | null) {
@@ -49,6 +50,7 @@ function ConciergeApp() {
         {screen === 'products' && <ProductsScreen />}
         {screen === 'beauty-edit' && <BeautyEditScreen />}
         {screen === 'instagram' && <InstagramScreen />}
+        {screen === 'before-after' && <BeforeAfterScreen />}
       </main>
       <SiteFooter />
       <QrModal />

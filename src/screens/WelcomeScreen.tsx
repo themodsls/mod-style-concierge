@@ -2,6 +2,7 @@ import { CherryFinancingBand } from '../components/CherryFinancing'
 import { ReferralReminder } from '../components/ReferralReminder'
 import { SkinHairQualifier } from '../components/SkinHairQualifier'
 import { TransformationCard } from '../components/TransformationCard'
+import { BEFORE_AFTER_DISCLAIMER, BEFORE_AFTER_TITLE, beforeAfterForStudio } from '../data/beforeAfter'
 import { bridalCrossPromo, DECEMBER_SPECIALS_THROUGH, decemberSpecials } from '../data/specials'
 import { QUIZ_TITLE } from '../data/quiz'
 import { useConcierge } from '../context/ConciergeContext'
@@ -87,6 +88,42 @@ export function WelcomeScreen() {
             </button>
           </div>
         </article>
+      </section>
+
+      <section className="border-y-4 border-brick bg-linen">
+        <div className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">{BEFORE_AFTER_TITLE}</p>
+              <h2 className="mt-2 font-display text-[1.7rem] font-bold md:text-[2rem]">Real client photographs</h2>
+              <p className="mt-3 max-w-2xl font-body text-base leading-relaxed text-charcoal/85">
+                Skin results from The MOD Medspa. Hair transformations from The Style Lounge Salon
+                are on the way.
+              </p>
+            </div>
+            <button type="button" onClick={() => goTo('before-after')} className="btn-book">
+              View the gallery
+            </button>
+          </div>
+          <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+            {beforeAfterForStudio('skin').slice(0, 4).map((photo) => (
+              <button
+                key={photo.id}
+                type="button"
+                onClick={() => goTo('before-after')}
+                className="text-left"
+              >
+                <span className="block aspect-square overflow-hidden border border-stone bg-ivory shadow-sm">
+                  <img src={photo.image} alt="" className="h-full w-full object-cover" />
+                </span>
+                <span className="mt-2 block font-display text-[0.95rem] font-bold leading-snug sm:text-[1.05rem]">
+                  {photo.title}
+                </span>
+              </button>
+            ))}
+          </div>
+          <p className="mt-6 font-body text-sm text-charcoal/60">{BEFORE_AFTER_DISCLAIMER}</p>
+        </div>
       </section>
 
       <section className="bg-plaster">

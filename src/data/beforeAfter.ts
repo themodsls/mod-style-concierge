@@ -23,7 +23,7 @@ export type SkinTreatment =
   | 'brows-lashes'
   | 'body-waxing'
 
-export type HairTreatment = 'partline-toppers' | 'color-cut-extensions'
+export type HairTreatment = 'partline-toppers' | 'color-foil' | 'color-cut-extensions'
 
 export interface BeforeAfterPhoto {
   id: string
@@ -56,6 +56,7 @@ export const skinTreatmentFilters: { id: 'all' | SkinTreatment; label: string }[
 export const hairTreatmentFilters: { id: 'all' | HairTreatment; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'partline-toppers', label: 'Partline Toppers' },
+  { id: 'color-foil', label: 'Color & Foil' },
   { id: 'color-cut-extensions', label: 'Color, Cut & Extensions' },
 ]
 
@@ -164,6 +165,13 @@ export const beforeAfterPhotos: BeforeAfterPhoto[] = [
     hairTreatment: 'partline-toppers',
     title: 'Hairlosophy YOU Partline Topper — Blonde',
     image: assetUrl('photos/ba-hair-partline-blonde.jpg'),
+  },
+  {
+    id: 'ba-hair-transformation-foil',
+    studio: 'hair',
+    hairTreatment: 'color-foil',
+    title: 'Transformation Foil',
+    image: assetUrl('photos/ba-hair-transformation-foil.jpg'),
   },
   {
     id: 'ba-hair-color-cut-extensions',

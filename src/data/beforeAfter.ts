@@ -111,6 +111,13 @@ export const beforeAfterPhotos: BeforeAfterPhoto[] = [
     image: assetUrl('photos/ba-lip-filler.jpg'),
   },
   {
+    id: 'ba-lip-filler-02',
+    studio: 'skin',
+    treatment: 'lip-filler',
+    title: 'Lip Filler',
+    image: assetUrl('photos/ba-lip-filler-02.jpg'),
+  },
+  {
     id: 'ba-brow-lamination',
     studio: 'skin',
     treatment: 'brows-lashes',

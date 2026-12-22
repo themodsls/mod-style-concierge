@@ -1,36 +1,42 @@
 import { useCallback, useState } from 'react'
 import { BeforeAfterLightbox } from '../components/BeforeAfterLightbox'
+import { PartlineTopperSpotlight } from '../components/PartlineTopperSpotlight'
 import { useConcierge } from '../context/ConciergeContext'
 import {
   BEFORE_AFTER_DISCLAIMER,
   BEFORE_AFTER_TITLE,
   HAIR_EMPTY_MESSAGE,
   beforeAfterForStudio,
+  hairTreatmentFilters,
   skinTreatmentFilters,
   type BeforeAfterStudio,
+  type HairTreatment,
   type SkinTreatment,
 } from '../data/beforeAfter'
 
 export function BeforeAfterScreen() {
   const { goBack, goHome, goTo } = useConcierge()
   const [studio, setStudio] = useState<BeforeAfterStudio>('skin')
-  const [treatment, setTreatment] = useState<'all' | SkinTreatment>('all')
+  const [skinTreatment, setSkinTreatment] = useState<'all' | SkinTreatment>('all')
+  const [hairTreatment, setHairTreatment] = useState<'all' | HairTreatment>('all')
   const [activeId, setActiveId] = useState<string | null>(null)
 
-  const photos = beforeAfterForStudio(studio, treatment)
+  const photos = beforeAfterForStudio(
+    studio,
+    studio === 'skin' ? skinTreatment : hairTreatment,
+  )
 
   const selectStudio = (next: BeforeAfterStudio) => {
     setStudio(next)
-    setTreatment('all')
-    setActiveId(null)
-  }
-
-  const selectTreatment = (next: 'all' | SkinTreatment) => {
-    setTreatment(next)
+    setSkinTreatment('all')
+    setHairTreatment('all')
     setActiveId(null)
   }
 
   const closeLightbox = useCallback(() => setActiveId(null), [])
+
+  const filters = studio === 'skin' ? skinTreatmentFilters : hairTreatmentFilters
+  const selectedFilter = studio === 'skin' ? skinTreatment : hairTreatment
 
   return (
     <div className="fade-up bg-ivory">
@@ -97,35 +103,45 @@ export function BeforeAfterScreen() {
           aria-labelledby={studio === 'skin' ? 'before-after-tab-skin' : 'before-after-tab-hair'}
           className="pt-6"
         >
-          {studio === 'skin' && (
-            <div
-              className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1"
-              role="toolbar"
-              aria-label="Filter skin treatments"
-            >
-              {skinTreatmentFilters.map((item) => {
-                const selected = treatment === item.id
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => selectTreatment(item.id)}
-                    className={`tap shrink-0 border px-3 font-nav text-[11px] uppercase tracking-[0.14em] ${
-                      selected
+          <div
+            className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1"
+            role="toolbar"
+            aria-label={studio === 'skin' ? 'Filter skin treatments' : 'Filter hair services'}
+          >
+            {filters.map((item) => {
+              const selected = selectedFilter === item.id
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => {
+                    if (studio === 'skin') setSkinTreatment(item.id as 'all' | SkinTreatment)
+                    else setHairTreatment(item.id as 'all' | HairTreatment)
+                    setActiveId(null)
+                  }}
+                  className={`tap shrink-0 border px-3 font-nav text-[11px] uppercase tracking-[0.14em] ${
+                    selected
+                      ? studio === 'skin'
                         ? 'border-brick bg-brick text-ivory'
-                        : 'border-stone bg-ivory text-charcoal/75'
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                )
-              })}
+                        : 'border-walnut bg-walnut text-ivory'
+                      : 'border-stone bg-ivory text-charcoal/75'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              )
+            })}
+          </div>
+
+          {studio === 'hair' && (
+            <div className="mt-6">
+              <PartlineTopperSpotlight tone="gallery" />
             </div>
           )}
 
           {photos.length > 0 ? (
-            <ul className={`grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 xl:grid-cols-4 ${studio === 'skin' ? 'mt-6' : ''}`}>
+            <ul className="mt-6 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
               {photos.map((photo, index) => (
                 <li key={photo.id}>
                   <button
@@ -150,7 +166,7 @@ export function BeforeAfterScreen() {
               ))}
             </ul>
           ) : (
-            <div className="border-t-4 border-walnut bg-terrazzo px-6 py-14 text-center sm:px-10 sm:py-16">
+            <div className="mt-6 border-t-4 border-walnut bg-terrazzo px-6 py-14 text-center sm:px-10 sm:py-16">
               <p className="font-nav text-[11px] uppercase tracking-[0.18em] text-sagedeep">
                 The Style Lounge Salon
               </p>

@@ -261,7 +261,7 @@ export function bookingActionUrl(service: Service) {
   return service.bookingUrl
 }
 
-const CONSULT_FIRST_EXTENSION_IDS = new Set(['sl-handtied', 'sl-tapein', 'sl-ktip'])
+const CONSULT_FIRST_EXTENSION_IDS = new Set(['sl-handtied', 'sl-tapein', 'sl-ktip', 'sl-toppers'])
 
 export function isConsultFirstExtension(service: Service) {
   return CONSULT_FIRST_EXTENSION_IDS.has(service.id)

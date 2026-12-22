@@ -6,6 +6,8 @@ import {
   getServiceDetail,
 } from '../data/serviceDetails'
 import { getService } from '../data/services'
+import { PARTLINE_TOPPER_SERVICE_ID } from '../data/partlineToppers'
+import { PartlineTopperDetail } from '../components/PartlineTopperDetail'
 import { ReferralReminder } from '../components/ReferralReminder'
 import { useConcierge } from '../context/ConciergeContext'
 
@@ -13,6 +15,10 @@ export function ServiceDetailScreen() {
   const { serviceId, openService, openQr, openFullServiceMenu, goTo, goBack } = useConcierge()
   const service = serviceId ? getService(serviceId) : undefined
   const [openFaq, setOpenFaq] = useState<number | null>(0)
+
+  if (serviceId === PARTLINE_TOPPER_SERVICE_ID) {
+    return <PartlineTopperDetail />
+  }
 
   if (!service) {
     return (

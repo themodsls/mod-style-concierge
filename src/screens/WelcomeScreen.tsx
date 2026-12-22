@@ -1,4 +1,5 @@
 import { CherryFinancingBand } from '../components/CherryFinancing'
+import { PartlineTopperSpotlight } from '../components/PartlineTopperSpotlight'
 import { ReferralReminder } from '../components/ReferralReminder'
 import { SkinHairQualifier } from '../components/SkinHairQualifier'
 import { TransformationCard } from '../components/TransformationCard'
@@ -90,6 +91,12 @@ export function WelcomeScreen() {
         </article>
       </section>
 
+      <section className="border-b-4 border-walnut bg-terrazzo">
+        <div className="mx-auto max-w-[1180px]">
+          <PartlineTopperSpotlight />
+        </div>
+      </section>
+
       <section className="border-y-4 border-brick bg-linen">
         <div className="mx-auto max-w-[1180px] px-5 py-12 md:px-8 md:py-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -97,8 +104,8 @@ export function WelcomeScreen() {
               <p className="eyebrow">{BEFORE_AFTER_TITLE}</p>
               <h2 className="mt-2 font-display text-[1.7rem] font-bold md:text-[2rem]">Real client photographs</h2>
               <p className="mt-3 max-w-2xl font-body text-base leading-relaxed text-charcoal/85">
-                Skin results from The MOD Medspa. Hair transformations from The Style Lounge Salon
-                are on the way.
+                Skin results from The MOD Medspa and hair transformations from The Style Lounge
+                Salon.
               </p>
             </div>
             <button type="button" onClick={() => goTo('before-after')} className="btn-book">

@@ -891,12 +891,14 @@ export const services: Service[] = [
     id: 'sl-toppers',
     brand: 'style-lounge',
     category: 'extensions',
-    name: 'Hair Toppers Consultation',
+    name: 'Hairlosophy YOU Partline Toppers',
     price: '$0',
     description:
-      'Ask the Style Lounge team about hair toppers. Full topper services start with a consultation. Details and pricing are shared during the consult; call (507) 437-9333.',
+      'Meet the Hairlosophy YOU Clip-In Partline Toppers — a luxurious, customizable solution designed to create the appearance of naturally fuller, more dimensional hair. Full topper services start with a consultation. Details and pricing are shared during the consult; call (507) 437-9333.',
+    photo: assetUrl('photos/ba-hair-partline-brunette.jpg'),
+    photoPosition: 'center 28%',
     bookingUrl: bookingUrlForService('sl-toppers'),
-    tags: ['fuller-longer', 'expert-chat'],
+    tags: ['fuller-longer', 'expert-chat', 'high-impact'],
   },
   {
     id: 'sl-tinsel',

@@ -27,10 +27,11 @@ GitHub Pages is published from `main` to `https://themodsls.github.io/mod-style-
 - Our Products page for professional-grade salon and medical-grade lines
 - The Beauty Edit editorial magazine hub
 - Before & After gallery with Skin and Hair tabs, treatment filters, and a lightbox
+- Hairlosophy YOU Partline Toppers spotlight for The Style Lounge Salon
 - Combined prize wheel with four Style Lounge perks and four MOD Medspa perks
 - Inactivity reset for shared-kiosk use
 
-Service menus live in `src/data/services.ts`. Beauty Edit stories live in `src/data/beautyEdit.ts`. Before & After photos live in `src/data/beforeAfter.ts` and `public/photos/ba-*.jpg`. Add a square JPEG and an entry there to include another Skin or Hair result.
+Service menus live in `src/data/services.ts`. Beauty Edit stories live in `src/data/beautyEdit.ts`. Before & After photos live in `src/data/beforeAfter.ts` and `public/photos/ba-*.jpg`. Add a square JPEG and an entry there to include another Skin or Hair result. Hairlosophy YOU Partline Toppers copy lives in `src/data/partlineToppers.ts`.
 
 ## Staff QR codes and referral tracking
 

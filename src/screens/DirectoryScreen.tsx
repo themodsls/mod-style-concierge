@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { ReferralReminder } from '../components/ReferralReminder'
 import { ServiceCard } from '../components/ServiceCard'
 import { CherryFinancingNote } from '../components/CherryFinancing'
+import { PartlineTopperSpotlight } from '../components/PartlineTopperSpotlight'
 import { StartGuideBand } from '../components/StartGuideBand'
 import { useConcierge } from '../context/ConciergeContext'
 import { brands, modCategories, serviceMatchesCategory, styleLoungeCategories } from '../data/brands'
@@ -133,6 +134,14 @@ export function DirectoryScreen({
               </div>
               <ReferralReminder />
             </div>
+          </div>
+        </section>
+      )}
+
+      {isSalon && (
+        <section className="border-b-4 border-walnut bg-ivory">
+          <div className="mx-auto max-w-[1024px]">
+            <PartlineTopperSpotlight />
           </div>
         </section>
       )}

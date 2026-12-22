@@ -36,6 +36,9 @@ export function parseHash(hash: string): ParsedRoute {
     const serviceId = decodeURIComponent(raw.slice('service/'.length))
     return serviceId ? { screen: 'detail', serviceId } : { screen: 'welcome', serviceId: null }
   }
+  if (raw === 'partline-toppers' || raw === 'hairlosophy-toppers') {
+    return { screen: 'detail', serviceId: 'sl-toppers' }
+  }
   const screen = HASH_ALIASES[raw]
   if (screen) return { screen, serviceId: null }
   return { screen: 'welcome', serviceId: null }
